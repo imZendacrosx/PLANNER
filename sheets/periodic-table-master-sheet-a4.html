@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Periodic Table & One-Shot Master Sheet — JEE Main & Adv. (A4 Printable)</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & RESET (ZERO-DEPENDENCY, LIGHT-MODE PRINT-FIRST)
+       ========================================================================= */
+    :root {
+      --bg-canvas: #f1f5f9;
+      --sheet-bg: #ffffff;
+      --ink-main: #0f172a;
+      --ink-muted: #475569;
+      --ink-soft: #64748b;
+      --border-light: #cbd5e1;
+      --border-subtle: #e2e8f0;
+
+      /* High-contrast pastel block colors (print cleanly in color & grayscale) */
+      --s-bg: #ffe4e6;       --s-bd: #fda4af;       --s-tx: #881337;
+      --nm-bg: #e0f2fe;      --nm-bd: #7dd3fc;      --nm-tx: #0c4a6e;
+      --post-bg: #ede9fe;    --post-bd: #c4b5fd;    --post-tx: #4c1d95;
+      --met-bg: #d1fae5;     --met-bd: #34d399;     --met-tx: #065f46;
+      --ng-bg: #fef3c7;      --ng-bd: #fcd34d;      --ng-tx: #78350f;
+      --d-bg: #f1f5f9;       --d-bd: #94a3b8;       --d-tx: #1e293b;
+      --f-bg: #ffedd5;       --f-bd: #fdba74;       --f-tx: #7c2d12;
+
+      --accent-blue: #2563eb;
+      --accent-rose: #e11d48;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-purple: #7c3aed;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink-main);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.2;
+    }
+
+    /* =========================================================================
+       2. FLOATING INTERACTIVE TOOLBAR (HIDDEN IN PRINT)
+       ========================================================================= */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 8px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      color: var(--ink-main);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .btn.active {
+      background: var(--ink-main);
+      color: #ffffff;
+      border-color: var(--ink-main);
+    }
+
+    .btn-print {
+      background: var(--accent-blue);
+      color: #ffffff;
+      border-color: var(--accent-blue);
+      padding: 6px 12px;
+    }
+
+    .btn-print:hover {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+    }
+
+    .search-input {
+      border: 1px solid var(--border-light);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 12px;
+      width: 175px;
+      outline: none;
+      background: #ffffff;
+      color: var(--ink-main);
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    }
+
+    .print-tip {
+      font-size: 11px;
+      color: var(--ink-muted);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    /* =========================================================================
+       3. SHEET WRAPPER & STRICT A4 LANDSCAPE CONTAINER (289mm x 202mm)
+       ========================================================================= */
+    .sheet-viewport {
+      width: 100%;
+      overflow-x: auto;
+      padding: 14px 10px 24px 10px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .a4-sheet {
+      width: 289mm;
+      height: 202mm;
+      min-width: 289mm;
+      min-height: 202mm;
+      background: var(--sheet-bg);
+      border-radius: 6px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.06);
+      padding: 2mm 2.4mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* =========================================================================
+       4. HEADER STRIP (~9.2mm)
+       ========================================================================= */
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2mm;
+      padding-bottom: 1.2mm;
+      border-bottom: 0.4mm solid #334155;
+      height: 9.2mm;
+      flex-shrink: 0;
+    }
+
+    .header-title-block {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .sheet-title {
+      font-size: 10.5pt;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      color: var(--ink-main);
+      line-height: 1.05;
+    }
+
+    .sheet-subtitle {
+      font-size: 6pt;
+      color: var(--ink-muted);
+      font-weight: 600;
+      margin-top: 0.4mm;
+    }
+
+    .header-pills {
+      display: flex;
+      align-items: center;
+      gap: 1.4mm;
+      flex-wrap: nowrap;
+    }
+
+    .info-pill {
+      background: #f8fafc;
+      border: 0.25mm solid var(--border-light);
+      border-radius: 1.2mm;
+      padding: 0.7mm 1.5mm;
+      font-size: 5.9pt;
+      line-height: 1.15;
+      color: var(--ink-main);
+    }
+
+    .info-pill b {
+      color: #1e3a8a;
+    }
+
+    .legend-bar {
+      display: flex;
+      align-items: center;
+      gap: 1.2mm;
+      font-size: 5.7pt;
+      font-weight: 600;
+    }
+
+    .leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7mm;
+    }
+
+    .leg-swatch {
+      width: 2.3mm;
+      height: 2.3mm;
+      border-radius: 0.5mm;
+      border: 0.25mm solid rgba(0, 0, 0, 0.2);
+      display: inline-block;
+    }
+
+    /* =========================================================================
+       5. PERIODIC TABLE GRID (18 COLUMNS + PERIOD LABELS)
+       ========================================================================= */
+    .pt-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1mm;
+      margin-top: 0.9mm;
+      flex-shrink: 0;
+    }
+
+    .pt-grid {
+      display: grid;
+      grid-template-columns: 4.2mm repeat(18, 1fr);
+      grid-template-rows: 4.5mm repeat(7, 10.35mm);
+      gap: 0.55mm;
+      width: 100%;
+    }
+
+    .grp-hdr {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #f8fafc;
+      border: 0.2mm solid var(--border-subtle);
+      border-radius: 0.8mm;
+      line-height: 1;
+      text-align: center;
+    }
+
+    .grp-num {
+      font-size: 6.4pt;
+      font-weight: 800;
+      color: var(--ink-main);
+    }
+
+    .grp-roman {
+      font-size: 4.9pt;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .per-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6.5pt;
+      font-weight: 800;
+      color: var(--ink-muted);
+      background: #f8fafc;
+      border: 0.2mm solid var(--border-subtle);
+      border-radius: 0.8mm;
+    }
+
+    /* Individual Element Cell */
+    .el-cell {
+      position: relative;
+      border-radius: 1mm;
+      border: 0.28mm solid var(--border-light);
+      padding: 0.45mm 0.6mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.15s ease;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .el-cell:hover {
+      transform: scale(1.08);
+      z-index: 20;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.22);
+    }
+
+    .el-cell.dimmed {
+      opacity: 0.2;
+      filter: grayscale(0.4);
+    }
+
+    .el-cell.highlighted {
+      box-shadow: 0 0 0 0.65mm var(--accent-blue);
+      z-index: 15;
+    }
+
+    /* Block Category Styles */
+    .cat-s         { background: var(--s-bg);    border-color: var(--s-bd); }
+    .cat-nonmetal  { background: var(--nm-bg);   border-color: var(--nm-bd); }
+    .cat-post      { background: var(--post-bg); border-color: var(--post-bd); }
+    .cat-metalloid { background: var(--met-bg);  border-color: var(--met-bd); }
+    .cat-noble     { background: var(--ng-bg);   border-color: var(--ng-bd); }
+    .cat-d         { background: var(--d-bg);    border-color: var(--d-bd); }
+    .cat-f         { background: var(--f-bg);    border-color: var(--f-bd); }
+
+    .el-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      line-height: 1;
+    }
+
+    .el-z {
+      font-size: 5.4pt;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .el-en {
+      font-size: 4.8pt;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .el-sym {
+      font-size: 8.4pt;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1;
+      color: var(--ink-main);
+      margin-top: -0.3mm;
+    }
+
+    .el-bot {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      line-height: 1;
+      min-height: 2.1mm;
+    }
+
+    .el-name {
+      font-size: 4.2pt;
+      font-weight: 600;
+      color: #475569;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .el-badges {
+      display: flex;
+      gap: 0.35mm;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .bdg {
+      font-size: 5.2pt;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .bdg-s1  { color: #be123c; }
+    .bdg-s0  { color: #7c3aed; }
+    .bdg-pos { color: #b45309; }
+    .bdg-amp { color: #0369a1; }
+
+    /* Metalloid crisp green corner tag */
+    .met-tag {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: #059669;
+      color: #ffffff;
+      font-size: 4.1pt;
+      font-weight: 800;
+      padding: 0.15mm 0.55mm;
+      border-bottom-left-radius: 0.7mm;
+      line-height: 1;
+    }
+
+    /* Si special 11th/12th NCERT subtle tag */
+    .si-tag {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 3.9pt;
+      font-weight: 800;
+      padding: 0.15mm 0.5mm;
+      border-bottom-left-radius: 0.7mm;
+      line-height: 1;
+    }
+
+    /* Eu largest 4f marker */
+    .eu-tag {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: #c2410c;
+      color: #ffffff;
+      font-size: 3.9pt;
+      font-weight: 800;
+      padding: 0.15mm 0.5mm;
+      border-bottom-left-radius: 0.7mm;
+      line-height: 1;
+    }
+
+    /* =========================================================================
+       6. HOLLOW CENTER CHEAT ZONE (Cols 3-12, Rows 1-3)
+       ========================================================================= */
+    .hollow-center {
+      grid-column: 4 / 14; /* col 1 is period hdr, cols 2-3 are G1-G2, so G3-G12 are 4..13 */
+      grid-row: 2 / 5;     /* row 1 is grp hdr, rows 2-4 are P1-P3 */
+      display: grid;
+      grid-template-columns: 1.05fr 1.12fr 1.05fr 0.98fr;
+      gap: 1mm;
+      padding: 0.5mm 0.8mm;
+      background: #f8fafc;
+      border: 0.3mm dashed #94a3b8;
+      border-radius: 1.4mm;
+      overflow: hidden;
+    }
+
+    .hc-card {
+      background: #ffffff;
+      border: 0.25mm solid var(--border-light);
+      border-radius: 1mm;
+      padding: 1mm 1.3mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .hc-title {
+      font-size: 6.1pt;
+      font-weight: 800;
+      color: #1e3a8a;
+      border-bottom: 0.2mm solid #e2e8f0;
+      padding-bottom: 0.4mm;
+      margin-bottom: 0.5mm;
+      text-transform: uppercase;
+      letter-spacing: 0.15px;
+    }
+
+    .hc-body {
+      font-size: 5.65pt;
+      line-height: 1.22;
+      color: var(--ink-main);
+    }
+
+    .hc-body p {
+      margin-bottom: 0.45mm;
+    }
+
+    .hc-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .mono-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      font-size: 5.4pt;
+      background: #f1f5f9;
+      padding: 0.1mm 0.5mm;
+      border-radius: 0.4mm;
+    }
+
+    /* =========================================================================
+       7. F-BLOCK SECTION (4f & 5f)
+       ========================================================================= */
+    .fblock-grid {
+      display: grid;
+      grid-template-columns: 4.2mm repeat(18, 1fr);
+      grid-template-rows: repeat(2, 9.6mm);
+      gap: 0.55mm;
+      width: 100%;
+    }
+
+    .fblock-label {
+      grid-column: 1 / 5;
+      grid-row: 1 / 3;
+      background: #fff7ed;
+      border: 0.28mm solid #fdba74;
+      border-radius: 1mm;
+      padding: 1mm 1.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.6mm;
+    }
+
+    .fblock-label-title {
+      font-size: 6.4pt;
+      font-weight: 800;
+      color: #9a3412;
+    }
+
+    .fblock-label-sub {
+      font-size: 5.4pt;
+      color: #7c2d12;
+      line-height: 1.2;
+    }
+
+    .f-row-tag {
+      grid-column: 5 / 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #ffedd5;
+      border: 0.25mm solid #fdba74;
+      border-radius: 0.9mm;
+      font-size: 5.4pt;
+      font-weight: 800;
+      color: #9a3412;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    /* =========================================================================
+       8. LOWER SECTION: 5-COLUMN ULTRA-COMPACT SHORT NOTES GRID (~82mm)
+       ========================================================================= */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.3mm;
+      margin-top: 1.1mm;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .note-card {
+      background: #ffffff;
+      border: 0.3mm solid var(--border-light);
+      border-radius: 1.3mm;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .note-hdr {
+      padding: 0.9mm 1.5mm;
+      font-size: 6.4pt;
+      font-weight: 800;
+      letter-spacing: 0.1px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .nh-1 { background: #1e293b; }
+    .nh-2 { background: #0f766e; }
+    .nh-3 { background: #1d4ed8; }
+    .nh-4 { background: #b45309; }
+    .nh-5 { background: #6d28d9; }
+
+    .note-body {
+      padding: 1mm 1.4mm;
+      font-size: 5.75pt;
+      line-height: 1.21;
+      color: var(--ink-main);
+      display: flex;
+      flex-direction: column;
+      gap: 0.7mm;
+      overflow: hidden;
+    }
+
+    .note-item {
+      padding-left: 1.4mm;
+      position: relative;
+    }
+
+    .note-item::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-weight: 800;
+      color: #64748b;
+    }
+
+    .hl-red   { color: #be123c; font-weight: 800; }
+    .hl-blue  { color: #1d4ed8; font-weight: 800; }
+    .hl-green { color: #047857; font-weight: 800; }
+    .hl-amber { color: #b45309; font-weight: 800; }
+    .hl-purp  { color: #6d28d9; font-weight: 800; }
+
+    .mnem {
+      font-style: italic;
+      color: #334155;
+      background: #f8fafc;
+      padding: 0.15mm 0.5mm;
+      border-radius: 0.5mm;
+      border: 0.15mm solid #e2e8f0;
+    }
+
+    .box-trap {
+      background: #fff1f2;
+      border-left: 0.6mm solid #e11d48;
+      padding: 0.5mm 1mm;
+      border-radius: 0.4mm;
+    }
+
+    .box-info {
+      background: #f0f9ff;
+      border-left: 0.6mm solid #0284c7;
+      padding: 0.5mm 1mm;
+      border-radius: 0.4mm;
+    }
+
+    /* =========================================================================
+       9. ELEMENT DETAIL MODAL (GLASSMORPHIC POPUP ON CLICK)
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 460px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      overflow: hidden;
+      animation: modalIn 0.16s ease-out;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .modal-hero {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modal-sym-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #94a3b8;
+      font-weight: 800;
+    }
+
+    .modal-sym-z {
+      font-size: 11px;
+      line-height: 1;
+      opacity: 0.8;
+    }
+
+    .modal-sym-txt {
+      font-size: 22px;
+      line-height: 1.05;
+    }
+
+    .modal-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-main);
+    }
+
+    .modal-cat {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .modal-close {
+      background: #f1f5f9;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: #e2e8f0;
+      color: var(--ink-main);
+    }
+
+    .modal-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 7px 9px;
+    }
+
+    .stat-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .stat-val {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-main);
+      margin-top: 2px;
+    }
+
+    .modal-ec {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .modal-ec-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-top: 2px;
+    }
+
+    .modal-hints {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: #78350f;
+    }
+
+    .modal-hints-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #b45309;
+      margin-bottom: 3px;
+    }
+
+    /* =========================================================================
+       10. STRICT 1-PAGE A4 LANDSCAPE PRINT STYLES
+       ========================================================================= */
+    @page {
+      size: A4 landscape;
+      margin: 4mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        width: 289mm !important;
+        height: 202mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        overflow: hidden !important;
+      }
+
+      .no-print,
+      .toolbar,
+      .modal-backdrop {
+        display: none !important;
+      }
+
+      .sheet-viewport {
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        display: block !important;
+      }
+
+      .a4-sheet {
+        width: 289mm !important;
+        height: 202mm !important;
+        min-width: 289mm !important;
+        min-height: 202mm !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        overflow: hidden !important;
+        page-break-after: avoid !important;
+        page-break-before: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .el-cell.dimmed {
+        opacity: 1 !important;
+        filter: none !important;
+      }
+
+      .el-cell.highlighted {
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       INTERACTIVE WEB CONTROL BAR (HIDDEN WHEN PRINTING)
+       ======================================================================= -->
+  <header class="toolbar no-print">
+    <div class="toolbar-group">
+      <button class="btn btn-print" id="btnPrint" title="Print strictly on 1 A4 Landscape page">
+        🖨️ Print A4 (1 Page)
+      </button>
+      <span class="print-tip">
+        <b>Print Tip:</b> Landscape • Margins: Default/None • Background Graphics: <b>ON</b>
+      </span>
+    </div>
+
+    <div class="toolbar-group" id="filterBar">
+      <button class="btn active" data-filter="all">All (118)</button>
+      <button class="btn" data-filter="dExc">d-Block s¹/s⁰ ★</button>
+      <button class="btn" data-filter="posEgh">+ve Δ<sub>eg</sub>H +</button>
+      <button class="btn" data-filter="metalloid">Metalloids (5)</button>
+      <button class="btn" data-filter="amph">Amphoteric ◆</button>
+      <button class="btn" data-filter="diag">Diagonal Pairs</button>
+    </div>
+
+    <div class="toolbar-group">
+      <input type="text" id="searchBox" class="search-input" placeholder="Search symbol, name, or Z..." autocomplete="off">
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       MAIN A4 LANDSCAPE SHEET (289mm × 202mm)
+       ======================================================================= -->
+  <main class="sheet-viewport">
+    <div class="a4-sheet" id="a4Sheet">
+
+      <!-- 1. HEADER STRIP -->
+      <section class="sheet-header">
+        <div class="header-title-block">
+          <div class="sheet-title">PERIODIC TABLE &amp; ONE-SHOT MASTER SHEET — JEE Main &amp; Adv.</div>
+          <div class="sheet-subtitle">Manzil 2026 (Om Pandey Sir) • Badges: <b style="color:#be123c">★</b> d-s¹ Exc. | <b style="color:#7c3aed">✦</b> d-s⁰ (Pd) | <b style="color:#b45309">+</b> +ve Δ<sub>eg</sub>H | <b style="color:#0369a1">◆</b> Amphoteric Oxide | Top-Right = Pauling EN</div>
+        </div>
+
+        <div class="header-pills">
+          <div class="info-pill">
+            <b>Magic Nos:</b> 2, 8, 8, 18, 18, 32, 32<br>
+            <b>Inert Anchors:</b> He(2) Ne(10) Ar(18) Kr(36) Xe(54) Rn(86) Og(118)
+          </div>
+          <div class="info-pill">
+            <b>Future Elements (P8):</b><br>
+            119 Uue: P8, G1, s | 120 Ubn: P8, G2, s
+          </div>
+        </div>
+
+        <div class="legend-bar">
+          <span class="leg-item"><i class="leg-swatch" style="background:var(--s-bg);border-color:var(--s-bd)"></i>s</span>
+          <span class="leg-item"><i class="leg-swatch" style="background:var(--nm-bg);border-color:var(--nm-bd)"></i>p-NM</span>
+          <span class="leg-item"><i class="leg-swatch" style="background:var(--post-bg);border-color:var(--post-bd)"></i>p-M</span>
+          <span class="leg-item"><i class="leg-swatch" style="background:var(--met-bg);border-color:var(--met-bd)"></i>Met(5)</span>
+          <span class="leg-item"><i class="leg-swatch" style="background:var(--ng-bg);border-color:var(--ng-bd)"></i>G18</span>
+          <span class="leg-item"><i class="leg-swatch" style="background:var(--d-bg);border-color:var(--d-bd)"></i>d</span>
+          <span class="leg-item"><i class="leg-swatch" style="background:var(--f-bg);border-color:var(--f-bd)"></i>f</span>
+        </div>
+      </section>
+
+      <!-- 2. UPPER SECTION: MODERN PERIODIC TABLE (1-118) + HOLLOW CENTER + f-BLOCK -->
+      <section class="pt-section">
+        <!-- Main 18-column Periodic Table Grid (populated via JS) -->
+        <div class="pt-grid" id="ptGrid">
+          <!-- Hollow Center Cheat Zone (Cols 3-12, Periods 1-3) -->
+          <div class="hollow-center">
+            <!-- Mini-Card A: Aufbau & Shells -->
+            <div class="hc-card">
+              <div class="hc-title">Aufbau Filling &amp; Shells</div>
+              <div class="hc-body">
+                <p><b>Period Pattern:</b> <span class="mono-code">s | sp | sp | sdp | sdp | sfdp | sfdp</span></p>
+                <p><b>Subshell Order:</b> <i>ns</i> &rarr; (<i>n</i>&minus;2)<i>f</i> &rarr; (<i>n</i>&minus;1)<i>d</i> &rarr; <i>np</i></p>
+                <p><b>Shell Names:</b> <b><i>n</i></b> = Ultimate (Valence), <b><i>n</i>&minus;1</b> = Penultimate, <b><i>n</i>&minus;2</b> = Anti-penultimate.</p>
+                <p><b>Block Rule:</b> Last e<sup>&minus;</sup> enters which subshell.</p>
+              </div>
+            </div>
+
+            <!-- Mini-Card B: Trends Quick Compass -->
+            <div class="hc-card">
+              <div class="hc-title">Trends Quick Compass (General)</div>
+              <div class="hc-body">
+                <p><b class="hl-blue">Left &rarr; Right (Period):</b> Size &darr;, Z<sub>eff</sub> &uarr;, IE &uarr;, EA &uarr;, EN &uarr;, Acidic Oxide &uarr;, Metallic &darr;, Non-Metallic &uarr;.</p>
+                <p><b class="hl-green">Top &rarr; Bottom (Group):</b> Size &uarr;, Shells &uarr;, IE &darr;, EA &darr;, EN &darr;, Metallic &uarr;, Basic Oxide &uarr;, Acidic &darr;.</p>
+                <p><b>Note:</b> Noble gases = largest <i>r</i><sub>vdW</sub> in period.</p>
+              </div>
+            </div>
+
+            <!-- Mini-Card C: IUPAC Digits (Z > 100) -->
+            <div class="hc-card">
+              <div class="hc-title">IUPAC Naming (Z &gt; 100)</div>
+              <div class="hc-body">
+                <p><span class="mono-code">0:nil(n) 1:un(u) 2:bi(b) 3:tri(t) 4:quad(q)</span></p>
+                <p><span class="mono-code">5:pent(p) 6:hex(h) 7:sept(s) 8:oct(o) 9:enn(e)</span></p>
+                <p>Add suffix <b>-ium</b> (drop extra <i>i</i> in bi/tri+ium, drop <i>n</i> in enn+nil).</p>
+                <p><b>Ex:</b> 143 = Unquadtriium (<b>Uqt</b>) | 118 = <b>Uuo</b> (Og).</p>
+              </div>
+            </div>
+
+            <!-- Mini-Card D: Diagonal Pairs & Moseley -->
+            <div class="hc-card">
+              <div class="hc-title">Diagonal Pairs &amp; Moseley Law</div>
+              <div class="hc-body">
+                <p><b>Diagonal (P2–P3):</b> <b class="hl-purp">Li–Mg, Be–Al, B–Si</b> (similar size &amp; charge/radius; note <b>Li<sup>+</sup> &gt; Mg<sup>2+</sup></b>).</p>
+                <p><b>Moseley Eq:</b> <span class="mono-code">&radic;&nu; = a(Z &minus; b)</span></p>
+                <p>Graph &radic;&nu; vs Z: Slope = <b><i>a</i> = tan&theta;</b>, y-Intercept = <b>&minus;<i>ab</i></b>. Basis of Modern PT (Atomic No. Z).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- f-Block Grid (4f Lanthanoids 58-71 & 5f Actinoids 90-103) -->
+        <div class="fblock-grid" id="fblockGrid">
+          <div class="fblock-label">
+            <div class="fblock-label-title">f-Block • Group 3 (IIIB) • Inner Transition Elements</div>
+            <div class="fblock-label-sub">
+              <b>Common OS: +3</b> | 4f (P6): Ce(58)–Lu(71) | 5f (P7): Th(90)–Lr(103)<br>
+              <b>Eu (63):</b> Largest neutral 4f radius! (Ln<sup>3+</sup> decreases regularly)
+            </div>
+          </div>
+          <div class="f-row-tag" style="grid-row:1">4f (P6)<br>Ln</div>
+          <div class="f-row-tag" style="grid-row:2">5f (P7)<br>An</div>
+        </div>
+      </section>
+
+      <!-- 3. LOWER SECTION: 5-COLUMN ULTRA-COMPACT SHORT NOTES & MNEMONICS -->
+      <section class="notes-grid">
+
+        <!-- CARD 1: Electronic Config & Block Hints -->
+        <article class="note-card">
+          <div class="note-hdr nh-1"><span>1. Electronic Config &amp; Block Hints</span><span>e⁻</span></div>
+          <div class="note-body">
+            <div class="box-trap">
+              <b class="hl-red">d-Block Brahmastra (40 elem):</b><br>
+              <b>s<sup>1</sup> (10) ★:</b> <span class="mnem">Rahgir(Rg) Kyun(Cu) Aage(Ag) Aaun(Au), Pitai(Pt) Karoge(Cr), Nawabzade(Nb) Maut(Mo) Rukawat(Ru) Rah(Rh)</span><br>
+              <b>s<sup>0</sup> (1) ✦:</b> <span class="mnem">Padegi</span> (<b>Pd:</b> [Kr]4d<sup>10</sup>5s<sup>0</sup>) | <b>s<sup>2</sup>:</b> Rest 29.
+            </div>
+            <div class="note-item"><b>Transition Metals (36):</b> d-block minus G12 (<b>Zn, Cd, Hg</b> = d<sup>10</sup> in M &amp; M<sup>2+</sup>; non-transition).</div>
+            <div class="note-item"><b>Main Group:</b> s + p blocks | <b>Representative:</b> s + p minus G18 (Inert gases).</div>
+            <div class="note-item"><b>101–118 Trick:</b> <span class="mnem">Mendeleev(101) ko mila Nobel(102) in Lawrence(103) | Rutherford(104) Doobe(105) Sea(106) me Bohr(107) Has(108) Mat(109) | Dar(110) se Roye(111) Copper(112) | Niho(113) Fly(114) Moscow(115) Live(116) Ten(117) Again(118)</span>.</div>
+            <div class="note-item"><b>Group Hint (101–118):</b> 101–103 &rarr; <b>G3 (5f)</b>; 104–118 &rarr; <b>last 1 or 2 digits</b> (e.g. 104=G4, 115=G15, 118=G18).</div>
+          </div>
+        </article>
+
+        <!-- CARD 2: Zeff, Shielding & Atomic/Ionic Radius -->
+        <article class="note-card">
+          <div class="note-hdr nh-2"><span>2. Z<sub>eff</sub>, Shielding &amp; Radius</span><span>r</span></div>
+          <div class="note-body">
+            <div class="note-item"><b>Z<sub>eff</sub> = Z &minus; &sigma;</b> (&approx; N<sub>p</sub>/N<sub>e</sub> for ions). <b>Shielding/Penetration:</b> <b class="hl-green">s &gt; p &gt; d (poor) &gt; f (very poor)</b>. &sigma; = 0 in 1-e<sup>&minus;</sup> species (H, He<sup>+</sup>, Li<sup>2+</sup>).</div>
+            <div class="note-item"><b>Radius Order:</b> <b class="hl-blue">r<sub>vdW</sub> &gt; r<sub>metallic</sub> &gt; r<sub>covalent</sub></b> (Noble gas = largest in its period).</div>
+            <div class="note-item"><b>Isoelectronic:</b> Size &prop; 1/Z (<b>N<sup>3&minus;</sup> &gt; O<sup>2&minus;</sup> &gt; F<sup>&minus;</sup> &gt; Na<sup>+</sup> &gt; Mg<sup>2+</sup> &gt; Al<sup>3+</sup></b>).</div>
+            <div class="box-trap">
+              <b class="hl-red">KEY RADIUS EXCEPTIONS:</b><br>
+              • <b>G13:</b> B &lt; <b class="hl-red">Ga &lt; Al</b> &lt; In &lt; Tl (3d poor shielding; <b>NO exc. in M<sup>3+</sup></b>).<br>
+              • <b>Lanthanoid Contraction (4f):</b> <b>4d &approx; 5d</b> from G4–G12 (Zr&approx;Hf, Nb&approx;Ta, Ag&approx;Au).<br>
+              • <b>4f Neutral:</b> <b class="hl-red">Eu largest!</b> (Ln<sup>3+</sup> regular).<br>
+              • <b>3d:</b> Sc&gt;Ti&gt;V&gt;Cr (NC) | Mn&approx;Fe&approx;Co&approx;Ni | Cu&lt;Zn (IER).
+            </div>
+            <div class="note-item"><b>Extremes:</b> Smallest cation <b>H<sup>+</sup></b>; Smallest anion <b>F<sup>&minus;</sup></b> (F<sup>&minus;</sup>&lt;Cl<sup>&minus;</sup>&lt;Br<sup>&minus;</sup>&lt;<b class="hl-red">H<sup>&minus;</sup></b>&lt;I<sup>&minus;</sup>). Special: <b class="hl-blue">Li(152 pm) &gt; I(133 pm)</b>.</div>
+          </div>
+        </article>
+
+        <!-- CARD 3: Ionization Energy (IE) -->
+        <article class="note-card">
+          <div class="note-hdr nh-3"><span>3. Ionization Energy (IE)</span><span>IE</span></div>
+          <div class="note-body">
+            <div class="note-item"><b>Highest = He</b>, <b>Lowest = Cs</b>. Metallic char. &prop; 1/IE (No exceptions).</div>
+            <div class="note-item"><b>Specific &gt; General:</b> Penetration (<i>ns</i> &gt; <i>np</i>) &amp; Half/Full-filled (<i>np</i><sup>3</sup> &gt; <i>np</i><sup>4</sup>).</div>
+            <div class="note-item"><b>P2:</b> Li &lt; <b class="hl-blue">B &lt; Be</b> &lt; C &lt; <b class="hl-blue">O &lt; N</b> &lt; F &lt; Ne.</div>
+            <div class="note-item"><b>P3:</b> Na &lt; <b class="hl-blue">Al &lt; Mg</b> &lt; Si &lt; <b class="hl-blue">S &lt; P</b> &lt; Cl &lt; Ar.</div>
+            <div class="box-trap">
+              • <b>G13 W-Graph (Dhamal):</b> <b class="hl-red">B &gt; Tl &gt; Ga &gt; Al &gt; In</b> (3d &amp; 4f poor shielding).<br>
+              • <b>G14:</b> C &gt; Si &gt; Ge &gt; <b class="hl-red">Pb &gt; Sn</b>.
+            </div>
+            <div class="note-item"><b>3d (IE<sub>1</sub>):</b> <span class="mnem">Jaan(Zn) Fir(Fe) Koi(Co) Baat(Cu) Kyun(Ni) Nahi(Mn) Manti(Ti) Crying(Cr) Very(V) Scam(Sc)</span> &rarr; <b>Zn&gt;Fe&gt;Co&gt;Cu&gt;Ni&gt;Mn&gt;Ti&gt;Cr&gt;V&gt;Sc</b>.</div>
+            <div class="note-item"><b>IE<sub>2</sub> Traps:</b> <b class="hl-blue">O &gt; N</b> (2p<sup>3</sup>), <b class="hl-blue">Na &gt; Mg</b> (2nd shell), <b class="hl-blue">Cr &gt; Mn</b> (3d<sup>5</sup>).</div>
+            <div class="note-item"><b>Successive IE:</b> Biggest jump &rArr; Valence e<sup>&minus;</sup> (Group).</div>
+          </div>
+        </article>
+
+        <!-- CARD 4: Electron Gain Enthalpy (ΔegH) & EN -->
+        <article class="note-card">
+          <div class="note-hdr nh-4"><span>4. Electron Gain Enthalpy &amp; EN</span><span>Δ<sub>eg</sub>H</span></div>
+          <div class="note-body">
+            <div class="note-item"><b>&Delta;<sub>eg</sub>H = &minus;EA</b> (0 K). More &minus;ve &Delta;<sub>eg</sub>H = Higher EA.</div>
+            <div class="box-trap">
+              <b class="hl-amber">+ve &Delta;<sub>eg</sub>H (Endo / Dahej Lobhi) +:</b> <b>Be, Mg, N, G18 (Inert), All Anions</b> (O<sup>&minus;</sup>&rarr;O<sup>2&minus;</sup> always +ve; polynegative always endo).
+            </div>
+            <div class="note-item"><b>P3 &gt; P2 (p-block):</b> Cl&gt;F, S&gt;O, P&gt;N, Si&gt;C (low 3p e<sup>&minus;</sup> density).</div>
+            <div class="note-item"><b>G17:</b> <b class="hl-red">Cl &gt; F &gt; Br &gt; I &gt; At</b> (<b>Cl</b> = Most &minus;ve in PT; At &gt; S).</div>
+            <div class="note-item"><b>G16:</b> <b class="hl-red">S &gt; Se &gt; Te &gt; Po &gt; O</b> (O = least &minus;ve in G16!).</div>
+            <div class="note-item"><b>G18 (+ve):</b> <b class="hl-amber">Ne &gt; Ar &approx; Kr &gt; Xe &gt; Rn &gt; He</b> (Ne = Most +ve). Max diff: <b>Cl &amp; Ne</b>.</div>
+            <div class="note-item"><b>G1:</b> H&gt;Li&gt;Na&gt;K&approx;Rb&approx;Cs. <b>Penetration:</b> Li&gt;B, Na&gt;Al.</div>
+            <div class="box-info">
+              <b>EN (Pauling):</b> F(4.0)&gt;O(3.5)&gt;N=Cl(3.0)&gt;Br(2.8)&gt;C=I=S(2.5)&gt;At(2.2)&gt;H=P(2.1).<br>
+              <b>EN Exc:</b> G13 (V-Graph): <b class="hl-blue">B&gt;Tl&gt;In&gt;Ga&gt;Al</b> | G14: C&gt;<b class="hl-blue">Pb(1.9)</b>&gt;Si=Ge=Sn(1.8).
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 5: Oxides, Metalloids & Series Mnemonics -->
+        <article class="note-card">
+          <div class="note-hdr nh-5"><span>5. Oxides, Metalloids &amp; Mnemonics</span><span>O<sup>2−</sup></span></div>
+          <div class="note-body">
+            <div class="note-item"><b>5 Metalloids</b> (<span class="mnem">Aaj Sab Se Teji</span>): <b class="hl-green">As, Sb, Se, Te, Ge</b> (<b>Si</b> = Non-metal in 12th NCERT, Metalloid in 11th).</div>
+            <div class="box-info">
+              <b class="hl-purp">Amphoteric Oxides ◆:</b><br>
+              • <b>Fixed OS</b> (<span class="mnem">Aaj Sab Car Vento Tera</span>, letters=OS): <b>As<sup>3+</sup>, Sb<sup>3+</sup>, Cr<sup>3+</sup>, V<sup>5+</sup></b>(predom. acidic), <b>Te<sup>4+</sup></b>.<br>
+              • <b>Any OS</b> (<span class="mnem">Jaan Suno Be Alia Pub Gayi</span>): <b>Zn, Sn, Be, Al, Pb, Ga</b>.<br>
+              • <b>Metal +4:</b> MnO<sub>2</sub>, TiO<sub>2</sub>, ZrO<sub>2</sub>.
+            </div>
+            <div class="note-item"><b>Neutral:</b> <b>CO, NO, N<sub>2</sub>O</b>. <b>Basic:</b> Metals (+1,+2,+3). <b>Acidic:</b> Non-metals, other Metalloids, Metals (+6,+7: CrO<sub>3</sub>, Mn<sub>2</sub>O<sub>7</sub>). Acidic &uarr; with OS.</div>
+            <div class="note-item"><b>Mnemonics:</b> G13 <span class="mnem">Baingan Aloo Gajar In Thaila</span> | G14 <span class="mnem">Kahe Sita Ji Suno Prabhu</span> | G15 <span class="mnem">Nana Patekar Aishwarya Sab Bimar</span> | G16 <span class="mnem">OSSeTePo</span>.</div>
+            <div class="note-item"><b>3d:</b> <span class="mnem">Sci Teacher Very Cruel Mange Fees Copy Neha Kakkar Zindabad</span> | <b>4d:</b> <span class="mnem">Yaari Zara Nibhana Maut Tak Rukawat Rah Padegi Aag Koodo</span> | <b>5d:</b> <span class="mnem">La Hafta Warna Re Osama Idhar Pitai Aur Hogi</span>.</div>
+          </div>
+        </article>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- =======================================================================
+       GLASSMORPHIC ELEMENT DETAIL MODAL
+       ======================================================================= -->
+  <div class="modal-backdrop no-print" id="elModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-hero">
+          <div class="modal-sym-box" id="mSymBox">
+            <span class="modal-sym-z" id="mZ">1</span>
+            <span class="modal-sym-txt" id="mSym">H</span>
+          </div>
+          <div>
+            <div class="modal-name" id="mName">Hydrogen</div>
+            <div class="modal-cat" id="mCat">Non-metal • s-block</div>
+          </div>
+        </div>
+        <button class="modal-close" id="mClose" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-stats">
+          <div class="stat-box">
+            <div class="stat-lbl">Group</div>
+            <div class="stat-val" id="mGroup">1 (IA)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-lbl">Period / Block</div>
+            <div class="stat-val" id="mPerBlk">P1 • s</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-lbl">Pauling EN</div>
+            <div class="stat-val" id="mEn">2.1</div>
+          </div>
+        </div>
+        <div class="modal-ec">
+          <div class="stat-lbl">Electronic Configuration</div>
+          <div class="modal-ec-val" id="mEc">1s¹</div>
+        </div>
+        <div class="modal-hints">
+          <div class="modal-hints-title">Om Pandey Sir Lecture Hints &amp; Exceptions</div>
+          <div id="mHint">Smallest cation H⁺; H⁻ is larger than F⁻, Cl⁻, Br⁻ (F⁻ &lt; Cl⁻ &lt; Br⁻ &lt; H⁻ &lt; I⁻).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       JAVASCRIPT: ALL 118 ELEMENTS DATA, RENDERER, FILTERS, SEARCH & MODAL
+       ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Group Roman Numeral Mapping (IUPAC 1-18)
+      const GROUP_ROMAN = {
+        1: 'IA', 2: 'IIA', 3: 'IIIB', 4: 'IVB', 5: 'VB', 6: 'VIB', 7: 'VIIB',
+        8: 'VIII', 9: 'VIII', 10: 'VIII', 11: 'IB', 12: 'IIB',
+        13: 'IIIA', 14: 'IVA', 15: 'VA', 16: 'VIA', 17: 'VIIA', 18: 'VIIIA/0'
+      };
+
+      const CAT_LABELS = {
+        s: 's-Block Metal',
+        nonmetal: 'Non-Metal',
+        post: 'Post-Transition Metal',
+        metalloid: 'Metalloid (Lecture 5)',
+        noble: 'Noble Gas (Inert)',
+        d: 'd-Block Transition Element',
+        f: 'f-Block Inner Transition'
+      };
+
+      // Special Lecture Sets
+      const D_S1 = new Set(['Cr', 'Cu', 'Nb', 'Mo', 'Ru', 'Rh', 'Ag', 'Pt', 'Au', 'Rg']);
+      const D_S0 = new Set(['Pd']);
+      const POS_EGH = new Set(['Be', 'Mg', 'N', 'He', 'Ne', 'Ar', 'Kr', 'Xe', 'Rn']);
+      const METALLOIDS_5 = new Set(['As', 'Sb', 'Se', 'Te', 'Ge']);
+      const AMPHOTERIC = new Set(['Be', 'Al', 'Ga', 'Zn', 'Sn', 'Pb', 'Cr', 'V', 'As', 'Sb', 'Te']);
+      const DIAGONAL = new Set(['Li', 'Mg', 'Be', 'Al', 'B', 'Si']);
+
+      // Specific Lecture Hints per Element
+      const LECTURE_HINTS = {
+        H:  '1-e⁻ species (σ = 0). Smallest cation H⁺. Anion size trap: F⁻ < Cl⁻ < Br⁻ < H⁻ < I⁻. Highest EA in Group 1.',
+        He: 'Highest Ionization Energy (IE) in the entire Periodic Table! +ve ΔegH (least positive among Noble Gases). Inert anchor Z=2.',
+        Li: 'Diagonal pair with Mg (similar size, but Li⁺ > Mg²⁺). Special radius fact: Li (152 pm) > I (133 pm).',
+        Be: 'Diagonal pair with Al. +ve ΔegH (filled 2s²). Higher IE₁ than B (2s penetration). Amphoteric oxide (BeO) in any OS.',
+        B:  'Diagonal pair with Si. G13 IE₁ W-Graph leader (B > Tl > Ga > Al > In). G13 EN V-Graph leader (B > Tl > In > Ga > Al).',
+        C:  'Highest IE₁ & EN in G14. Forms neutral oxide CO and acidic oxide CO₂. Lower EA than Si (P3 > P2).',
+        N:  '+ve ΔegH (stable half-filled 2p³). Higher IE₁ than O, but lower IE₂ than O. Neutral oxides: NO, N₂O.',
+        O:  '2nd most electronegative element (3.5). Least -ve ΔegH in G16 (S > Se > Te > Po > O)! O⁻ → O²⁻ is always endothermic (+ve).',
+        F:  'Most electronegative element (4.0). Smallest anion F⁻. Lower EA than Cl due to high 2p e⁻ density.',
+        Ne: 'Most positive ΔegH in the entire Periodic Table! Max ΔegH difference pair: Cl & Ne. Inert anchor Z=10.',
+        Na: 'IE₂ trap: Na > Mg (2nd e⁻ removed from stable 2p⁶ core). Penetration EA: Na > Al.',
+        Mg: 'Diagonal pair with Li. +ve ΔegH (filled 3s²). Higher IE₁ than Al (3s penetration).',
+        Al: 'Diagonal pair with Be. G13 radius exception: Ga < Al (3d poor shielding). Amphoteric oxide (Al₂O₃). Lowest EN in G13!',
+        Si: 'Diagonal pair with B. NCERT distinction: Metalloid in 11th NCERT, Non-metal in 12th NCERT. Higher EA than C.',
+        P:  'Higher IE₁ than S (half-filled 3p³). Higher EA than N (P3 > P2). Pauling EN = 2.1 (equal to H).',
+        S:  'Most -ve ΔegH in G16 (S > Se > Te > Po > O). Higher EA than O due to lower 3p e⁻ density.',
+        Cl: 'Most negative ΔegH (Highest EA) in the entire Periodic Table! G17 order: Cl > F > Br > I > At. EN = 3.0 (equal to N).',
+        Ar: '+ve ΔegH (Ne > Ar ≈ Kr > Xe > Rn > He). Inert anchor Z=18.',
+        Ti: '3d IE₁ order: Zn > Fe > Co > Cu > Ni > Mn > Ti > Cr > V > Sc. TiO₂ (+4) is amphoteric.',
+        V:  'V₂O₅ (+5) is amphoteric (predominantly acidic) — "Vento" in Fixed OS mnemonic.',
+        Cr: 'd-Block s¹ exception ★ ([Ar]3d⁵4s¹). IE₂ trap: Cr > Mn (3d⁵). Cr₂O₃ (+3) amphoteric, CrO₃ (+6) acidic.',
+        Mn: 'MnO₂ (+4) is amphoteric; Mn₂O₇ (+7) is strongly acidic. 3d radius: Mn ≈ Fe ≈ Co ≈ Ni.',
+        Fe: '2nd highest IE₁ in 3d series (Zn > Fe > Co > Cu...).',
+        Cu: 'd-Block s¹ exception ★ ([Ar]3d¹⁰4s¹). 3d radius: Cu < Zn (inter-electronic repulsion).',
+        Zn: 'Non-transition d-block element (d¹⁰ in Zn & Zn²⁺). Highest IE₁ in 3d series. Amphoteric oxide (ZnO) in any OS.',
+        Ga: 'G13 radius exception: Ga < Al (3d poor shielding). G13 W-Graph IE₁: B > Tl > Ga > Al > In. Amphoteric oxide (Ga₂O₃).',
+        Ge: 'One of the 5 Lecture Metalloids ("Aaj Sab Se Teji": As, Sb, Se, Te, Ge). EN = 1.8.',
+        As: 'Lecture Metalloid (5). As₂O₃ (+3) is amphoteric ("Aaj" in Fixed OS mnemonic).',
+        Se: 'Lecture Metalloid (5) per Om Pandey Sir ("Se" in Aaj Sab Se Teji). G16 EA: S > Se > Te > Po > O.',
+        Br: 'Liquid non-metal. Pauling EN = 2.8. G17 EA: Cl > F > Br > I > At.',
+        Kr: '+ve ΔegH (Ar ≈ Kr). Inert anchor Z=36.',
+        Zr: 'Lanthanoid contraction pair: Zr ≈ Hf (4d ≈ 5d size). ZrO₂ (+4) is amphoteric.',
+        Nb: 'd-Block s¹ exception ★ ([Kr]4d⁴5s¹). Lanthanoid contraction pair: Nb ≈ Ta.',
+        Mo: 'd-Block s¹ exception ★ ([Kr]4d⁵5s¹).',
+        Ru: 'd-Block s¹ exception ★ ([Kr]4d⁷5s¹).',
+        Rh: 'd-Block s¹ exception ★ ([Kr]4d⁸5s¹).',
+        Pd: 'ONLY d-Block s⁰ exception ✦ ([Kr]4d¹⁰5s⁰) — "Padegi" in Brahmastra!',
+        Ag: 'd-Block s¹ exception ★ ([Kr]4d¹⁰5s¹). Lanthanoid contraction pair: Ag ≈ Au.',
+        Cd: 'Non-transition d-block element (d¹⁰ in Cd & Cd²⁺).',
+        In: 'Lowest IE₁ in G13 W-Graph (B > Tl > Ga > Al > In).',
+        Sn: 'G14 IE₁ exception: Pb > Sn. Amphoteric oxide (SnO, SnO₂) in any OS.',
+        Sb: 'Lecture Metalloid (5). Sb₂O₃ (+3) is amphoteric ("Sab" in Fixed OS mnemonic).',
+        Te: 'Lecture Metalloid (5). TeO₂ (+4) is amphoteric ("Tera" in Fixed OS mnemonic).',
+        I:  'Largest halide anion I⁻ (F⁻ < Cl⁻ < Br⁻ < H⁻ < I⁻). Special radius fact: Li(152) > I(133). EN = 2.5.',
+        Xe: '+ve ΔegH. Inert anchor Z=54.',
+        Cs: 'Lowest Ionization Energy (IE) in the Periodic Table! Most electropositive / metallic stable element.',
+        Eu: 'LARGEST neutral atomic radius among all 4f Lanthanoids (half-filled 4f⁷6s²)! Ln³⁺ decreases regularly.',
+        Hf: 'Lanthanoid contraction (4f poor shielding): Hf ≈ Zr radius.',
+        Pt: 'd-Block s¹ exception ★ ([Xe]4f¹⁴5d⁹6s¹).',
+        Au: 'd-Block s¹ exception ★ ([Xe]4f¹⁴5d¹⁰6s¹). Ag ≈ Au radius.',
+        Hg: 'Liquid metal. Non-transition d-block element (d¹⁰ in Hg & Hg²⁺).',
+        Tl: 'G13 W-Graph IE₁: 2nd highest (B > Tl > Ga > Al > In) due to 4f poor shielding. G13 EN V-Graph: B > Tl > In > Ga > Al.',
+        Pb: 'G14 IE₁ exception: Pb > Sn. G14 EN exception: Pb(1.9) > Si=Ge=Sn(1.8). Amphoteric oxide (PbO, PbO₂).',
+        At: 'G17 EA: Cl > F > Br > I > At (note: At > S in EA). Pauling EN = 2.2.',
+        Rn: 'Radioactive Noble Gas. +ve ΔegH. Inert anchor Z=86.',
+        Rg: 'd-Block s¹ exception ★ ([Rn]5f¹⁴6d¹⁰7s¹) — "Rahgir" in Brahmastra! Group 11 (last 2 digits of 111).',
+        Og: 'Inert anchor Z=118 (Uuo). Group 18 (last 2 digits of 118). Next: 119 Uue (P8, G1, s), 120 Ubn (P8, G2, s).'
+      };
+
+      // Complete 118 Elements Array: [z, sym, name, p, g, blk, cat, en, ec]
+      // Note: For f-block (58-71 & 90-103), g=3, and grid placement is handled in fblockGrid.
+      const ELEMENTS = [
+        [1,'H','Hydrogen',1,1,'s','nonmetal','2.1','1s¹'],
+        [2,'He','Helium',1,18,'s','noble','','1s²'],
+        [3,'Li','Lithium',2,1,'s','s','1.0','[He] 2s¹'],
+        [4,'Be','Beryllium',2,2,'s','s','1.5','[He] 2s²'],
+        [5,'B','Boron',2,13,'p','nonmetal','2.0','[He] 2s² 2p¹'],
+        [6,'C','Carbon',2,14,'p','nonmetal','2.5','[He] 2s² 2p²'],
+        [7,'N','Nitrogen',2,15,'p','nonmetal','3.0','[He] 2s² 2p³'],
+        [8,'O','Oxygen',2,16,'p','nonmetal','3.5','[He] 2s² 2p⁴'],
+        [9,'F','Fluorine',2,17,'p','nonmetal','4.0','[He] 2s² 2p⁵'],
+        [10,'Ne','Neon',2,18,'p','noble','','[He] 2s² 2p⁶'],
+        [11,'Na','Sodium',3,1,'s','s','0.9','[Ne] 3s¹'],
+        [12,'Mg','Magnesium',3,2,'s','s','1.2','[Ne] 3s²'],
+        [13,'Al','Aluminium',3,13,'p','post','1.5','[Ne] 3s² 3p¹'],
+        [14,'Si','Silicon',3,14,'p','nonmetal','1.8','[Ne] 3s² 3p²'],
+        [15,'P','Phosphorus',3,15,'p','nonmetal','2.1','[Ne] 3s² 3p³'],
+        [16,'S','Sulfur',3,16,'p','nonmetal','2.5','[Ne] 3s² 3p⁴'],
+        [17,'Cl','Chlorine',3,17,'p','nonmetal','3.0','[Ne] 3s² 3p⁵'],
+        [18,'Ar','Argon',3,18,'p','noble','','[Ne] 3s² 3p⁶'],
+        [19,'K','Potassium',4,1,'s','s','0.8','[Ar] 4s¹'],
+        [20,'Ca','Calcium',4,2,'s','s','1.0','[Ar] 4s²'],
+        [21,'Sc','Scandium',4,3,'d','d','1.3','[Ar] 3d¹ 4s²'],
+        [22,'Ti','Titanium',4,4,'d','d','1.5','[Ar] 3d² 4s²'],
+        [23,'V','Vanadium',4,5,'d','d','1.6','[Ar] 3d³ 4s²'],
+        [24,'Cr','Chromium',4,6,'d','d','1.6','[Ar] 3d⁵ 4s¹'],
+        [25,'Mn','Manganese',4,7,'d','d','1.5','[Ar] 3d⁵ 4s²'],
+        [26,'Fe','Iron',4,8,'d','d','1.8','[Ar] 3d⁶ 4s²'],
+        [27,'Co','Cobalt',4,9,'d','d','1.8','[Ar] 3d⁷ 4s²'],
+        [28,'Ni','Nickel',4,10,'d','d','1.8','[Ar] 3d⁸ 4s²'],
+        [29,'Cu','Copper',4,11,'d','d','1.9','[Ar] 3d¹⁰ 4s¹'],
+        [30,'Zn','Zinc',4,12,'d','d','1.6','[Ar] 3d¹⁰ 4s²'],
+        [31,'Ga','Gallium',4,13,'p','post','1.6','[Ar] 3d¹⁰ 4s² 4p¹'],
+        [32,'Ge','Germanium',4,14,'p','metalloid','1.8','[Ar] 3d¹⁰ 4s² 4p²'],
+        [33,'As','Arsenic',4,15,'p','metalloid','2.0','[Ar] 3d¹⁰ 4s² 4p³'],
+        [34,'Se','Selenium',4,16,'p','metalloid','2.4','[Ar] 3d¹⁰ 4s² 4p⁴'],
+        [35,'Br','Bromine',4,17,'p','nonmetal','2.8','[Ar] 3d¹⁰ 4s² 4p⁵'],
+        [36,'Kr','Krypton',4,18,'p','noble','','[Ar] 3d¹⁰ 4s² 4p⁶'],
+        [37,'Rb','Rubidium',5,1,'s','s','0.8','[Kr] 5s¹'],
+        [38,'Sr','Strontium',5,2,'s','s','1.0','[Kr] 5s²'],
+        [39,'Y','Yttrium',5,3,'d','d','1.2','[Kr] 4d¹ 5s²'],
+        [40,'Zr','Zirconium',5,4,'d','d','1.4','[Kr] 4d² 5s²'],
+        [41,'Nb','Niobium',5,5,'d','d','1.6','[Kr] 4d⁴ 5s¹'],
+        [42,'Mo','Molybdenum',5,6,'d','d','1.8','[Kr] 4d⁵ 5s¹'],
+        [43,'Tc','Technetium',5,7,'d','d','1.9','[Kr] 4d⁵ 5s²'],
+        [44,'Ru','Ruthenium',5,8,'d','d','2.2','[Kr] 4d⁷ 5s¹'],
+        [45,'Rh','Rhodium',5,9,'d','d','2.2','[Kr] 4d⁸ 5s¹'],
+        [46,'Pd','Palladium',5,10,'d','d','2.2','[Kr] 4d¹⁰ 5s⁰'],
+        [47,'Ag','Silver',5,11,'d','d','1.9','[Kr] 4d¹⁰ 5s¹'],
+        [48,'Cd','Cadmium',5,12,'d','d','1.7','[Kr] 4d¹⁰ 5s²'],
+        [49,'In','Indium',5,13,'p','post','1.7','[Kr] 4d¹⁰ 5s² 5p¹'],
+        [50,'Sn','Tin',5,14,'p','post','1.8','[Kr] 4d¹⁰ 5s² 5p²'],
+        [51,'Sb','Antimony',5,15,'p','metalloid','1.9','[Kr] 4d¹⁰ 5s² 5p³'],
+        [52,'Te','Tellurium',5,16,'p','metalloid','2.1','[Kr] 4d¹⁰ 5s² 5p⁴'],
+        [53,'I','Iodine',5,17,'p','nonmetal','2.5','[Kr] 4d¹⁰ 5s² 5p⁵'],
+        [54,'Xe','Xenon',5,18,'p','noble','','[Kr] 4d¹⁰ 5s² 5p⁶'],
+        [55,'Cs','Cesium',6,1,'s','s','0.7','[Xe] 6s¹'],
+        [56,'Ba','Barium',6,2,'s','s','0.9','[Xe] 6s²'],
+        [57,'La','Lanthanum',6,3,'d','d','1.1','[Xe] 5d¹ 6s²'],
+        // 4f Lanthanoids (58-71)
+        [58,'Ce','Cerium',6,3,'f','f','1.1','[Xe] 4f¹ 5d¹ 6s²'],
+        [59,'Pr','Praseodymium',6,3,'f','f','1.1','[Xe] 4f³ 6s²'],
+        [60,'Nd','Neodymium',6,3,'f','f','1.1','[Xe] 4f⁴ 6s²'],
+        [61,'Pm','Promethium',6,3,'f','f','1.1','[Xe] 4f⁵ 6s²'],
+        [62,'Sm','Samarium',6,3,'f','f','1.2','[Xe] 4f⁶ 6s²'],
+        [63,'Eu','Europium',6,3,'f','f','1.2','[Xe] 4f⁷ 6s²'],
+        [64,'Gd','Gadolinium',6,3,'f','f','1.2','[Xe] 4f⁷ 5d¹ 6s²'],
+        [65,'Tb','Terbium',6,3,'f','f','1.2','[Xe] 4f⁹ 6s²'],
+        [66,'Dy','Dysprosium',6,3,'f','f','1.2','[Xe] 4f¹⁰ 6s²'],
+        [67,'Ho','Holmium',6,3,'f','f','1.2','[Xe] 4f¹¹ 6s²'],
+        [68,'Er','Erbium',6,3,'f','f','1.2','[Xe] 4f¹² 6s²'],
+        [69,'Tm','Thulium',6,3,'f','f','1.2','[Xe] 4f¹³ 6s²'],
+        [70,'Yb','Ytterbium',6,3,'f','f','1.1','[Xe] 4f¹⁴ 6s²'],
+        [71,'Lu','Lutetium',6,3,'f','f','1.2','[Xe] 4f¹⁴ 5d¹ 6s²'],
+        // Back to P6 d & p
+        [72,'Hf','Hafnium',6,4,'d','d','1.3','[Xe] 4f¹⁴ 5d² 6s²'],
+        [73,'Ta','Tantalum',6,5,'d','d','1.5','[Xe] 4f¹⁴ 5d³ 6s²'],
+        [74,'W','Tungsten',6,6,'d','d','1.7','[Xe] 4f¹⁴ 5d⁴ 6s²'],
+        [75,'Re','Rhenium',6,7,'d','d','1.9','[Xe] 4f¹⁴ 5d⁵ 6s²'],
+        [76,'Os','Osmium',6,8,'d','d','2.2','[Xe] 4f¹⁴ 5d⁶ 6s²'],
+        [77,'Ir','Iridium',6,9,'d','d','2.2','[Xe] 4f¹⁴ 5d⁷ 6s²'],
+        [78,'Pt','Platinum',6,10,'d','d','2.2','[Xe] 4f¹⁴ 5d⁹ 6s¹'],
+        [79,'Au','Gold',6,11,'d','d','2.4','[Xe] 4f¹⁴ 5d¹⁰ 6s¹'],
+        [80,'Hg','Mercury',6,12,'d','d','1.9','[Xe] 4f¹⁴ 5d¹⁰ 6s²'],
+        [81,'Tl','Thallium',6,13,'p','post','1.8','[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p¹'],
+        [82,'Pb','Lead',6,14,'p','post','1.9','[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p²'],
+        [83,'Bi','Bismuth',6,15,'p','post','1.9','[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p³'],
+        [84,'Po','Polonium',6,16,'p','post','2.0','[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁴'],
+        [85,'At','Astatine',6,17,'p','nonmetal','2.2','[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁵'],
+        [86,'Rn','Radon',6,18,'p','noble','','[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁶'],
+        [87,'Fr','Francium',7,1,'s','s','0.7','[Rn] 7s¹'],
+        [88,'Ra','Radium',7,2,'s','s','0.9','[Rn] 7s²'],
+        [89,'Ac','Actinium',7,3,'d','d','1.1','[Rn] 6d¹ 7s²'],
+        // 5f Actinoids (90-103)
+        [90,'Th','Thorium',7,3,'f','f','1.3','[Rn] 6d² 7s²'],
+        [91,'Pa','Protactinium',7,3,'f','f','1.5','[Rn] 5f² 6d¹ 7s²'],
+        [92,'U','Uranium',7,3,'f','f','1.4','[Rn] 5f³ 6d¹ 7s²'],
+        [93,'Np','Neptunium',7,3,'f','f','1.4','[Rn] 5f⁴ 6d¹ 7s²'],
+        [94,'Pu','Plutonium',7,3,'f','f','1.3','[Rn] 5f⁶ 7s²'],
+        [95,'Am','Americium',7,3,'f','f','1.3','[Rn] 5f⁷ 7s²'],
+        [96,'Cm','Curium',7,3,'f','f','1.3','[Rn] 5f⁷ 6d¹ 7s²'],
+        [97,'Bk','Berkelium',7,3,'f','f','1.3','[Rn] 5f⁹ 7s²'],
+        [98,'Cf','Californium',7,3,'f','f','1.3','[Rn] 5f¹⁰ 7s²'],
+        [99,'Es','Einsteinium',7,3,'f','f','1.3','[Rn] 5f¹¹ 7s²'],
+        [100,'Fm','Fermium',7,3,'f','f','1.3','[Rn] 5f¹² 7s²'],
+        [101,'Md','Mendelevium',7,3,'f','f','1.3','[Rn] 5f¹³ 7s²'],
+        [102,'No','Nobelium',7,3,'f','f','1.3','[Rn] 5f¹⁴ 7s²'],
+        [103,'Lr','Lawrencium',7,3,'f','f','1.3','[Rn] 5f¹⁴ 6d¹ 7s²'],
+        // Back to P7 d & p (104-118)
+        [104,'Rf','Rutherfordium',7,4,'d','d','','[Rn] 5f¹⁴ 6d² 7s²'],
+        [105,'Db','Dubnium',7,5,'d','d','','[Rn] 5f¹⁴ 6d³ 7s²'],
+        [106,'Sg','Seaborgium',7,6,'d','d','','[Rn] 5f¹⁴ 6d⁴ 7s²'],
+        [107,'Bh','Bohrium',7,7,'d','d','','[Rn] 5f¹⁴ 6d⁵ 7s²'],
+        [108,'Hs','Hassium',7,8,'d','d','','[Rn] 5f¹⁴ 6d⁶ 7s²'],
+        [109,'Mt','Meitnerium',7,9,'d','d','','[Rn] 5f¹⁴ 6d⁷ 7s²'],
+        [110,'Ds','Darmstadtium',7,10,'d','d','','[Rn] 5f¹⁴ 6d⁸ 7s²'],
+        [111,'Rg','Roentgenium',7,11,'d','d','','[Rn] 5f¹⁴ 6d¹⁰ 7s¹'],
+        [112,'Cn','Copernicium',7,12,'d','d','','[Rn] 5f¹⁴ 6d¹⁰ 7s²'],
+        [113,'Nh','Nihonium',7,13,'p','post','','[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹'],
+        [114,'Fl','Flerovium',7,14,'p','post','','[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p²'],
+        [115,'Mc','Moscovium',7,15,'p','post','','[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p³'],
+        [116,'Lv','Livermorium',7,16,'p','post','','[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁴'],
+        [117,'Ts','Tennessine',7,17,'p','nonmetal','','[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁵'],
+        [118,'Og','Oganesson',7,18,'p','noble','','[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁶']
+      ];
+
+      const ptGrid = document.getElementById('ptGrid');
+      const fblockGrid = document.getElementById('fblockGrid');
+      const cellMap = new Map();
+
+      // 1. Render Group Headers (Cols 2..19, Row 1) and Period Headers (Col 1, Rows 2..8)
+      function renderHeaders() {
+        const corner = document.createElement('div');
+        corner.className = 'grp-hdr';
+        corner.style.gridColumn = '1';
+        corner.style.gridRow = '1';
+        corner.innerHTML = '<span class="grp-roman">G/P</span>';
+        ptGrid.appendChild(corner);
+
+        for (let g = 1; g <= 18; g++) {
+          const gh = document.createElement('div');
+          gh.className = 'grp-hdr';
+          gh.style.gridColumn = String(g + 1);
+          gh.style.gridRow = '1';
+          gh.innerHTML = `<span class="grp-num">${g}</span><span class="grp-roman">${GROUP_ROMAN[g]}</span>`;
+          ptGrid.appendChild(gh);
+        }
+
+        for (let p = 1; p <= 7; p++) {
+          const ph = document.createElement('div');
+          ph.className = 'per-hdr';
+          ph.style.gridColumn = '1';
+          ph.style.gridRow = String(p + 1);
+          ph.textContent = p;
+          ptGrid.appendChild(ph);
+        }
+      }
+
+      // 2. Build Individual Element Cell
+      function createElementCell(el) {
+        const [z, sym, name, p, g, blk, cat, en, ec] = el;
+        const cell = document.createElement('div');
+        cell.className = `el-cell cat-${cat}`;
+        cell.dataset.z = z;
+        cell.dataset.sym = sym.toLowerCase();
+        cell.dataset.name = name.toLowerCase();
+
+        // Build badges string
+        let badgesHtml = '';
+        if (D_S1.has(sym)) badgesHtml += '<span class="bdg bdg-s1" title="d-Block s¹ Exception">★</span>';
+        if (D_S0.has(sym)) badgesHtml += '<span class="bdg bdg-s0" title="d-Block s⁰ Exception (Pd)">✦</span>';
+        if (POS_EGH.has(sym)) badgesHtml += '<span class="bdg bdg-pos" title="Positive ΔegH (Endothermic)">+</span>';
+        if (AMPHOTERIC.has(sym)) badgesHtml += '<span class="bdg bdg-amp" title="Amphoteric Oxide">◆</span>';
+
+        // Corner micro-tags for Metalloids (5), Si (11th/12th NCERT), and Eu (largest 4f)
+        let cornerTag = '';
+        if (METALLOIDS_5.has(sym)) {
+          cornerTag = '<span class="met-tag">M</span>';
+        } else if (sym === 'Si') {
+          cornerTag = '<span class="si-tag" title="11th NCERT Metalloid, 12th Non-metal">11M</span>';
+        } else if (sym === 'Eu') {
+          cornerTag = '<span class="eu-tag" title="Largest neutral 4f radius">MAX</span>';
+        }
+
+        cell.innerHTML = `
+          ${cornerTag}
+          <div class="el-top">
+            <span class="el-z">${z}</span>
+            <span class="el-en">${en}</span>
+          </div>
+          <div class="el-sym">${sym}</div>
+          <div class="el-bot">
+            <span class="el-name">${name}</span>
+            <span class="el-badges">${badgesHtml}</span>
+          </div>
+        `;
+
+        cell.addEventListener('click', () => openModal(el));
+        cellMap.set(z, { el, cell });
+        return cell;
+      }
+
+      // 3. Render All 118 Elements
+      function renderElements() {
+        ELEMENTS.forEach(el => {
+          const [z, , , p, g] = el;
+          const cell = createElementCell(el);
+
+          if (z >= 58 && z <= 71) {
+            // 4f Lanthanoids: Row 1, Cols 6..19
+            cell.style.gridRow = '1';
+            cell.style.gridColumn = String(z - 58 + 6);
+            fblockGrid.appendChild(cell);
+          } else if (z >= 90 && z <= 103) {
+            // 5f Actinoids: Row 2, Cols 6..19
+            cell.style.gridRow = '2';
+            cell.style.gridColumn = String(z - 90 + 6);
+            fblockGrid.appendChild(cell);
+          } else {
+            // Main Table: Row p+1, Col g+1
+            cell.style.gridRow = String(p + 1);
+            cell.style.gridColumn = String(g + 1);
+            ptGrid.appendChild(cell);
+          }
+        });
+      }
+
+      // 4. Filter & Search Logic
+      let activeFilter = 'all';
+      const searchBox = document.getElementById('searchBox');
+      const filterButtons = document.querySelectorAll('#filterBar .btn');
+
+      function applyFilters() {
+        const q = searchBox.value.trim().toLowerCase();
+
+        cellMap.forEach(({ el, cell }) => {
+          const [z, sym, name] = el;
+          let matchFilter = true;
+
+          if (activeFilter === 'dExc') matchFilter = D_S1.has(sym) || D_S0.has(sym);
+          else if (activeFilter === 'posEgh') matchFilter = POS_EGH.has(sym);
+          else if (activeFilter === 'metalloid') matchFilter = METALLOIDS_5.has(sym);
+          else if (activeFilter === 'amph') matchFilter = AMPHOTERIC.has(sym);
+          else if (activeFilter === 'diag') matchFilter = DIAGONAL.has(sym);
+
+          let matchSearch = true;
+          if (q) {
+            matchSearch = String(z) === q || sym.toLowerCase().includes(q) || name.toLowerCase().includes(q);
+          }
+
+          const isMatch = matchFilter && matchSearch;
+          const isFiltering = activeFilter !== 'all' || q !== '';
+
+          cell.classList.toggle('dimmed', isFiltering && !isMatch);
+          cell.classList.toggle('highlighted', isFiltering && isMatch);
+        });
+      }
+
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.dataset.filter;
+          applyFilters();
+        });
+      });
+
+      searchBox.addEventListener('input', applyFilters);
+      searchBox.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          const q = searchBox.value.trim().toLowerCase();
+          if (!q) return;
+          for (const { el } of cellMap.values()) {
+            const [z, sym, name] = el;
+            if (String(z) === q || sym.toLowerCase() === q || name.toLowerCase().startsWith(q)) {
+              openModal(el);
+              break;
+            }
+          }
+        }
+      });
+
+      // 5. Modal Popup Logic
+      const modal = document.getElementById('elModal');
+      const mClose = document.getElementById('mClose');
+
+      function openModal(el) {
+        const [z, sym, name, p, g, blk, cat, en, ec] = el;
+
+        const symBox = document.getElementById('mSymBox');
+        symBox.className = `modal-sym-box cat-${cat}`;
+
+        document.getElementById('mZ').textContent = z;
+        document.getElementById('mSym').textContent = sym;
+        document.getElementById('mName').textContent = name;
+        document.getElementById('mCat').textContent = `${CAT_LABELS[cat] || cat} • ${blk}-block`;
+        document.getElementById('mGroup').textContent = `${g} (${GROUP_ROMAN[g]})`;
+        document.getElementById('mPerBlk').textContent = `Period ${p} • ${blk}-block`;
+        document.getElementById('mEn').textContent = en ? en : '—';
+        document.getElementById('mEc').textContent = ec;
+
+        // Build contextual lecture hint
+        let hintText = LECTURE_HINTS[sym] || '';
+        if (!hintText) {
+          if (z >= 104 && z <= 118) {
+            hintText = `Superheavy element (Z=${z}). Group Hint: Last ${z >= 110 ? '2 digits' : 'digit'} = Group ${g}. Use IUPAC digits for systematic naming.`;
+          } else if (blk === 'f') {
+            hintText = `Inner Transition (${z <= 71 ? '4f Lanthanoid' : '5f Actinoid'}) in Group 3 (IIIB). Most common oxidation state is +3.`;
+          } else if (blk === 'd') {
+            hintText = `d-Block transition metal (standard s² configuration). Recall 4d ≈ 5d size due to Lanthanoid Contraction (G4–G12).`;
+          } else if (cat === 's') {
+            hintText = `s-Block reactive metal (Group ${g}). Forms basic oxides. Metallic character increases down the group.`;
+          } else {
+            hintText = `Main group (${blk}-block) element in Period ${p}, Group ${g} (${GROUP_ROMAN[g]}).`;
+          }
+        }
+        document.getElementById('mHint').textContent = hintText;
+
+        modal.classList.add('open');
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+      }
+
+      mClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      // 6. Print Button Handler
+      document.getElementById('btnPrint').addEventListener('click', () => {
+        window.print();
+      });
+
+      // Initialize
+      renderHeaders();
+      renderElements();
+    })();
+  </script>
+</body>
+</html>

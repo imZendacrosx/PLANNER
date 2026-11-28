@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phase 2 OS — JEE Attempt 2, JEE Advanced & CBSE Class XII Boards</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .clean-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    }
+    .clean-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .navbar-glass {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+  </style>
+</head>
+<body class="selection:bg-indigo-600 selection:text-white min-h-screen flex flex-col">
+
+  <!-- Active Alarm Banner -->
+  <div id="alarm-banner" class="hidden fixed top-0 left-0 right-0 z-50 bg-rose-600 text-white px-4 py-3 shadow-lg flex items-center justify-between animate-pulse">
+    <div class="flex items-center gap-3 max-w-7xl mx-auto w-full justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="text-xl">🔔</span>
+        <span id="alarm-banner-text" class="text-sm font-bold tracking-tight">Focus session complete! 10-Second Alert Alarm Active</span>
+        <span id="alarm-countdown" class="bg-white/20 px-2 py-0.5 rounded text-xs font-mono font-extrabold">10s</span>
+      </div>
+      <button id="alarm-banner-stop" class="bg-white text-rose-700 hover:bg-rose-50 text-xs font-extrabold px-3.5 py-1.5 rounded-lg shadow transition">
+        Stop Alarm (Silence)
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
+
+  <!-- Top Sticky Navigation (Dedicated Phase 2 Website) -->
+  <header class="sticky top-0 z-40 navbar-glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-sm tracking-wider shadow-sm shrink-0 mono">
+          P2
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-snug">Phase 2 OS — Attempt 2, Adv &amp; CBSE XII</h1>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+              Standalone Phase 2
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 font-medium">Post-Session 1 Chapters • JEE Main S2 &amp; Adv • CBSE 2027 Date Sheet • 90/15 Pomodoro</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Live Study Slot Indicator -->
+        <div class="flex items-center gap-2.5 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl shadow-xs">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-600"></span>
+          </span>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span id="current-slot-name" class="text-[10px] font-bold uppercase tracking-wider text-slate-700">Slot 1</span>
+              <span id="slot-time-left" class="text-[10px] font-mono text-slate-400 hidden sm:inline">0%</span>
+            </div>
+            <div id="countdown-slot" class="text-xs sm:text-sm font-extrabold font-mono text-slate-900 leading-none">--:--:--</div>
+          </div>
+        </div>
+
+        <!-- 90/15 Pomodoro Header Pill -->
+        <button id="pomo-header-pill" class="flex items-center gap-2 bg-white hover:bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl shadow-xs transition text-left cursor-pointer" title="Jump to 90/15 Pomodoro Focus Engine">
+          <span class="relative flex h-2 w-2 shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-600"></span>
+          </span>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span id="pomo-pill-label" class="text-[10px] font-bold uppercase tracking-wider text-blue-700">90m Focus</span>
+              <span id="pomo-pill-cycle" class="text-[10px] font-mono text-slate-400 hidden sm:inline">Cycle</span>
+            </div>
+            <div id="pomo-pill-timer" class="text-xs sm:text-sm font-extrabold font-mono text-slate-900 leading-none">90:00</div>
+          </div>
+        </button>
+
+        <!-- Backup & Restore Buttons -->
+        <div class="flex items-center gap-1.5">
+          <button id="btn-export" title="Export Phase 2 Backup JSON" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 shadow-xs transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span class="hidden lg:inline">Backup</span>
+          </button>
+          <label for="input-import" title="Restore Phase 2 JSON Backup" class="cursor-pointer px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 shadow-xs transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            <span class="hidden lg:inline">Restore</span>
+            <input id="input-import" type="file" accept=".json" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Phase 2 Playlists & Exam Track Hub -->
+    <section class="clean-card p-4 sm:p-5 bg-white border border-indigo-200/80 space-y-4">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-600 text-white">Dedicated Phase 2 Website</span>
+            <span class="text-xs text-slate-500 font-medium">Remaining Chapters • JEE Attempt 2 • JEE Advanced • CBSE Class XII Boards</span>
+          </div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 mt-1">Phase 2 Execution Command Center (Separate from Phase 1)</h2>
+        </div>
+
+        <!-- Track Switcher Pills -->
+        <div id="track-switcher" class="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200 w-full lg:w-auto overflow-x-auto no-scrollbar">
+          <button data-track="ALL" class="track-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white shadow-xs transition whitespace-nowrap">
+            All Phase 2 (<span id="trk-cnt-ALL">40</span>)
+          </button>
+          <button data-track="JEE" class="track-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition whitespace-nowrap">
+            ⚡ JEE Main 2 &amp; Adv (<span id="trk-cnt-JEE">32</span>)
+          </button>
+          <button data-track="CBSE" class="track-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition whitespace-nowrap">
+            📘 CBSE Class XII Boards (<span id="trk-cnt-CBSE">8</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- Phase 2 Official Playlists Strip -->
+      <div class="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <a href="https://youtube.com/playlist?list=PLxyGaR3hEy3gYPGsrnKx-XAi3yV6rocEx" target="_blank" rel="noopener" class="flex items-center justify-between p-2.5 rounded-xl bg-blue-50/70 hover:bg-blue-100/70 border border-blue-200 transition group">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs font-bold shrink-0">P</span>
+            <div>
+              <div class="text-xs font-bold text-blue-950">Manzil 2026: Complete Physics</div>
+              <div class="text-[10px] text-blue-700">JEE Main + Advanced One-Shot Playlist</div>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-blue-700 group-hover:translate-x-0.5 transition">↗</span>
+        </a>
+
+        <a href="https://youtube.com/playlist?list=PLyPKXBZHHX1HGDSFsD1d4yv8u6yjn0Mei" target="_blank" rel="noopener" class="flex items-center justify-between p-2.5 rounded-xl bg-emerald-50/70 hover:bg-emerald-100/70 border border-emerald-200 transition group">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs font-bold shrink-0">C</span>
+            <div>
+              <div class="text-xs font-bold text-emerald-950">Chemistry Main + Adv Playlist</div>
+              <div class="text-[10px] text-emerald-700">Ionic Eq, Salt Analysis &amp; Adv Concepts</div>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-emerald-700 group-hover:translate-x-0.5 transition">↗</span>
+        </a>
+
+        <a href="https://youtube.com/playlist?list=PLxyGaR3hEy3hJnlzYRfM6-sFuIEj0WRoC" target="_blank" rel="noopener" class="flex items-center justify-between p-2.5 rounded-xl bg-purple-50/70 hover:bg-purple-100/70 border border-purple-200 transition group">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-purple-600 text-white flex items-center justify-center text-xs font-bold shrink-0">M</span>
+            <div>
+              <div class="text-xs font-bold text-purple-950">Manzil 2026: Complete Maths</div>
+              <div class="text-[10px] text-purple-700">Conics, P&amp;C, Probability, Complex &amp; Adv</div>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-purple-700 group-hover:translate-x-0.5 transition">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- CBSE Class XII Senior School Certificate Examination Schedule Card -->
+    <section class="clean-card p-4 sm:p-5 border-l-4 border-l-amber-600 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 border border-amber-200 flex items-center justify-center font-bold text-sm shrink-0">📘</span>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">Class XII — Senior School Certificate Examination Schedule</h3>
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-200">10:30 AM – 01:30 PM</span>
+            </div>
+            <p class="text-xs text-slate-500">Click any exam pill to filter board prep targets in the grid below.</p>
+          </div>
+        </div>
+        <span id="next-cbse-countdown" class="text-xs font-mono font-bold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200 self-start sm:self-auto">
+          Next Board Exam: --d
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-slate-200 bg-slate-50 text-slate-600">
+              <th class="py-2 px-3 font-bold rounded-tl-lg">Day &amp; Date</th>
+              <th class="py-2 px-3 font-bold">Time</th>
+              <th class="py-2 px-3 font-bold">Subject Code</th>
+              <th class="py-2 px-3 font-bold">Subject Name</th>
+              <th class="py-2 px-3 font-bold text-right rounded-tr-lg">Countdown</th>
+            </tr>
+          </thead>
+          <tbody id="cbse-schedule-tbody" class="divide-y divide-slate-100">
+            <!-- Populated dynamically with live day countdowns -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Active Spotlight Bar -->
+    <section class="clean-card p-4 sm:p-5 border-l-4 border-l-indigo-600 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+      <div class="flex items-start sm:items-center gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 flex items-center justify-center font-bold text-lg shrink-0">
+          🎯
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-600 text-white">Next Active Target</span>
+            <span id="spotlight-seq-badge" class="text-xs font-bold font-mono text-slate-700 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">#1</span>
+            <span id="spotlight-subj-badge" class="text-[11px] font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">Physics</span>
+          </div>
+          <h2 id="spotlight-title" class="text-base sm:text-lg font-bold text-slate-900 mt-1">CENTRE OF MASS &amp; COLLISIONS</h2>
+          <p id="spotlight-subtitle" class="text-xs text-slate-500 mt-0.5">Complete One-Shot + solve 50 JEE Main &amp; Advanced multi-concept PYQs.</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-end border-t lg:border-t-0 pt-3 lg:pt-0 border-slate-100">
+        <a id="spotlight-yt-btn" href="#" target="_blank" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-rose-600" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+          Open Playlist / Lecture
+        </a>
+        <button id="spotlight-jump-btn" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 transition">
+          Locate Card ↓
+        </button>
+      </div>
+    </section>
+
+    <!-- Exam Countdown Cards (4 Cards: CBSE XII Next, JEE Main S2, JEE Advanced, CBSE Final CS) -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="clean-card p-5 border-l-4 border-l-amber-600">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">CBSE XII Start (042)</span>
+          <span class="text-xs font-mono text-slate-500 font-semibold">16 Feb 2027</span>
+        </div>
+        <div class="flex items-baseline gap-2 mt-1">
+          <span id="stat-cbse-start-days" class="text-3xl font-extrabold font-mono text-slate-900">--</span>
+          <span class="text-xs font-bold uppercase text-slate-500">Days Left</span>
+        </div>
+        <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+          <span>Physics (042) Day 1</span>
+          <span id="stat-cbse-start-hours" class="font-mono text-amber-700 font-bold">--</span>
+        </div>
+      </div>
+
+      <div class="clean-card p-5 border-l-4 border-l-indigo-600">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">JEE Main S2</span>
+          <span class="text-xs font-mono text-slate-500 font-semibold">02 Apr 2027</span>
+        </div>
+        <div class="flex items-baseline gap-2 mt-1">
+          <span id="stat-jee2-days" class="text-3xl font-extrabold font-mono text-slate-900">--</span>
+          <span class="text-xs font-bold uppercase text-slate-500">Days Left</span>
+        </div>
+        <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+          <span>Attempt 2 Target: 190+</span>
+          <span id="stat-jee2-hours" class="font-mono text-indigo-600 font-bold">--</span>
+        </div>
+      </div>
+
+      <div class="clean-card p-5 border-l-4 border-l-purple-600">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-200">JEE Advanced</span>
+          <span class="text-xs font-mono text-slate-500 font-semibold">23 May 2027</span>
+        </div>
+        <div class="flex items-baseline gap-2 mt-1">
+          <span id="stat-adv-days" class="text-3xl font-extrabold font-mono text-slate-900">--</span>
+          <span class="text-xs font-bold uppercase text-slate-500">Days Left</span>
+        </div>
+        <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+          <span>Paper 1 + Paper 2</span>
+          <span id="stat-adv-hours" class="font-mono text-purple-600 font-bold">--</span>
+        </div>
+      </div>
+
+      <div class="clean-card p-5 border-l-4 border-l-emerald-600">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">CBSE CS (083)</span>
+          <span class="text-xs font-mono text-slate-500 font-semibold">31 Mar 2027</span>
+        </div>
+        <div class="flex items-baseline gap-2 mt-1">
+          <span id="stat-cbse-end-days" class="text-3xl font-extrabold font-mono text-slate-900">--</span>
+          <span class="text-xs font-bold uppercase text-slate-500">Days Left</span>
+        </div>
+        <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+          <span>Final Board Subject</span>
+          <span id="stat-cbse-end-hours" class="font-mono text-emerald-600 font-bold">--</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phase 2 Progress & Notes Vault Metrics -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="clean-card p-4">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Notes Linked</span>
+          <span id="stat-notes-pct" class="text-xs font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">0%</span>
+        </div>
+        <div class="text-xl font-extrabold font-mono text-slate-900">
+          <span id="stat-notes-count">0</span> <span class="text-xs font-normal text-slate-500">/ <span class="total-view-targets">40</span> Targets</span>
+        </div>
+        <div class="w-full bg-slate-100 rounded-full h-1.5 mt-2.5 overflow-hidden">
+          <div id="bar-notes-ready" class="bg-emerald-600 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="text-[11px] text-slate-400 mt-1.5 flex justify-between">
+          <span>Local HTML / Cloud Notes</span>
+          <span id="stat-notes-remaining">40 unlinked</span>
+        </div>
+      </div>
+
+      <div class="clean-card p-4">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Revised &amp; Mastered</span>
+          <span id="stat-revised-pct" class="text-xs font-mono font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">0%</span>
+        </div>
+        <div class="text-xl font-extrabold font-mono text-slate-900">
+          <span id="stat-revised-count">0</span> <span class="text-xs font-normal text-slate-500">/ <span class="total-view-targets">40</span> Targets</span>
+        </div>
+        <div class="w-full bg-slate-100 rounded-full h-1.5 mt-2.5 overflow-hidden">
+          <div id="bar-revised" class="bg-slate-900 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="text-[11px] text-slate-400 mt-1.5 flex justify-between">
+          <span>Active Checkboxes Checked</span>
+          <span id="stat-watched-badge">0 Watched</span>
+        </div>
+      </div>
+
+      <div class="clean-card p-4">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Targets Watched</span>
+          <span id="stat-watched-pct" class="text-xs font-mono font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">0%</span>
+        </div>
+        <div class="text-xl font-extrabold font-mono text-slate-900">
+          <span id="stat-watched-count">0</span> <span class="text-xs font-normal text-slate-500">/ <span class="total-view-targets">40</span> Targets</span>
+        </div>
+        <div class="w-full bg-slate-100 rounded-full h-1.5 mt-2.5 overflow-hidden">
+          <div id="bar-watched" class="bg-blue-600 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="text-[11px] text-slate-400 mt-1.5 flex justify-between">
+          <span>Phase 2 Completion</span>
+          <span id="stat-later-badge">0 Later</span>
+        </div>
+      </div>
+
+      <div class="clean-card p-4">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">PYQs &amp; Board Qs</span>
+          <span id="stat-pyq-pct" class="text-xs font-mono font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">0%</span>
+        </div>
+        <div class="text-xl font-extrabold font-mono text-slate-900">
+          <span id="stat-pyq-count">0</span> <span class="text-xs font-normal text-slate-500">/ <span id="stat-pyq-goal">2,000</span> Qs</span>
+        </div>
+        <div class="w-full bg-slate-100 rounded-full h-1.5 mt-2.5 overflow-hidden">
+          <div id="bar-pyq-progress" class="bg-amber-600 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="text-[11px] text-slate-400 mt-1.5 flex justify-between">
+          <span>50 Qs / Target Standard</span>
+          <span>JEE + CBSE Sample</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 90/15 Pomodoro Focus Engine with 10-Second Alarm -->
+    <section id="pomodoro-station" class="clean-card p-5 sm:p-6 space-y-5">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center font-bold text-lg shrink-0">
+            ⏱️
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-base font-bold text-slate-900">90/15 Deep Focus Pomodoro</h2>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">
+                90m Deep Work + 15m Break
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">
+              10-Second Polyphonic Alarm • Timetable Sync &amp; Manual Timer • Mon–Sat Deep Sprints &amp; Sunday Mocks
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center bg-slate-100 p-1 rounded-lg border border-slate-200">
+            <button id="pomo-mode-auto" class="px-2.5 py-1 rounded text-xs font-bold transition bg-white text-slate-900 shadow-xs">
+              ⚡ Timetable Sync
+            </button>
+            <button id="pomo-mode-manual" class="px-2.5 py-1 rounded text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+              🕹️ Manual 90m
+            </button>
+          </div>
+
+          <button id="pomo-sound-toggle" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-slate-50 border border-slate-200 shadow-xs transition flex items-center gap-1.5 text-slate-700">
+            <span id="pomo-sound-icon">🔔</span>
+            <span id="pomo-sound-text">Chime On</span>
+          </button>
+          <button id="pomo-sound-test" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition" title="Preview 10-Second Alarm">
+            Test Alarm (10s 🔔)
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 flex flex-col justify-between p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <span id="pomo-phase-badge" class="px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wide bg-blue-100 text-blue-800 border border-blue-200">
+              🔥 90m Deep Focus
+            </span>
+            <span id="pomo-cycle-pct-badge" class="text-xs font-mono font-bold text-slate-500">0%</span>
+          </div>
+
+          <div class="text-center py-2">
+            <div id="pomo-main-countdown" class="text-5xl sm:text-6xl font-extrabold font-mono text-slate-900 tracking-tight">
+              90:00
+            </div>
+            <p id="pomo-sub-label" class="text-xs text-slate-500 font-medium mt-2">
+              Focus mode active. Study one chapter lecture or solve 50 PYQs without distraction.
+            </p>
+
+            <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden mt-4">
+              <div id="pomo-progress-bar" class="bg-slate-900 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-200">
+            <div id="pomo-manual-controls" class="hidden flex items-center gap-2">
+              <button id="pomo-btn-play" class="flex-1 py-2 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 transition flex items-center justify-center gap-1.5">
+                <span id="pomo-btn-play-icon">▶</span> <span id="pomo-btn-play-text">Start Focus</span>
+              </button>
+              <button id="pomo-btn-reset-work" class="px-3 py-2 rounded-lg text-xs font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition">
+                90m Work
+              </button>
+              <button id="pomo-btn-reset-rest" class="px-3 py-2 rounded-lg text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition">
+                15m Break
+              </button>
+            </div>
+
+            <div id="pomo-auto-info" class="flex items-center justify-between text-xs text-slate-600 bg-white px-3 py-2 rounded-lg border border-slate-200">
+              <span class="flex items-center gap-2">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+                </span>
+                <span id="pomo-slot-context" class="font-medium">Synced with live study slot</span>
+              </span>
+              <button id="pomo-btn-log-cycle" class="font-bold text-blue-600 hover:text-blue-800 transition">
+                + Mark 90m Done ✓
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col justify-between space-y-3">
+          <div class="grid grid-cols-3 gap-3">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Today's Cycles</span>
+              <div class="flex items-baseline gap-1 mt-0.5">
+                <span id="pomo-stat-completed" class="text-xl font-extrabold font-mono text-slate-900">0</span>
+                <span class="text-xs text-slate-400 font-mono">Completed</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Deep Work Logged</span>
+              <div class="flex items-baseline gap-1 mt-0.5">
+                <span id="pomo-stat-hours" class="text-xl font-extrabold font-mono text-emerald-600">0.0</span>
+                <span class="text-xs text-slate-400 font-mono">Hours</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Alarm Duration</span>
+              <div class="flex items-baseline gap-1 mt-0.5">
+                <span class="text-xl font-extrabold font-mono text-slate-900">10s</span>
+                <span class="text-xs text-slate-400 font-mono">Melodic Chime</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-2.5 text-xs">
+            <div class="flex items-center justify-between pb-1.5 border-b border-slate-100">
+              <span class="font-bold text-slate-700">90/15 Daily Schedule Blocks (90m Work + 15m Rest)</span>
+              <span class="text-[11px] text-slate-400">Click pill to toggle complete</span>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-semibold text-slate-600 mb-1">
+                <span>📚 Slot 1: Morning Deep Focus (07:00 – 14:00)</span>
+                <span class="font-mono text-slate-400">4 Cycles (90m + 15m)</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5" id="pomo-grid-slot1"></div>
+            </div>
+
+            <div class="px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between text-[11px] text-slate-600">
+              <span>🍱 Lunch &amp; Recovery: 14:00 – 16:00 (2h Break)</span>
+              <span class="text-[10px] font-semibold bg-slate-200 px-1.5 py-0.5 rounded text-slate-700">Rest</span>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-semibold text-slate-600 mb-1">
+                <span>⚡ Slot 2: Afternoon Power Block (16:00 – 19:00)</span>
+                <span class="font-mono text-slate-400">2 Cycles (90m focus + sprint)</span>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5" id="pomo-grid-slot2"></div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-semibold text-slate-600 mb-1">
+                <span>🌙 Slot 3: Night PYQ Sprint (20:00 – 22:30)</span>
+                <span class="font-mono text-slate-400">1 Full 90m + 45m Wrap-up</span>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5" id="pomo-grid-slot3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search, Filter & View Controls -->
+    <section class="clean-card p-4 space-y-3.5">
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div class="relative flex-1">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
+          <input id="search-input" type="text" placeholder="Search by #, title, subject code (042, 043, 301, 041, 083), rotation, conics, advanced..." class="w-full pl-9 pr-4 py-2 rounded-lg text-xs font-medium bg-slate-50 border border-slate-200 focus:outline-none focus:ring-1 focus:ring-slate-900 transition" />
+        </div>
+
+        <div id="status-tabs" class="flex items-center gap-1 bg-slate-100 p-1 rounded-lg overflow-x-auto no-scrollbar shrink-0">
+          <button data-status="ALL" class="status-tab bg-white text-slate-900 shadow-xs px-3 py-1.5 rounded-md text-xs font-bold transition whitespace-nowrap">
+            All (<span id="cnt-ALL">40</span>)
+          </button>
+          <button data-status="pending" class="status-tab text-slate-600 hover:text-slate-900 px-3 py-1.5 rounded-md text-xs font-medium transition whitespace-nowrap">
+            ⏳ Pending (<span id="cnt-pending">0</span>)
+          </button>
+          <button data-status="watched" class="status-tab text-slate-600 hover:text-slate-900 px-3 py-1.5 rounded-md text-xs font-medium transition whitespace-nowrap">
+            📺 Watched (<span id="cnt-watched">0</span>)
+          </button>
+          <button data-status="later" class="status-tab text-slate-600 hover:text-slate-900 px-3 py-1.5 rounded-md text-xs font-medium transition whitespace-nowrap">
+            🔖 Later (<span id="cnt-later">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2 border-t border-slate-100">
+        <div id="subject-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <button data-subj="ALL" class="subj-chip px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white transition">All Subjects</button>
+          <button data-subj="PHYSICS" class="subj-chip px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Physics (042)</button>
+          <button data-subj="CHEMISTRY" class="subj-chip px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Chemistry (043)</button>
+          <button data-subj="MATHS" class="subj-chip px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Maths (041/241)</button>
+          <button data-subj="ENGLISH" class="subj-chip px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">English (001/301)</button>
+          <button data-subj="CS" class="subj-chip px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">CS (083)</button>
+          <button data-subj="ADVANCED" class="subj-chip px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition">🎯 JEE Adv Drills</button>
+          <button data-subj="MOCK" class="subj-chip px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Mocks</button>
+        </div>
+
+        <div class="text-xs text-slate-500 font-medium self-end sm:self-auto">
+          Showing <strong id="visible-count" class="text-slate-900 font-mono">40</strong> targets
+        </div>
+      </div>
+    </section>
+
+    <!-- Phase 2 Cards Grid -->
+    <section id="roadmap-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pb-16">
+      <!-- Injected via JavaScript -->
+    </section>
+
+  </main>
+
+  <!-- Modal for Linking Note Files -->
+  <div class="modal-backdrop" id="linkModal">
+    <div class="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div>
+        <h3 id="modalChapterTitle" class="text-base font-bold text-slate-900">Link Revision Notes</h3>
+        <p id="modalChapterMeta" class="text-xs text-slate-500 mt-1">
+          Enter local HTML filename or external URL for this Phase 2 target.
+        </p>
+      </div>
+
+      <div class="space-y-1.5">
+        <label for="noteFileInput" class="text-xs font-semibold text-slate-700 block">HTML File Path or URL</label>
+        <input type="text" id="noteFileInput" placeholder="e.g. cbse-physics-042.html or https://..." class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono text-xs focus:outline-none focus:ring-1 focus:ring-slate-900" />
+      </div>
+
+      <div class="flex items-center justify-between pt-2">
+        <button id="clearLinkBtn" class="text-xs font-semibold text-rose-600 hover:text-rose-800 transition">
+          Remove Link
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="cancelModalBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+            Cancel
+          </button>
+          <button id="saveLinkBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 transition">
+            Save Note Link
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PLAYLIST_PHYSICS = "https://youtube.com/playlist?list=PLxyGaR3hEy3gYPGsrnKx-XAi3yV6rocEx";
+    const PLAYLIST_CHEM    = "https://youtube.com/playlist?list=PLyPKXBZHHX1HGDSFsD1d4yv8u6yjn0Mei";
+    const PLAYLIST_MATHS   = "https://youtube.com/playlist?list=PLxyGaR3hEy3hJnlzYRfM6-sFuIEj0WRoC";
+
+    // OFFICIAL CLASS XII SENIOR SCHOOL CERTIFICATE EXAMINATION SCHEDULE
+    const CBSE_SCHEDULE = [
+      {
+        id: "CBSE_PHY",
+        dayDateStr: "Tuesday, 16th February, 2027",
+        shortDate: "16 Feb 2027",
+        isoDate: "2027-02-16T10:30:00",
+        time: "10:30 AM - 01:30 PM",
+        code: "042",
+        name: "PHYSICS",
+        subjFilter: "PHYSICS"
+      },
+      {
+        id: "CBSE_CHEM",
+        dayDateStr: "Saturday, 27th February, 2027",
+        shortDate: "27 Feb 2027",
+        isoDate: "2027-02-27T10:30:00",
+        time: "10:30 AM - 01:30 PM",
+        code: "043",
+        name: "CHEMISTRY",
+        subjFilter: "CHEMISTRY"
+      },
+      {
+        id: "CBSE_ENG",
+        dayDateStr: "Friday, 5th March, 2027",
+        shortDate: "05 Mar 2027",
+        isoDate: "2027-03-05T10:30:00",
+        time: "10:30 AM - 01:30 PM",
+        code: "001 / 301",
+        name: "ENGLISH ELECTIVE / ENGLISH CORE",
+        subjFilter: "ENGLISH"
+      },
+      {
+        id: "CBSE_MATH",
+        dayDateStr: "Tuesday, 9th March, 2027",
+        shortDate: "09 Mar 2027",
+        isoDate: "2027-03-09T10:30:00",
+        time: "10:30 AM - 01:30 PM",
+        code: "041 / 241",
+        name: "MATHEMATICS / APPLIED MATHEMATICS",
+        subjFilter: "MATHS"
+      },
+      {
+        id: "CBSE_CS",
+        dayDateStr: "Wednesday, 31st March, 2027",
+        shortDate: "31 Mar 2027",
+        isoDate: "2027-03-31T10:30:00",
+        time: "10:30 AM - 01:30 PM",
+        code: "083",
+        name: "COMPUTER SCIENCE",
+        subjFilter: "CS"
+      }
+    ];
+
+    // PURE PHASE 2 TARGETS (40 ITEMS: Remaining Chapters + JEE Main Attempt 2 + JEE Advanced + CBSE Class XII Board Prep)
+    const PHASE2_DATA = [
+      // Week 1: Remaining Mechanics, Ionic Eq & P&C + CBSE Physics/Chem/Maths Board Bridge
+      { seq: 1, track: "JEE", week: 1, weekTitle: "Remaining Mechanics, Ionic Eq & Combinatorics", dayOfWeek: "Monday", subject: "PHYSICS", phase: "Remaining + Adv", roi: "Adv Multi-Concept", title: "CENTRE OF MASS & COLLISIONS", desc: "COM frame, momentum conservation, oblique & elastic/inelastic collisions.", playlistUrl: PLAYLIST_PHYSICS, pwQuery: "Centre of Mass Collisions Manzil 2026", defaultFile: "centre-of-mass.html" },
+      { seq: 2, track: "JEE", week: 1, weekTitle: "Remaining Mechanics, Ionic Eq & Combinatorics", dayOfWeek: "Tuesday", subject: "CHEMISTRY", phase: "Remaining Physical", roi: "Main + Adv Trap", title: "IONIC EQUILIBRIUM", desc: "pH of mixtures, buffers, salt hydrolysis, solubility product (Ksp) & indicators.", playlistUrl: PLAYLIST_CHEM, pwQuery: "Ionic Equilibrium JEE Advanced", defaultFile: "ionic-equilibrium.html" },
+      { seq: 3, track: "JEE", week: 1, weekTitle: "Remaining Mechanics, Ionic Eq & Combinatorics", dayOfWeek: "Wednesday", subject: "MATHS", phase: "Remaining Algebra", roi: "Adv Favorite", title: "PERMUTATIONS & COMBINATIONS (P&C)", desc: "Gap/tie method, multinomial theorem, derangements & distribution of objects.", playlistUrl: PLAYLIST_MATHS, pwQuery: "Permutations and Combinations Manzil 2026", defaultFile: "permutations-combinations.html" },
+      { seq: 4, track: "JEE", week: 1, weekTitle: "Remaining Mechanics, Ionic Eq & Combinatorics", dayOfWeek: "Thursday", subject: "PHYSICS", phase: "Remaining + Adv", roi: "Highest Adv Weightage", title: "ROTATIONAL MOTION (RIGID BODY)", desc: "Moment of inertia, torque, angular momentum conservation & rolling on inclines.", playlistUrl: PLAYLIST_PHYSICS, pwQuery: "Rotational Motion Manzil 2026", defaultFile: "rotational-motion.html" },
+      { seq: 5, track: "JEE", week: 1, weekTitle: "Remaining Mechanics, Ionic Eq & Combinatorics", dayOfWeek: "Friday", subject: "CHEMISTRY", phase: "Remaining Physical", roi: "Concept Base", title: "CHEMICAL EQUILIBRIUM & REDOX", desc: "Kp/Kc relations, Le Chatelier principle, n-factor & equivalent titration.", playlistUrl: PLAYLIST_CHEM, pwQuery: "Chemical Equilibrium Redox JEE", defaultFile: "chemical-equilibrium-redox.html" },
+      { seq: 6, track: "JEE", week: 1, weekTitle: "Remaining Mechanics, Ionic Eq & Combinatorics", dayOfWeek: "Saturday", subject: "MATHS", phase: "Remaining Algebra", roi: "Guaranteed 4-8M", title: "BINOMIAL THEOREM", desc: "General/middle term, multinomial coefficients, remainder & series summation.", playlistUrl: PLAYLIST_MATHS, pwQuery: "Binomial Theorem Manzil 2026", defaultFile: "binomial-theorem.html" },
+      { seq: 7, track: "JEE", week: 1, weekTitle: "Remaining Mechanics, Ionic Eq & Combinatorics", dayOfWeek: "Sunday", type: "MOCK", mockNumber: 1, subject: "MOCK", phase: "Attempt 2 Simulation", roi: "Full Syllabus 300M", title: "Phase 2 Mock Test 1 (Attempt 2 Pattern)", desc: "Full 300M JEE Main Attempt 2 test incorporating Rotation, P&C & Ionic Eq.", pwQuery: "", defaultFile: "" },
+
+      // Week 2: Fluids, Salt Analysis, Conics & CBSE Board Sprint (16 Feb Phy & 27 Feb Chem)
+      { seq: 8, track: "JEE", week: 2, weekTitle: "Fluids, Salt Analysis & Conic Sections", dayOfWeek: "Monday", subject: "PHYSICS", phase: "Remaining + Adv", roi: "Adv Paragraph Qs", title: "FLUID MECHANICS & PROPERTIES OF SOLIDS", desc: "Bernoulli theorem, viscosity, surface tension, capillary rise & Young's modulus.", playlistUrl: PLAYLIST_PHYSICS, pwQuery: "Fluid Mechanics Solids Manzil 2026", defaultFile: "fluid-mechanics-solids.html" },
+      { seq: 9, track: "JEE", week: 2, weekTitle: "Fluids, Salt Analysis & Conic Sections", dayOfWeek: "Tuesday", subject: "CHEMISTRY", phase: "Inorganic + Lab", roi: "Direct 8M in Main/Adv", title: "SALT ANALYSIS (QUALITATIVE ANALYSIS)", desc: "Cation groups (0 to VI), anion wet/dry tests, flame colors & confirmatory tests.", playlistUrl: PLAYLIST_CHEM, pwQuery: "Salt Analysis JEE Main Advanced", defaultFile: "salt-analysis.html" },
+      { seq: 10, track: "JEE", week: 2, weekTitle: "Fluids, Salt Analysis & Conic Sections", dayOfWeek: "Wednesday", subject: "MATHS", phase: "Conic Sections", roi: "High Yield Conic", title: "PARABOLA", desc: "Standard forms, parametric coordinates (at², 2at), focal chords & tangent properties.", playlistUrl: PLAYLIST_MATHS, pwQuery: "Parabola Manzil 2026", defaultFile: "parabola.html" },
+      { seq: 11, track: "JEE", week: 2, weekTitle: "Fluids, Salt Analysis & Conic Sections", dayOfWeek: "Thursday", subject: "PHYSICS", phase: "Remaining + Adv", roi: "2-3 Questions", title: "OSCILLATIONS (SHM) & WAVES", desc: "Spring-block SHM, physical pendulum, standing waves, organ pipes & beats.", playlistUrl: PLAYLIST_PHYSICS, pwQuery: "SHM Waves Manzil 2026", defaultFile: "shm-and-waves.html" },
+      { seq: 12, track: "JEE", week: 2, weekTitle: "Fluids, Salt Analysis & Conic Sections", dayOfWeek: "Friday", subject: "CHEMISTRY", phase: "Practical Organic", roi: "Syllabus Core", title: "PURIFICATION & PRACTICAL ORGANIC (POC)", desc: "Lassaigne test, Kjeldahl/Dumas estimation, chromatography & functional group tests.", playlistUrl: PLAYLIST_CHEM, pwQuery: "Purification Qualitative Analysis POC JEE", defaultFile: "poc-purification.html" },
+      { seq: 13, track: "JEE", week: 2, weekTitle: "Fluids, Salt Analysis & Conic Sections", dayOfWeek: "Saturday", subject: "MATHS", phase: "Conic Sections", roi: "Adv Geometry", title: "ELLIPSE & HYPERBOLA", desc: "Eccentricity, auxiliary circle, director circle, asymptotes & rectangular hyperbola.", playlistUrl: PLAYLIST_MATHS, pwQuery: "Ellipse Hyperbola Manzil 2026", defaultFile: "ellipse-hyperbola.html" },
+      { seq: 14, track: "CBSE", week: 2, weekTitle: "CBSE Class XII Board Exam Sprint (Feb–Mar 2027)", dayOfWeek: "Board Date", examDate: "16 Feb 2027 (10:30 AM)", subject: "PHYSICS", phase: "CBSE XII • Code 042", roi: "Derivations + NCERT", title: "CBSE XII PHYSICS (042) — Boards Sprint", desc: "Exam: Tue, 16 Feb 2027 (10:30 AM–01:30 PM). All derivations, diagrams, case-based & NCERT numericals.", pwQuery: "Class 12 Physics Board Derivations One Shot", defaultFile: "cbse-042-physics.html" },
+
+      // Week 3: Complex, Probability, Indefinite Int & CBSE Chem/English/Maths/CS Boards
+      { seq: 15, track: "JEE", week: 3, weekTitle: "Complex, Probability & CBSE Board Window", dayOfWeek: "Monday", subject: "PHYSICS", phase: "Attempt 2 + Adv", roi: "Guaranteed 8M", title: "EXPERIMENTAL PHYSICS & MAGNETIC MATTER", desc: "22 official JEE lab experiments, Searle's apparatus, bar magnet & hysteresis.", playlistUrl: PLAYLIST_PHYSICS, pwQuery: "Experimental Physics Magnetic Properties Manzil 2026", defaultFile: "experimental-physics.html" },
+      { seq: 16, track: "CBSE", week: 3, weekTitle: "CBSE Class XII Board Exam Sprint (Feb–Mar 2027)", dayOfWeek: "Board Date", examDate: "27 Feb 2027 (10:30 AM)", subject: "CHEMISTRY", phase: "CBSE XII • Code 043", roi: "NCERT Line-by-Line", title: "CBSE XII CHEMISTRY (043) — Boards Sprint", desc: "Exam: Sat, 27 Feb 2027 (10:30 AM–01:30 PM). Named reactions, conversions, coordination & NCERT back-exercises.", pwQuery: "Class 12 Chemistry Boards One Shot NCERT", defaultFile: "cbse-043-chemistry.html" },
+      { seq: 17, track: "JEE", week: 3, weekTitle: "Complex, Probability & CBSE Board Window", dayOfWeek: "Wednesday", subject: "MATHS", phase: "Remaining Algebra", roi: "Adv Top Weightage", title: "COMPLEX NUMBERS", desc: "Argand plane rotation, De Moivre theorem, nth roots of unity & locus geometry.", playlistUrl: PLAYLIST_MATHS, pwQuery: "Complex Numbers Manzil 2026", defaultFile: "complex-numbers.html" },
+      { seq: 18, track: "CBSE", week: 3, weekTitle: "CBSE Class XII Board Exam Sprint (Feb–Mar 2027)", dayOfWeek: "Board Date", examDate: "05 Mar 2027 (10:30 AM)", subject: "ENGLISH", phase: "CBSE XII • 001 / 301", roi: "Reading + Writing + Lit", title: "CBSE XII ENGLISH (001 / 301) — Boards Prep", desc: "Exam: Fri, 5 Mar 2027 (10:30 AM–01:30 PM). English Core / Elective comprehension, writing formats & literature.", pwQuery: "Class 12 English Core Literature One Shot", defaultFile: "cbse-301-english.html" },
+      { seq: 19, track: "JEE", week: 3, weekTitle: "Complex, Probability & CBSE Board Window", dayOfWeek: "Friday", subject: "MATHS", phase: "Remaining Algebra", roi: "Guaranteed 4-8M", title: "PROBABILITY", desc: "Conditional probability, Bayes theorem, total probability & binomial distribution.", playlistUrl: PLAYLIST_MATHS, pwQuery: "Probability Manzil 2026", defaultFile: "probability.html" },
+      { seq: 20, track: "CBSE", week: 3, weekTitle: "CBSE Class XII Board Exam Sprint (Feb–Mar 2027)", dayOfWeek: "Board Date", examDate: "09 Mar 2027 (10:30 AM)", subject: "MATHS", phase: "CBSE XII • 041 / 241", roi: "Step Marking + PYQs", title: "CBSE XII MATHEMATICS (041 / 241) — Boards Sprint", desc: "Exam: Tue, 9 Mar 2027 (10:30 AM–01:30 PM). Mathematics / Applied Maths CBSE sample papers & step marking.", pwQuery: "Class 12 Maths CBSE Board PYQs One Shot", defaultFile: "cbse-041-maths.html" },
+      { seq: 21, track: "JEE", week: 3, weekTitle: "Complex, Probability & CBSE Board Window", dayOfWeek: "Sunday", type: "MOCK", mockNumber: 2, subject: "MOCK", phase: "Attempt 2 Simulation", roi: "Full Syllabus 300M", title: "Phase 2 Mock Test 2 (Attempt 2 Full Syllabus)", desc: "Full 300-mark test covering Conics, Complex Numbers, Probability & Remaining Chapters.", pwQuery: "", defaultFile: "" },
+
+      // Week 4: Indefinite Int/ITF, Adv Chem & CBSE Computer Science (31 Mar) + Attempt 2 Mock 3
+      { seq: 22, track: "JEE", week: 4, weekTitle: "Calculus Bridge, CS Boards & Attempt 2 Push", dayOfWeek: "Monday", subject: "MATHS", phase: "Remaining Calculus", roi: "Calculus Bridge", title: "INDEFINITE INTEGRATION & ITF", desc: "Inverse Trigonometric identities, substitution, integration by parts & partial fractions.", playlistUrl: PLAYLIST_MATHS, pwQuery: "Indefinite Integration Inverse Trigonometry Manzil 2026", defaultFile: "indefinite-integration-itf.html" },
+      { seq: 23, track: "JEE", week: 4, weekTitle: "Calculus Bridge, CS Boards & Attempt 2 Push", dayOfWeek: "Tuesday", subject: "CHEMISTRY", phase: "JEE Adv Organic", roi: "Adv Multi-Step", title: "ADVANCED STEREOCHEMISTRY & REACTION MECHANISMS", desc: "R/S configuration, conformational analysis, neighbouring group participation & rearrangements.", playlistUrl: PLAYLIST_CHEM, pwQuery: "Stereochemistry Reaction Mechanism JEE Advanced", defaultFile: "adv-stereochemistry-mechanisms.html" },
+      { seq: 24, track: "CBSE", week: 4, weekTitle: "CBSE Class XII Board Exam Sprint (Feb–Mar 2027)", dayOfWeek: "Board Date", examDate: "31 Mar 2027 (10:30 AM)", subject: "CS", phase: "CBSE XII • Code 083", roi: "Python + SQL + Networks", title: "CBSE XII COMPUTER SCIENCE (083) — Boards Sprint", desc: "Exam: Wed, 31 Mar 2027 (10:30 AM–01:30 PM). Python programming, file handling, SQL queries & networking.", pwQuery: "Class 12 Computer Science Python SQL One Shot", defaultFile: "cbse-083-cs.html" },
+      { seq: 25, track: "JEE", week: 4, weekTitle: "Calculus Bridge, CS Boards & Attempt 2 Push", dayOfWeek: "Thursday", subject: "CHEMISTRY", phase: "JEE Adv Physical", roi: "Adv Numericals", title: "ADV PHYSICAL CHEM (REAL GASES, SOLID & SURFACE)", desc: "Van der Waals equation, compressibility factor, crystal lattices & adsorption isotherms.", playlistUrl: PLAYLIST_CHEM, pwQuery: "Real Gases Solid State Surface Chemistry JEE Advanced", defaultFile: "adv-physical-chem.html" },
+      { seq: 26, track: "CBSE", week: 4, weekTitle: "CBSE Class XII Board Exam Sprint (Feb–Mar 2027)", dayOfWeek: "Board Prep", examDate: "042 + 043 + 041", subject: "PHYSICS", phase: "CBSE XII • Case & Assertion", roi: "Board High Score", title: "CBSE XII PCM CASE-STUDY & ASSERTION-REASON DRILL", desc: "High-scoring CBSE Class XII competency-based questions across Physics (042), Chemistry (043) & Maths (041).", pwQuery: "CBSE Class 12 Case Study Questions Physics Chemistry Maths", defaultFile: "cbse-pcm-case-study.html" },
+      { seq: 27, track: "CBSE", week: 4, weekTitle: "CBSE Class XII Board Exam Sprint (Feb–Mar 2027)", dayOfWeek: "Board Prep", examDate: "001/301 + 083", subject: "ENGLISH", phase: "CBSE XII • Full Mock", roi: "Board Full Paper", title: "CBSE XII ENGLISH (001/301) & CS (083) SAMPLE PAPERS", desc: "Timed 3-hour CBSE board sample papers for English (10:30 AM–01:30 PM) and Computer Science (083).", pwQuery: "CBSE Class 12 English Computer Science Sample Paper", defaultFile: "cbse-eng-cs-sample.html" },
+      { seq: 28, track: "JEE", week: 4, weekTitle: "Calculus Bridge, CS Boards & Attempt 2 Push", dayOfWeek: "Sunday", type: "MOCK", mockNumber: 3, subject: "MOCK", phase: "Attempt 2 Simulation", roi: "Target 190+ Marks", title: "Phase 2 Mock Test 3 (Attempt 2 Dress Rehearsal)", desc: "Full 300-mark JEE Main Attempt 2 high-speed accuracy simulation.", pwQuery: "", defaultFile: "" },
+
+      // Week 5 & 6: PURE JEE ADVANCED PAPER 1 + PAPER 2 DEEP DRILLS (12 TARGETS)
+      { seq: 29, track: "JEE", isAdv: true, week: 5, weekTitle: "JEE Advanced Paper 1 & 2 Deep Drills", dayOfWeek: "Monday", subject: "PHYSICS", phase: "JEE Adv Drills", roi: "Paper 1 + 2", title: "JEE ADV PHYSICS: MECHANICS & FLUIDS MULTI-CONCEPT", desc: "Multi-correct & integer drills combining Rotation, COM, Fluids & SHM.", playlistUrl: PLAYLIST_PHYSICS, pwQuery: "JEE Advanced Physics Mechanics Multi Concept", defaultFile: "adv-phy-mechanics.html" },
+      { seq: 30, track: "JEE", isAdv: true, week: 5, weekTitle: "JEE Advanced Paper 1 & 2 Deep Drills", dayOfWeek: "Tuesday", subject: "CHEMISTRY", phase: "JEE Adv Drills", roi: "Paper 1 + 2", title: "JEE ADV ORGANIC: MULTI-STEP ROADMAP SYNTHESIS", desc: "Sequential reagents (A → B → C → D), stereochemical outcome & structural elucidation.", playlistUrl: PLAYLIST_CHEM, pwQuery: "JEE Advanced Organic Roadmaps Multi Step", defaultFile: "adv-chem-organic-roadmaps.html" },
+      { seq: 31, track: "JEE", isAdv: true, week: 5, weekTitle: "JEE Advanced Paper 1 & 2 Deep Drills", dayOfWeek: "Wednesday", subject: "MATHS", phase: "JEE Adv Drills", roi: "Paper 1 + 2", title: "JEE ADV CALCULUS: FUNCTIONAL EQ, LIMITS & DEFINITE INT", desc: "Leibniz rule, functional equations, inequality bounds & area-calculus mixing.", playlistUrl: PLAYLIST_MATHS, pwQuery: "JEE Advanced Calculus Functional Equations Definite Integration", defaultFile: "adv-math-calculus.html" },
+      { seq: 32, track: "JEE", isAdv: true, week: 5, weekTitle: "JEE Advanced Paper 1 & 2 Deep Drills", dayOfWeek: "Thursday", subject: "PHYSICS", phase: "JEE Adv Drills", roi: "Paper 1 + 2", title: "JEE ADV PHYSICS: ELECTRODYNAMICS & RC/RLC TRANSIENTS", desc: "Gauss law cavities, moving conductors in B-field, capacitor switching & AC phasors.", playlistUrl: PLAYLIST_PHYSICS, pwQuery: "JEE Advanced Electrodynamics Circuits", defaultFile: "adv-phy-electrodynamics.html" },
+      { seq: 33, track: "JEE", isAdv: true, week: 5, weekTitle: "JEE Advanced Paper 1 & 2 Deep Drills", dayOfWeek: "Friday", subject: "CHEMISTRY", phase: "JEE Adv Drills", roi: "Paper 1 + 2", title: "JEE ADV INORGANIC: COORDINATION, METALLURGY & OXYACIDS", desc: "CFT splitting, Jahn-Teller, magnetic moments, extraction & Matrix-Match tables.", playlistUrl: PLAYLIST_CHEM, pwQuery: "JEE Advanced Inorganic Coordination Metallurgy", defaultFile: "adv-chem-inorganic.html" },
+      { seq: 34, track: "JEE", isAdv: true, week: 5, weekTitle: "JEE Advanced Paper 1 & 2 Deep Drills", dayOfWeek: "Saturday", subject: "MATHS", phase: "JEE Adv Drills", roi: "Paper 1 + 2", title: "JEE ADV ALGEBRA & 3D: MATRICES, COMPLEX & VECTORS", desc: "Cayley-Hamilton, complex rotation geometry, 3D plane intersections & P&C.", playlistUrl: PLAYLIST_MATHS, pwQuery: "JEE Advanced Algebra Vectors 3D Complex", defaultFile: "adv-math-algebra-3d.html" },
+      { seq: 35, track: "JEE", isAdv: true, week: 5, weekTitle: "JEE Advanced Paper 1 & 2 Deep Drills", dayOfWeek: "Sunday", type: "MOCK", mockNumber: 4, subject: "MOCK", phase: "JEE Adv Simulation", roi: "6-Hour Dual Paper", title: "JEE Advanced Full Mock 1 (Paper 1 + Paper 2)", desc: "Dual-paper stamina and negative-marking control for IIT-JEE Advanced.", pwQuery: "", defaultFile: "" },
+
+      // Week 6: Final JEE Advanced Polish & Dual-Paper Grand Finale
+      { seq: 36, track: "JEE", isAdv: true, week: 6, weekTitle: "JEE Advanced Final Polish & Grand Finale", dayOfWeek: "Tuesday", subject: "PHYSICS", phase: "JEE Adv Drills", roi: "High Scoring Adv", title: "JEE ADV PHYSICS: OPTICS, THERMO & MODERN PHYSICS", desc: "Variable refractive index, Carnot cycles, nuclear decay chains & X-rays.", playlistUrl: PLAYLIST_PHYSICS, pwQuery: "JEE Advanced Optics Thermodynamics Modern Physics", defaultFile: "adv-phy-optics-modern.html" },
+      { seq: 37, track: "JEE", isAdv: true, week: 6, weekTitle: "JEE Advanced Final Polish & Grand Finale", dayOfWeek: "Thursday", subject: "CHEMISTRY", phase: "JEE Adv Drills", roi: "High Scoring Adv", title: "JEE ADV PHYSICAL: ELECTROCHEM, THERMO & KINETICS", desc: "Concentration cells, ΔG/ΔH/ΔS graphs, parallel/sequential kinetics & radioactivity.", playlistUrl: PLAYLIST_CHEM, pwQuery: "JEE Advanced Physical Chemistry Electrochemistry Thermodynamics", defaultFile: "adv-chem-physical.html" },
+      { seq: 38, track: "JEE", isAdv: true, week: 6, weekTitle: "JEE Advanced Final Polish & Grand Finale", dayOfWeek: "Saturday", subject: "MATHS", phase: "JEE Adv Drills", roi: "High Scoring Adv", title: "JEE ADV CONICS & PROBABILITY MIXED DRILLS", desc: "Locus problems, reflection properties of conics & Bayes tree-diagram drills.", playlistUrl: PLAYLIST_MATHS, pwQuery: "JEE Advanced Conic Sections Probability", defaultFile: "adv-math-conics-prob.html" },
+      { seq: 39, track: "CBSE", week: 6, weekTitle: "JEE Advanced Final Polish & Grand Finale", dayOfWeek: "Board Final", examDate: "16 Feb – 31 Mar 2027", subject: "CS", phase: "CBSE XII • Final Audit", roi: "All 5 Subjects", title: "CBSE CLASS XII COMPLETE BOARD AUDIT (042/043/001-301/041-241/083)", desc: "Final checklist across Physics (16 Feb), Chemistry (27 Feb), English (5 Mar), Maths (9 Mar) & CS (31 Mar).", pwQuery: "CBSE Class 12 Board Exam Strategy Revision", defaultFile: "cbse-xii-master-checklist.html" },
+      { seq: 40, track: "JEE", isAdv: true, week: 6, weekTitle: "JEE Advanced Final Polish & Grand Finale", dayOfWeek: "Sunday", type: "MOCK", mockNumber: 5, subject: "MOCK", phase: "JEE Adv Simulation", roi: "6-Hour Grand Finale", title: "JEE Advanced Grand Finale Mock 2 (Paper 1 & 2)", desc: "Final 6-hour official IIT-JEE Advanced simulation for Phase 2 completion!", pwQuery: "", defaultFile: "" }
+    ];
+
+    // Separate storage key so Phase 1 and Phase 2 stay completely independent websites/states
+    const STORAGE_KEY = "phase2_jee_cbse_os_v1";
+
+    const POMO_CYCLES = [
+      { id: 1, slot: "Slot 1", label: "C1", fullLabel: "Cycle 1", startMin: 420, workEndMin: 510, endMin: 525, timeStr: "07:00 – 08:45" },
+      { id: 2, slot: "Slot 1", label: "C2", fullLabel: "Cycle 2", startMin: 525, workEndMin: 615, endMin: 630, timeStr: "08:45 – 10:30" },
+      { id: 3, slot: "Slot 1", label: "C3", fullLabel: "Cycle 3", startMin: 630, workEndMin: 720, endMin: 735, timeStr: "10:30 – 12:15" },
+      { id: 4, slot: "Slot 1", label: "C4", fullLabel: "Cycle 4", startMin: 735, workEndMin: 825, endMin: 840, timeStr: "12:15 – 14:00" },
+      { id: 5, slot: "Slot 2", label: "C5", fullLabel: "Cycle 5", startMin: 960, workEndMin: 1050, endMin: 1065, timeStr: "16:00 – 17:45" },
+      { id: 6, slot: "Slot 2", label: "C6", fullLabel: "Cycle 6 (Sprint)", startMin: 1065, workEndMin: 1140, endMin: 1140, timeStr: "17:45 – 19:00" },
+      { id: 7, slot: "Slot 3", label: "C7", fullLabel: "Cycle 7", startMin: 1200, workEndMin: 1290, endMin: 1305, timeStr: "20:00 – 21:45" },
+      { id: 8, slot: "Slot 3", label: "Wrap", fullLabel: "Night Review", startMin: 1305, workEndMin: 1350, endMin: 1350, isWrapup: true, timeStr: "21:45 – 22:30" }
+    ];
+
+    let state = loadState();
+    let currentAlarmTimer = null;
+    let alarmSecondsRemaining = 10;
+    let activeAudioNodes = [];
+    let editingSeq = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const mergedItems = {};
+          PHASE2_DATA.forEach(item => {
+            mergedItems[item.seq] = (parsed.items && parsed.items[item.seq])
+              ? parsed.items[item.seq]
+              : { status: 'pending', pyqs: 0, mockScore: '', noteLink: item.defaultFile || '', revised: false };
+          });
+          return {
+            trackFilter: parsed.trackFilter || 'ALL',
+            statusFilter: 'ALL',
+            subjFilter: 'ALL',
+            search: '',
+            items: mergedItems,
+            pomo: {
+              mode: 'auto',
+              soundEnabled: true,
+              manualRunning: false,
+              manualType: 'work',
+              manualSecondsLeft: 90 * 60,
+              completedCycles: {},
+              completedManualCount: 0,
+              ...(parsed.pomo || {})
+            }
+          };
+        }
+      } catch (e) {
+        console.warn("Storage load error", e);
+      }
+
+      const initial = {
+        trackFilter: 'ALL',
+        statusFilter: 'ALL',
+        subjFilter: 'ALL',
+        search: '',
+        items: {},
+        pomo: {
+          mode: 'auto',
+          soundEnabled: true,
+          manualRunning: false,
+          manualType: 'work',
+          manualSecondsLeft: 90 * 60,
+          completedCycles: {},
+          completedManualCount: 0
+        }
+      };
+
+      PHASE2_DATA.forEach(item => {
+        initial.items[item.seq] = {
+          status: 'pending',
+          pyqs: 0,
+          mockScore: '',
+          noteLink: item.defaultFile || '',
+          revised: false
+        };
+      });
+
+      return initial;
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateDashboard();
+    }
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getTrackItems() {
+      if (state.trackFilter === 'JEE') return PHASE2_DATA.filter(x => x.track === 'JEE');
+      if (state.trackFilter === 'CBSE') return PHASE2_DATA.filter(x => x.track === 'CBSE');
+      return PHASE2_DATA;
+    }
+
+    // 10-SECOND MELODIC ALARM
+    function playTenSecondAlarm(contextTitle = "Focus Session Ended") {
+      if (!state.pomo.soundEnabled) return;
+      stopAlarm();
+
+      const banner = document.getElementById('alarm-banner');
+      const bannerText = document.getElementById('alarm-banner-text');
+      const countEl = document.getElementById('alarm-countdown');
+      if (banner) {
+        bannerText.textContent = `${contextTitle} — 10s Alert Active`;
+        banner.classList.remove('hidden');
+      }
+
+      alarmSecondsRemaining = 10;
+      if (countEl) countEl.textContent = `${alarmSecondsRemaining}s`;
+
+      currentAlarmTimer = setInterval(() => {
+        alarmSecondsRemaining--;
+        if (countEl) countEl.textContent = `${alarmSecondsRemaining}s`;
+        if (alarmSecondsRemaining <= 0) stopAlarm();
+      }, 1000);
+
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        const ctx = new AudioContext();
+        if (ctx.state === 'suspended') ctx.resume();
+
+        const pitches = [523.25, 659.25, 783.99, 987.77, 1174.66, 1046.50];
+        const now = ctx.currentTime;
+
+        for (let loop = 0; loop < 5; loop++) {
+          const loopStart = now + (loop * 1.85);
+          pitches.forEach((freq, idx) => {
+            const noteStart = loopStart + (idx * 0.22);
+            if (noteStart < now + 9.8) {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = (idx % 2 === 0) ? 'sine' : 'triangle';
+              osc.frequency.setValueAtTime(freq, noteStart);
+
+              gain.gain.setValueAtTime(0.24, noteStart);
+              gain.gain.exponentialRampToValueAtTime(0.001, noteStart + 0.65);
+
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(noteStart);
+              osc.stop(noteStart + 0.65);
+
+              activeAudioNodes.push(osc);
+            }
+          });
+        }
+      } catch (e) {
+        console.warn("Audio alarm playback error", e);
+      }
+    }
+
+    function stopAlarm() {
+      if (currentAlarmTimer) {
+        clearInterval(currentAlarmTimer);
+        currentAlarmTimer = null;
+      }
+      activeAudioNodes.forEach(node => {
+        try { node.stop(); } catch (e) {}
+      });
+      activeAudioNodes = [];
+      const banner = document.getElementById('alarm-banner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    document.getElementById('alarm-banner-stop').addEventListener('click', stopAlarm);
+
+    function showToast(msg, icon = '✨') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'clean-card px-4 py-3 rounded-xl shadow-lg text-xs font-semibold text-slate-900 flex items-center gap-2 transform translate-y-3 opacity-0 transition-all duration-300';
+      el.innerHTML = `<span class="text-base">${icon}</span><span>${msg}</span>`;
+      container.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('translate-y-3', 'opacity-0'));
+      setTimeout(() => {
+        el.classList.add('translate-y-3', 'opacity-0');
+        setTimeout(() => el.remove(), 300);
+      }, 2500);
+    }
+
+    function fireConfetti() {
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 50, spread: 60, origin: { y: 0.75 } });
+      }
+    }
+
+    // RENDER CBSE CLASS XII SCHEDULE TABLE WITH LIVE COUNTDOWNS
+    function renderCbseSchedule(now) {
+      const tbody = document.getElementById('cbse-schedule-tbody');
+      if (!tbody) return;
+
+      let upcomingDays = null;
+      let upcomingLabel = "";
+
+      tbody.innerHTML = CBSE_SCHEDULE.map(row => {
+        const examDt = new Date(row.isoDate);
+        const diffMs = examDt - now;
+        const daysLeft = Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+
+        if (upcomingDays === null && diffMs > 0) {
+          upcomingDays = daysLeft;
+          upcomingLabel = `${row.name.split('/')[0].trim()} (${row.code}) in ${daysLeft}d`;
+        }
+
+        const badgeClass = daysLeft === 0
+          ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+          : (daysLeft <= 45 ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-slate-100 text-slate-700 border-slate-200');
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-2.5 px-3 font-semibold text-slate-900 whitespace-nowrap">${row.dayDateStr}</td>
+            <td class="py-2.5 px-3 font-mono text-slate-600 whitespace-nowrap">${row.time}</td>
+            <td class="py-2.5 px-3 font-mono font-bold text-indigo-700 whitespace-nowrap">${row.code}</td>
+            <td class="py-2.5 px-3">
+              <button data-cbse-subj="${row.subjFilter}" class="cbse-row-filter font-bold text-slate-900 hover:text-indigo-700 underline decoration-dotted underline-offset-2 text-left cursor-pointer">
+                ${row.name}
+              </button>
+            </td>
+            <td class="py-2.5 px-3 text-right whitespace-nowrap">
+              <span class="inline-block font-mono font-bold text-[11px] px-2 py-0.5 rounded border ${badgeClass}">
+                ${daysLeft}d left
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const nextEl = document.getElementById('next-cbse-countdown');
+      if (nextEl) {
+        nextEl.textContent = upcomingLabel ? `Next: ${upcomingLabel}` : "CBSE Schedule Completed";
+      }
+    }
+
+    // UPDATE TIMERS
+    function updateTimers() {
+      const now = new Date();
+      const currentTotalMins = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+      const isSunday = (now.getDay() === 0);
+
+      const weekdaySchedule = [
+        { name: "Offline / Sleep", start: 0, end: 300, isStudy: false },
+        { name: "Morning Routine", start: 300, end: 420, isStudy: false },
+        { name: "Slot 1 (Study)", start: 420, end: 840, isStudy: true },
+        { name: "Home (Rest)", start: 840, end: 960, isStudy: false },
+        { name: "Slot 2 (Study)", start: 960, end: 1140, isStudy: true },
+        { name: "Home (Break)", start: 1140, end: 1200, isStudy: false },
+        { name: "Slot 3 (Study)", start: 1200, end: 1350, isStudy: true },
+        { name: "Offline / Sleep", start: 1350, end: 1440, isStudy: false }
+      ];
+
+      const sundaySchedule = [
+        { name: "Offline / Sleep", start: 0, end: 420, isStudy: false },
+        { name: "Sunday Morning Routine", start: 420, end: 540, isStudy: false },
+        { name: "Official Mock / Board Paper", start: 540, end: 720, isStudy: true },
+        { name: "Error & Answer Analysis", start: 720, end: 840, isStudy: true },
+        { name: "Sunday Free Time / Paper 2", start: 840, end: 1350, isStudy: false },
+        { name: "Offline / Sleep", start: 1350, end: 1440, isStudy: false }
+      ];
+
+      const schedule = isSunday ? sundaySchedule : weekdaySchedule;
+      const currentSlot = schedule.find(s => currentTotalMins >= s.start && currentTotalMins < s.end) || schedule[0];
+
+      document.getElementById('current-slot-name').textContent = currentSlot.name;
+      const diffMins = Math.max(0, currentSlot.end - currentTotalMins);
+      const hrs = Math.floor(diffMins / 60);
+      const mins = Math.floor(diffMins % 60);
+      const secs = Math.floor((diffMins * 60) % 60);
+      document.getElementById('countdown-slot').textContent = `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+      const slotPct = Math.min(100, Math.max(0, Math.round(((currentTotalMins - currentSlot.start) / (currentSlot.end - currentSlot.start)) * 100)));
+      document.getElementById('slot-time-left').textContent = `${slotPct}%`;
+
+      // Key Exam Countdowns: CBSE 16 Feb 2027, JEE Main S2 02 Apr 2027, JEE Adv 23 May 2027, CBSE CS 31 Mar 2027
+      const targets = [
+        { idDays: 'stat-cbse-start-days', idHrs: 'stat-cbse-start-hours', date: new Date('2027-02-16T10:30:00') },
+        { idDays: 'stat-jee2-days',       idHrs: 'stat-jee2-hours',       date: new Date('2027-04-02T09:00:00') },
+        { idDays: 'stat-adv-days',        idHrs: 'stat-adv-hours',        date: new Date('2027-05-23T09:00:00') },
+        { idDays: 'stat-cbse-end-days',   idHrs: 'stat-cbse-end-hours',   date: new Date('2027-03-31T10:30:00') }
+      ];
+
+      targets.forEach(t => {
+        const diffMs = t.date - now;
+        const d = Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+        const h = Math.max(0, Math.floor((diffMs / (1000 * 60 * 60)) % 24));
+        const dEl = document.getElementById(t.idDays);
+        const hEl = document.getElementById(t.idHrs);
+        if (dEl) dEl.textContent = d;
+        if (hEl) hEl.textContent = `${h}h left`;
+      });
+
+      renderCbseSchedule(now);
+      updatePomoTimer(now, currentTotalMins, currentSlot);
+    }
+
+    function updatePomoTimer(now, currentTotalMins, currentSlot) {
+      const todayKey = getTodayKey();
+      if (!state.pomo.completedCycles[todayKey]) state.pomo.completedCycles[todayKey] = [];
+      const completedToday = state.pomo.completedCycles[todayKey];
+      const manualCount = Number(state.pomo.completedManualCount) || 0;
+      const totalCyclesCompleted = completedToday.length + manualCount;
+      const totalFocusHours = ((totalCyclesCompleted * 90) / 60).toFixed(1);
+
+      document.getElementById('pomo-stat-completed').textContent = totalCyclesCompleted;
+      document.getElementById('pomo-stat-hours').textContent = totalFocusHours;
+
+      if (state.pomo.mode === 'manual') {
+        if (state.pomo.manualRunning) {
+          state.pomo.manualSecondsLeft--;
+          if (state.pomo.manualSecondsLeft <= 0) {
+            if (state.pomo.manualType === 'work') {
+              playTenSecondAlarm("90 min Deep Work Completed!");
+              showToast("90m Deep Focus Complete! 15m Break begins. ☕", "☕");
+              fireConfetti();
+              state.pomo.completedManualCount = manualCount + 1;
+              state.pomo.manualType = 'rest';
+              state.pomo.manualSecondsLeft = 15 * 60;
+            } else {
+              playTenSecondAlarm("15 min Break Finished!");
+              showToast("15m Break Finished! Time for 90m Deep Focus. 🔥", "🔥");
+              state.pomo.manualType = 'work';
+              state.pomo.manualSecondsLeft = 90 * 60;
+            }
+            saveState();
+          }
+        }
+
+        const isWork = state.pomo.manualType === 'work';
+        const totalSecs = isWork ? 90 * 60 : 15 * 60;
+        const leftSecs = Math.max(0, state.pomo.manualSecondsLeft);
+        const pct = Math.min(100, Math.round(((totalSecs - leftSecs) / totalSecs) * 100));
+        const timeStr = `${String(Math.floor(leftSecs / 60)).padStart(2, '0')}:${String(leftSecs % 60).padStart(2, '0')}`;
+
+        document.getElementById('pomo-main-countdown').textContent = timeStr;
+        document.getElementById('pomo-pill-timer').textContent = timeStr;
+        document.getElementById('pomo-pill-label').textContent = isWork ? '90m Focus' : '15m Break';
+        document.getElementById('pomo-pill-cycle').textContent = 'Manual';
+        document.getElementById('pomo-phase-badge').textContent = isWork ? '🔥 90m Deep Work (Manual)' : '☕ 15m Recharge Break';
+        document.getElementById('pomo-phase-badge').className = isWork
+          ? 'px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wide bg-blue-100 text-blue-800 border border-blue-200'
+          : 'px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wide bg-emerald-100 text-emerald-800 border border-emerald-200';
+
+        document.getElementById('pomo-cycle-pct-badge').textContent = `${pct}%`;
+        document.getElementById('pomo-progress-bar').style.width = `${pct}%`;
+        document.getElementById('pomo-sub-label').textContent = isWork
+          ? (state.pomo.manualRunning ? 'Manual focus block running. No distractions.' : 'Timer paused. Press Start Focus to lock in.')
+          : (state.pomo.manualRunning ? '15 min break in progress. Hydrate, stretch and rest eyes.' : 'Break paused.');
+
+        document.getElementById('pomo-btn-play-icon').textContent = state.pomo.manualRunning ? '⏸' : '▶';
+        document.getElementById('pomo-btn-play-text').textContent = state.pomo.manualRunning ? 'Pause' : 'Start Focus';
+
+        renderPomoCycleGrid(null, completedToday);
+        return;
+      }
+
+      const activeCycle = POMO_CYCLES.find(c => currentTotalMins >= c.startMin && currentTotalMins < c.endMin);
+      let timeStr = '90:00';
+      let phaseLabel = '🔥 90m Deep Focus';
+      let phaseClass = 'px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wide bg-blue-100 text-blue-800 border border-blue-200';
+      let subText = 'Phase 2 focus block. Study remaining chapters, JEE Adv drills, or CBSE board topics.';
+      let pct = 0;
+
+      if (isSunday) {
+        phaseLabel = '🏆 Sunday Mock / Board Paper';
+        phaseClass = 'px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wide bg-amber-100 text-amber-800 border border-amber-200';
+        subText = 'Sunday full-length simulation or recovery day.';
+        timeStr = 'Mock Day';
+        pct = 100;
+      } else if (activeCycle) {
+        const isWork = currentTotalMins < activeCycle.workEndMin;
+        if (isWork) {
+          const diffSecs = Math.floor((activeCycle.workEndMin - currentTotalMins) * 60);
+          timeStr = `${String(Math.floor(diffSecs / 60)).padStart(2, '0')}:${String(diffSecs % 60).padStart(2, '0')}`;
+          phaseLabel = `🔥 90m Deep Focus (${activeCycle.label})`;
+          subText = `${activeCycle.fullLabel} (${activeCycle.timeStr}) in progress. Solve 50 PYQs or CBSE board questions.`;
+          pct = Math.min(100, Math.round(((currentTotalMins - activeCycle.startMin) / 90) * 100));
+        } else {
+          const diffSecs = Math.floor((activeCycle.endMin - currentTotalMins) * 60);
+          timeStr = `${String(Math.floor(diffSecs / 60)).padStart(2, '0')}:${String(diffSecs % 60).padStart(2, '0')}`;
+          phaseLabel = `☕ 15m Break (${activeCycle.label})`;
+          phaseClass = 'px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wide bg-emerald-100 text-emerald-800 border border-emerald-200';
+          subText = '15 min recharge break. Rest eyes, drink water, take a brief walk.';
+          pct = Math.min(100, Math.round(((currentTotalMins - activeCycle.workEndMin) / 15) * 100));
+        }
+      } else {
+        timeStr = '--:--';
+        phaseLabel = '🛋️ Off-Desk Recovery';
+        phaseClass = 'px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wide bg-slate-200 text-slate-700';
+        subText = 'Outside scheduled study hours. Rest well and recharge.';
+      }
+
+      document.getElementById('pomo-main-countdown').textContent = timeStr;
+      document.getElementById('pomo-pill-timer').textContent = timeStr;
+      document.getElementById('pomo-pill-label').textContent = phaseLabel.includes('Break') ? '15m Break' : '90m Focus';
+      document.getElementById('pomo-pill-cycle').textContent = activeCycle ? activeCycle.label : 'Slot';
+      document.getElementById('pomo-phase-badge').textContent = phaseLabel;
+      document.getElementById('pomo-phase-badge').className = phaseClass;
+      document.getElementById('pomo-cycle-pct-badge').textContent = `${pct}%`;
+      document.getElementById('pomo-progress-bar').style.width = `${pct}%`;
+      document.getElementById('pomo-sub-label').textContent = subText;
+      document.getElementById('pomo-slot-context').textContent = `${currentSlot.name} • ${activeCycle ? activeCycle.fullLabel : 'Off desk'}`;
+
+      renderPomoCycleGrid(activeCycle ? activeCycle.id : null, completedToday);
+    }
+
+    function renderPomoCycleGrid(activeCycleId, completedToday) {
+      const slot1El = document.getElementById('pomo-grid-slot1');
+      const slot2El = document.getElementById('pomo-grid-slot2');
+      const slot3El = document.getElementById('pomo-grid-slot3');
+      if (!slot1El || !slot2El || !slot3El) return;
+
+      const renderPills = (cycles) => cycles.map(c => {
+        const isDone = completedToday.includes(c.id);
+        const isActive = (state.pomo.mode === 'auto' && activeCycleId === c.id);
+        let btnClass = 'px-2 py-1.5 rounded-lg text-center transition flex flex-col items-center justify-center border text-xs cursor-pointer select-none ';
+        if (isDone) btnClass += 'bg-emerald-600 text-white border-emerald-700 font-bold';
+        else if (isActive) btnClass += 'bg-slate-900 text-white border-slate-900 font-bold ring-1 ring-slate-900';
+        else btnClass += 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200';
+
+        const icon = isDone ? '✓' : (isActive ? '🔥' : '⏳');
+        return `
+          <button data-action="toggle-pomo-cycle" data-cycle-id="${c.id}" class="${btnClass}" title="${c.fullLabel} (${c.timeStr}) — Click to toggle">
+            <div class="flex items-center gap-1 font-mono">
+              <span>${icon}</span>
+              <span class="text-[11px]">${c.label}</span>
+            </div>
+            <span class="text-[9px] opacity-75 mt-0.5">${c.timeStr.split(' – ')[0]}</span>
+          </button>
+        `;
+      }).join('');
+
+      slot1El.innerHTML = renderPills(POMO_CYCLES.filter(c => c.slot === 'Slot 1'));
+      slot2El.innerHTML = renderPills(POMO_CYCLES.filter(c => c.slot === 'Slot 2'));
+      slot3El.innerHTML = renderPills(POMO_CYCLES.filter(c => c.slot === 'Slot 3'));
+    }
+
+    // UPDATE DASHBOARD STATS
+    function updateDashboard() {
+      const jeeCount = PHASE2_DATA.filter(x => x.track === 'JEE').length;
+      const cbseCount = PHASE2_DATA.filter(x => x.track === 'CBSE').length;
+      document.getElementById('trk-cnt-ALL').textContent = PHASE2_DATA.length;
+      document.getElementById('trk-cnt-JEE').textContent = jeeCount;
+      document.getElementById('trk-cnt-CBSE').textContent = cbseCount;
+
+      const activeItems = getTrackItems();
+      const totalTargets = activeItems.length;
+
+      let notesReadyCount = 0;
+      let revisedCount = 0;
+      let watchedCount = 0;
+      let laterCount = 0;
+      let pendingCount = 0;
+      let totalPyqs = 0;
+      let nextTarget = null;
+
+      activeItems.forEach(item => {
+        const itemState = state.items[item.seq] || { status: 'pending', pyqs: 0, noteLink: item.defaultFile || '', revised: false };
+        const status = itemState.status || 'pending';
+
+        if (status === 'watched') watchedCount++;
+        else if (status === 'later') laterCount++;
+        else pendingCount++;
+
+        if (itemState.revised) revisedCount++;
+        if ((itemState.noteLink || '').trim() !== '') notesReadyCount++;
+        totalPyqs += Number(itemState.pyqs) || 0;
+
+        if (!nextTarget && status === 'pending') nextTarget = item;
+      });
+
+      if (!nextTarget) nextTarget = activeItems[0];
+
+      document.getElementById('spotlight-seq-badge').textContent = `#${nextTarget.seq}`;
+      document.getElementById('spotlight-subj-badge').textContent = `${nextTarget.subject} • ${nextTarget.track === 'CBSE' ? 'CBSE XII Board' : 'JEE P2'} • ${nextTarget.dayOfWeek}`;
+      document.getElementById('spotlight-title').textContent = nextTarget.title;
+      document.getElementById('spotlight-subtitle').textContent = nextTarget.desc;
+
+      const ytBtn = document.getElementById('spotlight-yt-btn');
+      if (nextTarget.playlistUrl) {
+        ytBtn.href = nextTarget.playlistUrl;
+        ytBtn.classList.remove('hidden');
+      } else if (nextTarget.pwQuery) {
+        ytBtn.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(nextTarget.pwQuery)}`;
+        ytBtn.classList.remove('hidden');
+      } else {
+        ytBtn.classList.add('hidden');
+      }
+
+      document.getElementById('spotlight-jump-btn').onclick = () => {
+        const card = document.getElementById(`card-${nextTarget.seq}`);
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          card.classList.add('ring-2', 'ring-indigo-600');
+          setTimeout(() => card.classList.remove('ring-2', 'ring-indigo-600'), 1500);
+        }
+      };
+
+      document.querySelectorAll('.total-view-targets').forEach(el => el.textContent = totalTargets);
+
+      const notesPct = Math.round((notesReadyCount / (totalTargets || 1)) * 100);
+      document.getElementById('stat-notes-pct').textContent = `${notesPct}%`;
+      document.getElementById('stat-notes-count').textContent = notesReadyCount;
+      document.getElementById('bar-notes-ready').style.width = `${notesPct}%`;
+      document.getElementById('stat-notes-remaining').textContent = `${totalTargets - notesReadyCount} unlinked`;
+
+      const revPct = Math.round((revisedCount / (totalTargets || 1)) * 100);
+      document.getElementById('stat-revised-pct').textContent = `${revPct}%`;
+      document.getElementById('stat-revised-count').textContent = revisedCount;
+      document.getElementById('bar-revised').style.width = `${revPct}%`;
+      document.getElementById('stat-watched-badge').textContent = `${watchedCount} Watched`;
+
+      document.getElementById('cnt-ALL').textContent = totalTargets;
+      document.getElementById('cnt-pending').textContent = pendingCount;
+      document.getElementById('cnt-watched').textContent = watchedCount;
+      document.getElementById('cnt-later').textContent = laterCount;
+
+      const watchedPct = Math.round((watchedCount / (totalTargets || 1)) * 100);
+      document.getElementById('stat-watched-pct').textContent = `${watchedPct}%`;
+      document.getElementById('stat-watched-count').textContent = watchedCount;
+      document.getElementById('bar-watched').style.width = `${watchedPct}%`;
+      document.getElementById('stat-later-badge').textContent = `${laterCount} Later`;
+
+      const totalTargetPyqs = totalTargets * 50;
+      const pyqPct = Math.min(100, Math.round((totalPyqs / (totalTargetPyqs || 1)) * 100));
+      document.getElementById('stat-pyq-goal').textContent = totalTargetPyqs.toLocaleString();
+      document.getElementById('stat-pyq-pct').textContent = `${pyqPct}%`;
+      document.getElementById('stat-pyq-count').textContent = totalPyqs.toLocaleString();
+      document.getElementById('bar-pyq-progress').style.width = `${pyqPct}%`;
+    }
+
+    // RENDER PHASE 2 CARDS
+    function renderGrid() {
+      const grid = document.getElementById('roadmap-grid');
+      grid.innerHTML = '';
+      const q = state.search.trim().toLowerCase();
+      const baseList = getTrackItems();
+
+      const filtered = baseList.filter(item => {
+        const itemState = state.items[item.seq] || { status: 'pending', noteLink: '' };
+        const status = itemState.status || 'pending';
+
+        if (state.statusFilter !== 'ALL' && status !== state.statusFilter) return false;
+
+        if (state.subjFilter === 'MOCK' && item.type !== 'MOCK') return false;
+        if (state.subjFilter === 'ADVANCED' && !item.isAdv) return false;
+        if (['PHYSICS', 'CHEMISTRY', 'MATHS', 'ENGLISH', 'CS'].includes(state.subjFilter) && item.subject !== state.subjFilter) return false;
+
+        if (q) {
+          const hay = `${item.seq} ${item.title} ${item.subject} ${item.desc} ${item.phase} ${item.roi} ${item.examDate || ''} week ${item.week} ${item.dayOfWeek}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+
+        return true;
+      });
+
+      document.getElementById('visible-count').textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full clean-card p-12 text-center">
+            <div class="text-3xl mb-2">🔍</div>
+            <h3 class="text-base font-bold text-slate-800">No matching Phase 2 targets found</h3>
+            <p class="text-xs text-slate-500 mt-1">Try clearing your search or switching Track / Subject filter tabs.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const subjColorMap = {
+        PHYSICS: 'bg-blue-50 text-blue-700 border-blue-200',
+        CHEMISTRY: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        MATHS: 'bg-purple-50 text-purple-700 border-purple-200',
+        ENGLISH: 'bg-amber-50 text-amber-800 border-amber-200',
+        CS: 'bg-cyan-50 text-cyan-800 border-cyan-200',
+        MOCK: 'bg-rose-50 text-rose-800 border-rose-200'
+      };
+
+      filtered.forEach(item => {
+        const itemState = state.items[item.seq] || {
+          status: 'pending',
+          pyqs: 0,
+          mockScore: '',
+          noteLink: item.defaultFile || '',
+          revised: false
+        };
+
+        const status = itemState.status || 'pending';
+        const link = (itemState.noteLink || '').trim();
+        const hasLink = link !== '';
+        const isRevised = Boolean(itemState.revised);
+
+        const card = document.createElement('article');
+        card.id = `card-${item.seq}`;
+
+        let borderClass = item.track === 'CBSE' ? 'border-amber-200' : 'border-slate-200';
+        if (status === 'watched') borderClass = 'border-emerald-300 bg-emerald-50/20';
+        else if (status === 'later') borderClass = 'border-amber-300 bg-amber-50/20';
+
+        card.className = `clean-card p-5 flex flex-col justify-between gap-4 border ${borderClass}`;
+
+        const trackBadge = item.track === 'CBSE'
+          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">📘 ${item.examDate || 'CBSE XII'}</span>`
+          : (item.isAdv
+            ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 border border-indigo-300">🎯 JEE Advanced</span>'
+            : '<span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700">⚡ JEE Main P2</span>');
+
+        if (item.type === 'MOCK') {
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-extrabold font-mono text-slate-900 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">#${item.seq}</span>
+                  <span class="text-[11px] font-semibold text-slate-500">Week ${item.week} • ${item.dayOfWeek}</span>
+                </div>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-300">
+                  🏆 Mock #${item.mockNumber}
+                </span>
+              </div>
+
+              <div class="flex items-center gap-1.5 mb-1.5 flex-wrap">
+                ${trackBadge}
+                <span class="text-[10px] font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">${item.roi}</span>
+              </div>
+
+              <h3 class="text-base font-bold text-slate-900 leading-snug">${item.title}</h3>
+              <p class="text-xs text-slate-500 mt-1">${item.desc}</p>
+            </div>
+
+            <div class="space-y-3 pt-3 border-t border-slate-100 mt-auto">
+              <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                <span class="text-xs font-semibold text-slate-700">${item.isAdv ? '6-Hr Adv Score:' : '3-Hr Main Score:'}</span>
+                <div class="flex items-center gap-1.5">
+                  <input type="number" min="0" max="360" placeholder="0" value="${itemState.mockScore || ''}" data-seq="${item.seq}" data-action="mock-score" class="w-16 px-2 py-1 rounded bg-white border border-slate-300 text-xs font-bold font-mono text-right focus:outline-none focus:ring-1 focus:ring-slate-900" />
+                  <span class="text-xs font-mono text-slate-400">/ ${item.isAdv ? '360' : '300'}</span>
+                </div>
+              </div>
+
+              ${renderThreeOptionBar(item.seq, status)}
+
+              <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="inline-flex items-center gap-1.5 text-slate-600 font-medium">
+                    <span class="w-2 h-2 rounded-full ${hasLink ? 'bg-emerald-500' : 'bg-slate-300'}"></span>
+                    <span class="truncate max-w-[130px] font-mono text-[11px]">${hasLink ? truncate(link, 18) : 'No notes linked'}</span>
+                  </span>
+                  <label class="inline-flex items-center gap-1 cursor-pointer select-none text-slate-700 text-xs font-medium">
+                    <input type="checkbox" data-seq="${item.seq}" data-action="toggle-revised" ${isRevised ? 'checked' : ''} class="rounded border-slate-300 text-slate-900" />
+                    <span>Revised</span>
+                  </label>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 pt-0.5">
+                  ${hasLink
+                    ? `<a href="${escapeAttr(link)}" target="_blank" rel="noopener" class="py-1 px-2 rounded-lg text-xs font-semibold text-slate-900 bg-white hover:bg-slate-100 border border-slate-200 shadow-xs transition flex items-center justify-center gap-1">📖 Open Notes</a>`
+                    : `<button type="button" data-seq="${item.seq}" data-action="edit-note-link" class="py-1 px-2 rounded-lg text-xs font-semibold text-slate-500 bg-white hover:bg-slate-100 border border-slate-200 transition">➕ Add Notes</button>`
+                  }
+                  <button type="button" data-seq="${item.seq}" data-action="edit-note-link" class="py-1 px-2 rounded-lg text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 transition">✏️ Edit Link</button>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          const pyqPct = Math.min(100, Math.round(((Number(itemState.pyqs) || 0) / 50) * 100));
+          const lectureHref = item.playlistUrl
+            ? item.playlistUrl
+            : `https://www.youtube.com/results?search_query=${encodeURIComponent(item.pwQuery)}`;
+          const lectureLabel = item.playlistUrl
+            ? (item.isAdv ? "Open JEE Adv Playlist" : "Open Manzil 2026 Playlist")
+            : (item.track === 'CBSE' ? "Watch CBSE XII Prep" : "Watch One-Shot");
+
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs font-extrabold font-mono text-slate-900 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">#${item.seq}</span>
+                  <span class="text-[11px] font-semibold text-slate-500">Week ${item.week} • ${item.dayOfWeek}</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded border ${subjColorMap[item.subject] || 'bg-slate-100 text-slate-700 border-slate-200'}">${item.subject}</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5 mb-1.5 flex-wrap">
+                ${trackBadge}
+                <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">★ ${item.roi}</span>
+              </div>
+
+              <h3 class="text-base font-bold text-slate-900 leading-snug ${status === 'watched' ? 'line-through text-slate-500' : ''}">${item.title}</h3>
+              <p class="text-xs text-slate-500 mt-1 line-clamp-2">${item.desc}</p>
+            </div>
+
+            <div class="space-y-3 pt-3 border-t border-slate-100 mt-auto">
+              <a href="${lectureHref}" target="_blank" rel="noopener" class="w-full py-1.5 px-3 rounded-lg text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition flex items-center justify-center gap-1.5 shadow-xs">
+                <svg class="w-3.5 h-3.5 text-rose-600 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                <span>${lectureLabel}</span>
+              </a>
+
+              ${renderThreeOptionBar(item.seq, status)}
+
+              <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-semibold">
+                  <span class="text-slate-600">${item.track === 'CBSE' ? 'Board Qs Solved' : (item.isAdv ? 'Adv + Main PYQs' : 'PYQs Solved')}</span>
+                  <span class="font-mono ${itemState.pyqs >= 50 ? 'text-emerald-700 font-bold' : 'text-slate-800'}">${itemState.pyqs} / 50</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+                  <div class="bg-slate-900 h-full rounded-full transition-all duration-200" style="width: ${pyqPct}%"></div>
+                </div>
+                <div class="flex items-center gap-1 pt-0.5">
+                  <button data-seq="${item.seq}" data-action="pyq-reset" class="px-2 py-0.5 rounded text-[11px] font-medium text-slate-500 bg-white border border-slate-200 hover:bg-slate-100 transition" title="Reset">0</button>
+                  <button data-seq="${item.seq}" data-action="pyq-add-5" class="flex-1 py-0.5 rounded text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 transition">+5</button>
+                  <button data-seq="${item.seq}" data-action="pyq-add-10" class="flex-1 py-0.5 rounded text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 transition">+10</button>
+                  <button data-seq="${item.seq}" data-action="pyq-max" class="flex-1 py-0.5 rounded text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition">50 ✓</button>
+                </div>
+              </div>
+
+              <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="inline-flex items-center gap-1.5 text-slate-600 font-medium">
+                    <span class="w-2 h-2 rounded-full ${hasLink ? 'bg-emerald-500' : 'bg-slate-300'}"></span>
+                    <span class="truncate max-w-[130px] font-mono text-[11px]">${hasLink ? truncate(link, 18) : 'No notes linked'}</span>
+                  </span>
+                  <label class="inline-flex items-center gap-1 cursor-pointer select-none text-slate-700 text-xs font-medium">
+                    <input type="checkbox" data-seq="${item.seq}" data-action="toggle-revised" ${isRevised ? 'checked' : ''} class="rounded border-slate-300 text-slate-900" />
+                    <span>Revised</span>
+                  </label>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 pt-0.5">
+                  ${hasLink
+                    ? `<a href="${escapeAttr(link)}" target="_blank" rel="noopener" class="py-1 px-2 rounded-lg text-xs font-semibold text-slate-900 bg-white hover:bg-slate-100 border border-slate-200 shadow-xs transition flex items-center justify-center gap-1">📖 Open Notes</a>`
+                    : `<button type="button" data-seq="${item.seq}" data-action="edit-note-link" class="py-1 px-2 rounded-lg text-xs font-semibold text-slate-500 bg-white hover:bg-slate-100 border border-slate-200 transition">➕ Add Notes</button>`
+                  }
+                  <button type="button" data-seq="${item.seq}" data-action="edit-note-link" class="py-1 px-2 rounded-lg text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 transition">✏️ Edit Link</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        grid.appendChild(card);
+      });
+    }
+
+    function renderThreeOptionBar(seq, currentStatus) {
+      const options = [
+        { val: 'pending', label: '⏳ Pending', active: 'bg-white text-slate-900 font-bold shadow-xs' },
+        { val: 'watched', label: '📺 Watched', active: 'bg-emerald-600 text-white font-bold shadow-xs' },
+        { val: 'later', label: '🔖 Later', active: 'bg-amber-600 text-white font-bold shadow-xs' }
+      ];
+
+      return `
+        <div class="grid grid-cols-3 gap-1 bg-slate-200/70 p-1 rounded-lg border border-slate-200">
+          ${options.map(opt => {
+            const isAct = currentStatus === opt.val;
+            return `
+              <button data-seq="${seq}" data-action="set-status" data-status="${opt.val}" class="py-1 px-1 rounded-md text-[11px] transition text-center ${isAct ? opt.active : 'text-slate-600 hover:text-slate-900 font-medium'}">
+                ${opt.label}
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function truncate(str, max) {
+      return str.length > max ? str.slice(0, max - 1) + '…' : str;
+    }
+
+    function escapeAttr(str) {
+      return str.replace(/"/g, '&quot;');
+    }
+
+    // TRACK SWITCHER EVENTS
+    function syncTrackButtonsUI() {
+      document.querySelectorAll('.track-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-track') === state.trackFilter;
+        btn.className = isActive
+          ? 'track-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white shadow-xs transition whitespace-nowrap'
+          : 'track-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition whitespace-nowrap';
+      });
+    }
+
+    document.getElementById('track-switcher').addEventListener('click', e => {
+      const btn = e.target.closest('.track-btn');
+      if (!btn) return;
+      state.trackFilter = btn.getAttribute('data-track');
+      syncTrackButtonsUI();
+      saveState();
+      renderGrid();
+    });
+
+    // CBSE SCHEDULE ROW CLICK -> FILTER BY SUBJECT & SCROLL TO GRID
+    document.getElementById('cbse-schedule-tbody').addEventListener('click', e => {
+      const btn = e.target.closest('.cbse-row-filter');
+      if (!btn) return;
+      const subj = btn.getAttribute('data-cbse-subj');
+      state.subjFilter = subj;
+      document.querySelectorAll('.subj-chip').forEach(b => {
+        b.className = (b.getAttribute('data-subj') === subj)
+          ? 'subj-chip px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white transition'
+          : 'subj-chip px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      });
+      renderGrid();
+      document.getElementById('roadmap-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast(`Filtered Phase 2 by ${subj}`, '📘');
+    });
+
+    // GRID CLICKS
+    document.getElementById('roadmap-grid').addEventListener('click', e => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const seq = Number(btn.getAttribute('data-seq'));
+      const action = btn.getAttribute('data-action');
+      if (!state.items[seq]) state.items[seq] = { status: 'pending', pyqs: 0, noteLink: '', revised: false };
+      const itemState = state.items[seq];
+
+      if (action === 'set-status') {
+        const newStatus = btn.getAttribute('data-status');
+        itemState.status = newStatus;
+        if (newStatus === 'watched') {
+          showToast(`Phase 2 Target #${seq} marked as Watched! 📺`, '📺');
+          fireConfetti();
+        } else if (newStatus === 'later') {
+          showToast(`Phase 2 Target #${seq} moved to Later 🔖`, '🔖');
+        } else {
+          showToast(`Phase 2 Target #${seq} set to Pending ⏳`, '⏳');
+        }
+        saveState();
+        renderGrid();
+      } else if (action === 'pyq-reset') {
+        itemState.pyqs = 0;
+        saveState();
+        renderGrid();
+      } else if (action === 'pyq-add-5') {
+        itemState.pyqs = Math.min(200, (Number(itemState.pyqs) || 0) + 5);
+        if (itemState.pyqs >= 50 && itemState.status !== 'watched') {
+          itemState.status = 'watched';
+          fireConfetti();
+        }
+        saveState();
+        renderGrid();
+      } else if (action === 'pyq-add-10') {
+        itemState.pyqs = Math.min(200, (Number(itemState.pyqs) || 0) + 10);
+        if (itemState.pyqs >= 50 && itemState.status !== 'watched') {
+          itemState.status = 'watched';
+          fireConfetti();
+        }
+        saveState();
+        renderGrid();
+      } else if (action === 'pyq-max') {
+        itemState.pyqs = 50;
+        if (itemState.status !== 'watched') {
+          itemState.status = 'watched';
+          fireConfetti();
+        }
+        saveState();
+        renderGrid();
+      } else if (action === 'edit-note-link') {
+        openLinkModal(seq);
+      }
+    });
+
+    document.getElementById('roadmap-grid').addEventListener('change', e => {
+      if (e.target.getAttribute('data-action') === 'toggle-revised') {
+        const seq = Number(e.target.getAttribute('data-seq'));
+        if (state.items[seq]) {
+          state.items[seq].revised = e.target.checked;
+          saveState();
+          showToast(e.target.checked ? `Target #${seq} marked as Revised! ✓` : `Target #${seq} revision cleared`, '📖');
+        }
+      }
+    });
+
+    document.getElementById('roadmap-grid').addEventListener('input', e => {
+      if (e.target.getAttribute('data-action') === 'mock-score') {
+        const seq = Number(e.target.getAttribute('data-seq'));
+        if (state.items[seq]) {
+          state.items[seq].mockScore = e.target.value;
+          if (e.target.value !== '' && state.items[seq].status !== 'watched') {
+            state.items[seq].status = 'watched';
+          }
+          saveState();
+        }
+      }
+    });
+
+    // STATUS TABS
+    document.getElementById('status-tabs').addEventListener('click', e => {
+      const btn = e.target.closest('.status-tab');
+      if (!btn) return;
+      document.querySelectorAll('.status-tab').forEach(b => {
+        b.className = 'status-tab text-slate-600 hover:text-slate-900 px-3 py-1.5 rounded-md text-xs font-medium transition whitespace-nowrap';
+      });
+      btn.className = 'status-tab bg-white text-slate-900 shadow-xs px-3 py-1.5 rounded-md text-xs font-bold transition whitespace-nowrap';
+      state.statusFilter = btn.getAttribute('data-status');
+      renderGrid();
+    });
+
+    // SUBJECT CHIPS
+    document.getElementById('subject-tabs').addEventListener('click', e => {
+      const btn = e.target.closest('.subj-chip');
+      if (!btn) return;
+      document.querySelectorAll('.subj-chip').forEach(b => {
+        const sub = b.getAttribute('data-subj');
+        if (sub === 'ADVANCED') {
+          b.className = 'subj-chip px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition';
+        } else if (sub === 'ENGLISH' || sub === 'CS') {
+          b.className = 'subj-chip px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition';
+        } else {
+          b.className = 'subj-chip px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        }
+      });
+      btn.className = 'subj-chip px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white transition';
+      state.subjFilter = btn.getAttribute('data-subj');
+      renderGrid();
+    });
+
+    // SEARCH INPUT
+    document.getElementById('search-input').addEventListener('input', e => {
+      state.search = e.target.value;
+      renderGrid();
+    });
+
+    // NOTES LINK MODAL
+    const modal = document.getElementById('linkModal');
+    const noteFileInput = document.getElementById('noteFileInput');
+
+    function openLinkModal(seq) {
+      const item = PHASE2_DATA.find(x => x.seq === seq);
+      if (!item) return;
+      editingSeq = seq;
+      const itemState = state.items[seq] || {};
+      document.getElementById('modalChapterTitle').textContent = `#${item.seq}: ${item.title}`;
+      document.getElementById('modalChapterMeta').innerHTML = `Set local file (e.g. <code class="mono bg-slate-100 px-1 py-0.5 rounded">${item.defaultFile || 'notes.html'}</code>) or cloud drive URL.`;
+      noteFileInput.value = itemState.noteLink || '';
+      modal.classList.add('open');
+      setTimeout(() => noteFileInput.focus(), 50);
+    }
+
+    function closeLinkModal() {
+      modal.classList.remove('open');
+      editingSeq = null;
+    }
+
+    document.getElementById('saveLinkBtn').addEventListener('click', () => {
+      if (!editingSeq) return;
+      if (!state.items[editingSeq]) state.items[editingSeq] = { status: 'pending', pyqs: 0, noteLink: '', revised: false };
+      state.items[editingSeq].noteLink = noteFileInput.value.trim();
+      saveState();
+      renderGrid();
+      closeLinkModal();
+      showToast(`Notes linked for Phase 2 Target #${editingSeq}!`, '📎');
+    });
+
+    document.getElementById('clearLinkBtn').addEventListener('click', () => {
+      if (!editingSeq) return;
+      if (state.items[editingSeq]) state.items[editingSeq].noteLink = '';
+      saveState();
+      renderGrid();
+      closeLinkModal();
+      showToast(`Notes link removed for Target #${editingSeq}`, '🗑️');
+    });
+
+    document.getElementById('cancelModalBtn').addEventListener('click', closeLinkModal);
+    modal.addEventListener('click', e => {
+      if (e.target === modal) closeLinkModal();
+    });
+
+    noteFileInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('saveLinkBtn').click();
+      if (e.key === 'Escape') closeLinkModal();
+    });
+
+    // POMODORO CONTROLS
+    document.getElementById('pomo-mode-auto').addEventListener('click', () => {
+      state.pomo.mode = 'auto';
+      syncPomoModeUI();
+      saveState();
+      showToast('Switched to Timetable Sync Mode', '⚡');
+    });
+
+    document.getElementById('pomo-mode-manual').addEventListener('click', () => {
+      state.pomo.mode = 'manual';
+      syncPomoModeUI();
+      saveState();
+      showToast('Switched to Manual 90m Pomodoro Mode', '🕹️');
+    });
+
+    function syncPomoModeUI() {
+      const isAuto = (state.pomo.mode === 'auto');
+      const btnAuto = document.getElementById('pomo-mode-auto');
+      const btnManual = document.getElementById('pomo-mode-manual');
+      const manualBox = document.getElementById('pomo-manual-controls');
+      const autoBox = document.getElementById('pomo-auto-info');
+
+      if (isAuto) {
+        btnAuto.className = 'px-2.5 py-1 rounded text-xs font-bold transition bg-white text-slate-900 shadow-xs';
+        btnManual.className = 'px-2.5 py-1 rounded text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        if (manualBox) manualBox.classList.add('hidden');
+        if (autoBox) autoBox.classList.remove('hidden');
+      } else {
+        btnManual.className = 'px-2.5 py-1 rounded text-xs font-bold transition bg-white text-slate-900 shadow-xs';
+        btnAuto.className = 'px-2.5 py-1 rounded text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        if (manualBox) manualBox.classList.remove('hidden');
+        if (autoBox) autoBox.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('pomo-sound-toggle').addEventListener('click', () => {
+      state.pomo.soundEnabled = !state.pomo.soundEnabled;
+      document.getElementById('pomo-sound-icon').textContent = state.pomo.soundEnabled ? '🔔' : '🔕';
+      document.getElementById('pomo-sound-text').textContent = state.pomo.soundEnabled ? 'Chime On' : 'Muted';
+      saveState();
+      showToast(state.pomo.soundEnabled ? '10-Second Chime Enabled 🔔' : 'Chime Muted 🔕');
+    });
+
+    document.getElementById('pomo-sound-test').addEventListener('click', () => {
+      playTenSecondAlarm("Testing 10-Second Polyphonic Alarm");
+      showToast("Testing 10-Second Alarm Sound 🔔", "🎵");
+    });
+
+    document.getElementById('pomo-btn-play').addEventListener('click', () => {
+      state.pomo.manualRunning = !state.pomo.manualRunning;
+      saveState();
+      showToast(state.pomo.manualRunning ? '90m Focus Timer Started! Lock in.' : 'Timer paused.');
+    });
+
+    document.getElementById('pomo-btn-reset-work').addEventListener('click', () => {
+      state.pomo.manualType = 'work';
+      state.pomo.manualSecondsLeft = 90 * 60;
+      state.pomo.manualRunning = true;
+      saveState();
+      showToast('Reset to 90m Deep Focus (Started) 🔥', '🔥');
+    });
+
+    document.getElementById('pomo-btn-reset-rest').addEventListener('click', () => {
+      state.pomo.manualType = 'rest';
+      state.pomo.manualSecondsLeft = 15 * 60;
+      state.pomo.manualRunning = true;
+      saveState();
+      showToast('Switched to 15m Recharge Break ☕', '☕');
+    });
+
+    document.getElementById('pomo-btn-log-cycle').addEventListener('click', () => {
+      state.pomo.completedManualCount = (Number(state.pomo.completedManualCount) || 0) + 1;
+      saveState();
+      fireConfetti();
+      showToast('90m Focus Cycle Logged! Great work. ✓', '🏆');
+    });
+
+    document.getElementById('pomodoro-station').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-action="toggle-pomo-cycle"]');
+      if (!btn) return;
+      const cycleId = Number(btn.getAttribute('data-cycle-id'));
+      const todayKey = getTodayKey();
+      if (!state.pomo.completedCycles[todayKey]) state.pomo.completedCycles[todayKey] = [];
+      const list = state.pomo.completedCycles[todayKey];
+      const idx = list.indexOf(cycleId);
+      if (idx >= 0) {
+        list.splice(idx, 1);
+        showToast(`Cycle ${cycleId} unmarked`, '↩️');
+      } else {
+        list.push(cycleId);
+        fireConfetti();
+        showToast(`Cycle ${cycleId} Completed! 90m Focus Logged`, '🔥');
+      }
+      saveState();
+    });
+
+    document.getElementById('pomo-header-pill').addEventListener('click', () => {
+      const el = document.getElementById('pomodoro-station');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('ring-2', 'ring-slate-900');
+        setTimeout(() => el.classList.remove('ring-2', 'ring-slate-900'), 1500);
+      }
+    });
+
+    // BACKUP & RESTORE
+    document.getElementById('btn-export').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Phase2_JEE_CBSE_OS_Backup_${getTodayKey()}.json`;
+      a.click();
+      showToast('Phase 2 Backup JSON downloaded!', '💾');
+    });
+
+    document.getElementById('input-import').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (imported && imported.items) {
+            state.items = { ...state.items, ...imported.items };
+            if (imported.pomo) state.pomo = { ...state.pomo, ...imported.pomo };
+            saveState();
+            renderGrid();
+            showToast('Phase 2 Progress & Note Links Restored!', '🎉');
+          }
+        } catch (err) {
+          showToast('Invalid JSON file format.', '⚠️');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    // INITIALIZATION
+    window.addEventListener('DOMContentLoaded', () => {
+      syncTrackButtonsUI();
+      syncPomoModeUI();
+      updateTimers();
+      setInterval(updateTimers, 1000);
+      updateDashboard();
+      renderGrid();
+    });
+  </script>
+</body>
+</html>

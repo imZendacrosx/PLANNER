@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trigonometry A4 Printable Formula Cheat Sheet — CBSE + JEE Main & Advanced</title>
+  <!-- KaTeX CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #eef2f6;
+      --paper: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --primary: #1e3a8a;
+      --cbse-bg: #ecfdf5;
+      --cbse-text: #065f46;
+      --cbse-bd: #6ee7b7;
+      --jee-bg: #eef2ff;
+      --jee-text: #3730a3;
+      --jee-bd: #a5b4fc;
+      --trap-bg: #fffbeb;
+      --trap-bd: #f59e0b;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Screen Toolbar (Hidden on Print) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+    .toolbar-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+    .toolbar-sub {
+      font-size: 0.76rem;
+      color: #94a3b8;
+      font-family: var(--font-mono);
+    }
+    .toolbar-actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .btn {
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #334155; }
+    .btn-primary {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #1d4ed8; }
+
+    /* A4 Sheet Container */
+    .sheets-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.5rem 0.75rem 2.5rem;
+    }
+
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      background: var(--paper);
+      padding: 9mm 10mm;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    /* Header Strip inside A4 */
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 3.5mm;
+      margin-bottom: 3.5mm;
+    }
+    .sheet-header h1 {
+      margin: 0;
+      font-size: 13.5pt;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .sheet-header .meta {
+      font-family: var(--font-mono);
+      font-size: 7.2pt;
+      color: var(--muted);
+      text-align: right;
+      line-height: 1.3;
+    }
+    .legend {
+      display: inline-flex;
+      gap: 4px;
+      margin-top: 2px;
+    }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 6.3pt;
+      font-weight: 700;
+      padding: 0.5mm 1.5mm;
+      border-radius: 2.5px;
+      text-transform: uppercase;
+    }
+    .tag-cbse {
+      background: var(--cbse-bg);
+      color: var(--cbse-text);
+      border: 0.5px solid var(--cbse-bd);
+    }
+    .tag-jee {
+      background: var(--jee-bg);
+      color: var(--jee-text);
+      border: 0.5px solid var(--jee-bd);
+    }
+
+    /* Compact 2-Column Grid for Dense A4 Layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3mm;
+      flex: 1;
+    }
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 3mm;
+    }
+
+    /* Formula Card */
+    .box {
+      border: 0.75px solid var(--border);
+      border-radius: 4px;
+      padding: 2.4mm 3mm;
+      background: #ffffff;
+    }
+    .box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 0.6px solid var(--border-light);
+      padding-bottom: 1.2mm;
+      margin-bottom: 1.6mm;
+      gap: 4px;
+    }
+    .box-title {
+      font-size: 8.2pt;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .math-list {
+      font-size: 8.1pt;
+      line-height: 1.48;
+      color: var(--text);
+    }
+    .math-row {
+      margin-bottom: 1.1mm;
+    }
+    .math-row:last-child { margin-bottom: 0; }
+    .note {
+      font-size: 7pt;
+      color: var(--muted);
+      margin-top: 1.2mm;
+      line-height: 1.3;
+    }
+
+    /* Compact Trap Strip */
+    .trap-strip {
+      background: var(--trap-bg);
+      border: 0.75px solid var(--trap-bd);
+      border-left: 2.5px solid var(--trap-bd);
+      border-radius: 3.5px;
+      padding: 1.8mm 2.5mm;
+      font-size: 7.2pt;
+      color: #78350f;
+      line-height: 1.35;
+    }
+    .trap-strip strong { color: #92400e; }
+
+    /* Compact Tables */
+    table.mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.2pt;
+      margin-top: 1mm;
+    }
+    table.mini-table th, table.mini-table td {
+      border: 0.6px solid var(--border);
+      padding: 1.1mm 1.4mm;
+      text-align: center;
+    }
+    table.mini-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+
+    /* Footer */
+    .sheet-footer {
+      margin-top: 2.5mm;
+      padding-top: 1.5mm;
+      border-top: 0.6px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 6.6pt;
+      color: var(--muted);
+    }
+
+    /* KaTeX compact scaling for A4 */
+    .katex { font-size: 0.96em; }
+
+    /* Exact A4 Print Styles */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .toolbar { display: none !important; }
+      .sheets-wrap {
+        padding: 0;
+        gap: 0;
+        display: block;
+      }
+      .a4-page {
+        width: 210mm;
+        height: 297mm;
+        min-height: 297mm;
+        max-height: 297mm;
+        margin: 0;
+        border: none;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden;
+      }
+      .a4-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .a4-page {
+        width: 100%;
+        min-height: auto;
+        padding: 1rem;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen-Only Toolbar -->
+  <div class="toolbar">
+    <div>
+      <div class="toolbar-title">Trigonometric Functions — A4 Printable Formula Cheat Sheet (2-Page Desk Reference)</div>
+      <div class="toolbar-sub">Exact 210mm × 297mm A4 Fit • Zero Margin Clipping • CBSE + JEE Main & Advanced</div>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn" id="toggleScopeBtn">Filter: All Formulas</button>
+      <button class="btn btn-primary" onclick="window.print()">🖨️ Print A4 / Save as PDF</button>
+    </div>
+  </div>
+
+  <div class="sheets-wrap">
+
+    <!-- ==================== PAGE 1 OF 2 ==================== -->
+    <div class="a4-page">
+      <div>
+        <div class="sheet-header">
+          <div>
+            <h1>TRIGONOMETRIC FUNCTIONS — FORMULA SHEET (PAGE 1/2)</h1>
+            <div class="legend">
+              <span class="tag tag-cbse">[CBSE + JEE Core]</span>
+              <span class="tag tag-jee">[JEE Main & Advanced]</span>
+            </div>
+          </div>
+          <div class="meta">
+            Class 11 & 12 Boards • JEE Main & Adv<br>
+            Foundations, Allied Angles, Compound & Multiple Angles
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Left Column Page 1 -->
+          <div class="col-stack">
+
+            <div class="box" data-scope="cbse">
+              <div class="box-head">
+                <span class="box-title">1. Angle Units, Arc/Sector & Sign Convention</span>
+                <span class="tag tag-cbse">[CBSE + JEE]</span>
+              </div>
+              <div class="math-list">
+                <div class="math-row">$\pi\text{ rad} = 180^\circ \implies 1\text{ rad} \approx 57^\circ 16' \approx 57.3^\circ$</div>
+                <div class="math-row">$1^\circ = 60'\text{ (min)}, \quad 1' = 60''\text{ (sec)}$</div>
+                <div class="math-row">$\text{Arc Length: } l = r\theta \qquad \text{Sector Area: } A = \frac{1}{2}r^2\theta \quad (\theta\text{ in rad})$</div>
+                <div class="math-row">$\text{Anti-clockwise} \implies +\theta \quad | \quad \text{Clockwise} \implies -\theta$</div>
+              </div>
+              <div class="note">Clock speed: Hour hand $= 0.5^\circ/\text{min}$; Minute hand $= 6^\circ/\text{min}$.</div>
+            </div>
+
+            <div class="box" data-scope="cbse">
+              <div class="box-head">
+                <span class="box-title">2. Fundamental & Higher-Power Identities</span>
+                <span class="tag tag-cbse">[CBSE + JEE]</span>
+              </div>
+              <div class="math-list">
+                <div class="math-row">$\sin^2\theta + \cos^2\theta = 1$</div>
+                <div class="math-row">$1 + \tan^2\theta = \sec^2\theta \iff (\sec\theta - \tan\theta)(\sec\theta + \tan\theta) = 1$</div>
+                <div class="math-row">$1 + \cot^2\theta = \csc^2\theta \iff (\csc\theta - \cot\theta)(\csc\theta + \cot\theta) = 1$</div>
+                <div class="math-row">$\sin^4\theta + \cos^4\theta = 1 - 2\sin^2\theta\cos^2\theta$ <span class="tag tag-jee">[JEE]</span></div>
+                <div class="math-row">$\sin^6\theta + \cos^6\theta = 1 - 3\sin^2\theta\cos^2\theta$ <span class="tag tag-jee">[JEE]</span></div>
+              </div>
+            </div>
+
+            <div class="box" data-scope="cbse">
+              <div class="box-head">
+                <span class="box-title">3. ASTC Quadrant Rule & Negative Angles</span>
+                <span class="tag tag-cbse">[CBSE + JEE]</span>
+              </div>
+              <div class="math-list">
+                <div class="math-row"><strong>Q1 ($0^\circ\text{–}90^\circ$):</strong> All $+$ &nbsp;|&nbsp; <strong>Q2 ($90^\circ\text{–}180^\circ$):</strong> $\sin,\csc +$</div>
+                <div class="math-row"><strong>Q3 ($180^\circ\text{–}270^\circ$):</strong> $\tan,\cot +$ &nbsp;|&nbsp; <strong>Q4 ($270^\circ\text{–}360^\circ$):</strong> $\cos,\sec +$</div>
+                <div class="math-row">$\cos(-\theta) = \cos\theta, \quad \sec(-\theta) = \sec\theta$</div>
+                <div class="math-row">$\sin(-\theta) = -\sin\theta, \quad \tan(-\theta) = -\tan\theta$</div>
+                <div class="math-row">$\csc(-\theta) = -\csc\theta, \quad \cot(-\theta) = -\cot\theta$</div>
+              </div>
+            </div>
+
+            <div class="box" data-scope="cbse">
+              <div class="box-head">
+                <span class="box-title">4. Allied Angles ($90^\circ k \pm \theta$) & Supplementary Trick</span>
+                <span class="tag tag-cbse">[CBSE + JEE]</span>
+              </div>
+              <div class="math-list">
+                <div class="math-row">• $180^\circ \pm \theta,\; 360^\circ \pm \theta$: <strong>Same function</strong> ($\sin\to\sin$, etc.)</div>
+                <div class="math-row">• $90^\circ \pm \theta,\; 270^\circ \pm \theta$: <strong>Co-function flip</strong> ($\sin\leftrightarrow\cos$, $\tan\leftrightarrow\cot$, $\sec\leftrightarrow\csc$)</div>
+                <div class="math-row">• Sign decided by ASTC assuming $\theta$ is acute.</div>
+                <div class="math-row"><strong>If $A + B = 180^\circ (\pi)$:</strong> $\sin A = \sin B$, $\cos A + \cos B = 0$, $\tan A + \tan B = 0$ <span class="tag tag-jee">[JEE]</span></div>
+                <div class="math-row"><strong>If $A + B = 90^\circ (\frac{\pi}{2})$:</strong> $\sin A = \cos B$, $\tan A \cdot \tan B = 1$</div>
+              </div>
+            </div>
+
+            <div class="box" data-scope="cbse">
+              <div class="box-head">
+                <span class="box-title">5. Domain, Range, Period & Graph Comparison</span>
+                <span class="tag tag-cbse">[CBSE + JEE]</span>
+              </div>
+              <table class="mini-table">
+                <thead>
+                  <tr><th>Fn</th><th>Domain</th><th>Range</th><th>Period</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>$\sin x, \cos x$</td><td>$\mathbb{R}$</td><td>$[-1, 1]$</td><td>$2\pi$</td></tr>
+                  <tr><td>$\tan x$</td><td>$\mathbb{R} - (2n+1)\frac{\pi}{2}$</td><td>$\mathbb{R}$</td><td>$\pi$</td></tr>
+                  <tr><td>$\cot x$</td><td>$\mathbb{R} - n\pi$</td><td>$\mathbb{R}$</td><td>$\pi$</td></tr>
+                  <tr><td>$\sec x, \csc x$</td><td>Same as $\tan/\cot$</td><td>$(-\infty,-1]\cup[1,\infty)$</td><td>$2\pi$</td></tr>
+                </tbody>
+              </table>
+              <div class="note">
+                On $[0, 2\pi]$: $\cos x > \sin x$ on $[0, \frac{\pi}{4}) \cup (\frac{5\pi}{4}, 2\pi]$; $\sin x > \cos x$ on $(\frac{\pi}{4}, \frac{5\pi}{4})$.
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Column Page 1 -->
+          <div class="col-stack">
+
+            <div class="box" data-scope="cbse">
+              <div class="box-head">
+                <span class="box-title">6. Compound Angle Formulas ($A \pm B$)</span>
+                <span class="tag tag-cbse">[CBSE + JEE]</span>
+              </div>
+              <div class="math-list">
+                <div class="math-row">$\sin(A \pm B) = \sin A\cos B \pm \cos A\sin B$</div>
+                <div class="math-row">$\cos(A \pm B) = \cos A\cos B \mp \sin A\sin B$</div>
+                <div class="math-row">$\tan(A + B) = \frac{\tan A + \tan B}{1 - \tan A\tan B}, \quad \tan(A - B) = \frac{\tan A - \tan B}{1 + \tan A\tan B}$</div>
+                <div class="math-row">$\cot(A + B) = \frac{\cot A\cot B - 1}{\cot B + \cot A}, \quad \cot(A - B) = \frac{\cot A\cot B + 1}{\cot B - \cot A}$</div>
+                <div class="math-row">$\tan\left(\frac{\pi}{4} \pm \theta\right) = \frac{1 \pm \tan\theta}{1 \mp \tan\theta} = \frac{\cos\theta \pm \sin\theta}{\cos\theta \mp \sin\theta}$ <span class="tag tag-jee">[JEE]</span></div>
+              </div>
+            </div>
+
+            <div class="box" data-scope="cbse">
+              <div class="box-head">
+                <span class="box-title">7. Double Angle ($2\theta$) & Half-Angle Formulas</span>
+                <span class="tag tag-cbse">[CBSE + JEE]</span>
+              </div>
+              <div class="math-list">
+                <div class="math-row">$\sin 2\theta = 2\sin\theta\cos\theta = \frac{2\tan\theta}{1 + \tan^2\theta}$</div>
+                <div class="math-row">$\cos 2\theta = \cos^2\theta - \sin^2\theta = 2\cos^2\theta - 1 = 1 - 2\sin^2\theta = \frac{1 - \tan^2\theta}{1 + \tan^2\theta}$</div>
+                <div class="math-row">$\tan 2\theta = \frac{2\tan\theta}{1 - \tan^2\theta}$</div>
+                <div class="math-row"><strong>4 Rearranged Power-Reduction Forms:</strong> <span class="tag tag-jee">[JEE]</span></div>
+                <div class="math-row">$1 + \cos 2\theta = 2\cos^2\theta \iff 1 + \cos\theta = 2\cos^2\frac{\theta}{2}$</div>
+                <div class="math-row">$1 - \cos 2\theta = 2\sin^2\theta \iff 1 - \cos\theta = 2\sin^2\frac{\theta}{2}$</div>
+                <div class="math-row">$1 \pm \sin 2\theta = (\cos\theta \pm \sin\theta)^2 \iff 1 \pm \sin\theta = \left(\cos\frac{\theta}{2} \pm \sin\frac{\theta}{2}\right)^2$</div>
+              </div>
+            </div>
+
+            <div class="box" data-scope="cbse">
+              <div class="box-head">
+                <span class="box-title">8. Triple Angle Formulas ($3\theta$)</span>
+                <span class="tag tag-cbse">[CBSE + JEE]</span>
+              </div>
+              <div class="math-list">
+                <div class="math-row">$\sin 3\theta = 3\sin\theta - 4\sin^3\theta$</div>
+                <div class="math-row">$\cos 3\theta = 4\cos^3\theta - 3\cos\theta$</div>
+                <div class="math-row">$\tan 3\theta = \frac{3\tan\theta - \tan^3\theta}{1 - 3\tan^2\theta}$</div>
+              </div>
+            </div>
+
+            <div class="box" data-scope="cbse">
+              <div class="box-head">
+                <span class="box-title">9. Memorized Non-Standard Angle Table</span>
+                <span class="tag tag-jee">[JEE Main & Adv]</span>
+              </div>
+              <table class="mini-table">
+                <thead>
+                  <tr><th>Angle</th><th>$\sin$</th><th>$\cos$</th><th>$\tan$</th><th>$\cot$</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>$15^\circ (\frac{\pi}{12})$</strong></td>
+                    <td>$\frac{\sqrt{3}-1}{2\sqrt{2}}$</td>
+                    <td>$\frac{\sqrt{3}+1}{2\sqrt{2}}$</td>
+                    <td>$2 - \sqrt{3}$</td>
+                    <td>$2 + \sqrt{3}$</td>
+                  </tr>
+                  <tr>
+                    <td><strong>$75^\circ (\frac{5\pi}{12})$</strong></td>
+                    <td>$\frac{\sqrt{3}+1}{2\sqrt{2}}$</td>
+                    <td>$\frac{\sqrt{3}-1}{2\sqrt{2}}$</td>
+                    <td>$2 + \sqrt{3}$</td>
+                    <td>$2 - \sqrt{3}$</td>
+                  </tr>
+                  <tr>
+                    <td><strong>$22.5^\circ (\frac{\pi}{8})$</strong></td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>$\sqrt{2} - 1$</td>
+                    <td>$\sqrt{2} + 1$</td>
+                  </tr>
+                  <tr>
+                    <td><strong>$18^\circ (\frac{\pi}{10})$</strong></td>
+                    <td>$\frac{\sqrt{5}-1}{4}$</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <td><strong>$36^\circ (\frac{\pi}{5})$</strong></td>
+                    <td>—</td>
+                    <td>$\frac{\sqrt{5}+1}{4}$</td>
+                    <td>—</td>
+                    <td>—</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="note">Also: $\cos 72^\circ = \sin 18^\circ = \frac{\sqrt{5}-1}{4}$ and $\sin 54^\circ = \cos 36^\circ = \frac{\sqrt{5}+1}{4}$.</div>
+            </div>
+
+            <div class="trap-strip">
+              <strong>⚡ CRITICAL TRAP:</strong> $\sqrt{1 + \cos 2\theta} = \sqrt{2\cos^2\theta} = \sqrt{2}|\cos\theta|$ (never drop modulus without checking quadrant!). Also $\sin 1\text{ rad} \approx \sin 57.3^\circ > \sin 1^\circ$.
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <span>Trigonometric Functions Revision Cheat Sheet • Page 1 of 2</span>
+        <span>CBSE Class 11/12 + JEE Main & Advanced</span>
+      </div>
+    </div>
+
+    <!-- ==================== PAGE 2 OF 2 ==================== -->
+    <div class="a4-page">
+      <div>
+        <div class="sheet-header">
+          <div>
+            <h1>TRIGONOMETRIC FUNCTIONS — FORMULA SHEET (PAGE 2/2)</h1>
+            <div class="legend">
+              <span class="tag tag-cbse">[CBSE + JEE Core]</span>
+              <span class="tag tag-jee">[JEE Main & Advanced]</span>
+            </div>
+          </div>
+          <div class="meta">
+            Class 11 & 12 Boards • JEE Main & Adv<br>
+            Factorization, JEE Products, Series, Range & Master Tricks
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Left Column Page 2 -->
+          <div class="col-stack">
+
+            <div class="box" data-scope="cbse">
+              <div class="box-head">
+                <span class="box-title">10. Factorization Formulas (Sum/Diff $\to$ Product)</span>
+                <span class="tag tag-cbse">[CBSE + JEE]</span>
+              </div>
+              <div class="math-list">
+                <div class="math-row">$\sin C + \sin D = 2\sin\left(\frac{C+D}{2}\right)\cos\left(\frac{C-D}{2}\right)$</div>
+                <div class="math-row">$\sin C - \sin D = 2\cos\left(\frac{C+D}{2}\right)\sin\left(\frac{C-D}{2}\right)$</div>
+                <div class="math-row">$\cos C + \cos D = 2\cos\left(\frac{C+D}{2}\right)\cos\left(\frac{C-D}{2}\right)$</div>
+                <div class="math-row">$\cos C - \cos D = 2\sin\left(\frac{C+D}{2}\right)\sin\left(\frac{D-C}{2}\right) = -2\sin\left(\frac{C+D}{2}\right)\sin\left(\frac{C-D}{2}\right)$</div>
+              </div>
+              <div class="note"><strong>Sign Alert:</strong> In $\cos C - \cos D$, the second sine takes $\frac{D-C}{2}$ (reversed order).</div>
+            </div>
+
+            <div class="box" data-scope="cbse">
+              <div class="box-head">
+                <span class="box-title">11. De-Factorization Formulas (Product $\to$ Sum/Diff)</span>
+                <span class="tag tag-cbse">[CBSE + JEE]</span>
+              </div>
+              <div class="math-list">
+                <div class="math-row">$2\sin A\cos B = \sin(A + B) + \sin(A - B)$</div>
+                <div class="math-row">$2\cos A\sin B = \sin(A + B) - \sin(A - B)$</div>
+                <div class="math-row">$2\cos A\cos B = \cos(A + B) + \cos(A - B)$</div>
+                <div class="math-row">$2\sin A\sin B = \cos(A - B) - \cos(A + B)$</div>
+              </div>
+              <div class="note"><strong>Sign Alert:</strong> In $2\sin A\sin B$, $\cos(A-B)$ comes FIRST!</div>
+            </div>
+
+            <div class="box" data-scope="jee">
+              <div class="box-head">
+                <span class="box-title">12. JEE Special Product Identities</span>
+                <span class="tag tag-jee">[JEE Main & Adv]</span>
+              </div>
+              <div class="math-list">
+                <div class="math-row"><strong>Difference of Squares:</strong></div>
+                <div class="math-row">$\sin(A + B)\sin(A - B) = \sin^2 A - \sin^2 B = \cos^2 B - \cos^2 A$</div>
+                <div class="math-row">$\cos(A + B)\cos(A - B) = \cos^2 A - \sin^2 B = \cos^2 B - \sin^2 A$</div>
+                <div class="math-row"><strong>Triple Products ($\theta, 60^\circ-\theta, 60^\circ+\theta$):</strong></div>
+                <div class="math-row">$\sin\theta \cdot \sin(60^\circ - \theta) \cdot \sin(60^\circ + \theta) = \frac{1}{4}\sin 3\theta$</div>
+                <div class="math-row">$\cos\theta \cdot \cos(60^\circ - \theta) \cdot \cos(60^\circ + \theta) = \frac{1}{4}\cos 3\theta$</div>
+                <div class="math-row">$\tan\theta \cdot \tan(60^\circ - \theta) \cdot \tan(60^\circ + \theta) = \tan 3\theta \quad \text{(No }\frac{1}{4}\text{!)}$</div>
+              </div>
+            </div>
+
+            <div class="box" data-scope="jee">
+              <div class="box-head">
+                <span class="box-title">13. Conditional Identities ($A + B + C = \pi$)</span>
+                <span class="tag tag-jee">[JEE Main & Adv]</span>
+              </div>
+              <div class="math-list">
+                <div class="math-row">$\sin 2A + \sin 2B + \sin 2C = 4\sin A\sin B\sin C$</div>
+                <div class="math-row">$\cos 2A + \cos 2B + \cos 2C = -1 - 4\cos A\cos B\cos C$</div>
+                <div class="math-row">$\tan A + \tan B + \tan C = \tan A\tan B\tan C$</div>
+                <div class="math-row">$\cot A\cot B + \cot B\cot C + \cot C\cot A = 1$</div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Column Page 2 -->
+          <div class="col-stack">
+
+            <div class="box" data-scope="jee">
+              <div class="box-head">
+                <span class="box-title">14. Trigonometric Series (AP Sum & Cosine Product)</span>
+                <span class="tag tag-jee">[JEE Main & Adv]</span>
+              </div>
+              <div class="math-list">
+                <div class="math-row"><strong>Sine Series (Angles in AP: $\alpha, \alpha+\beta, \dots$, $n$ terms):</strong></div>
+                <div class="math-row">$$\sum_{k=0}^{n-1} \sin(\alpha + k\beta) = \frac{\sin\left(\frac{n\beta}{2}\right)}{\sin\left(\frac{\beta}{2}\right)} \sin\left(\alpha + \frac{(n-1)\beta}{2}\right)$$</div>
+                <div class="math-row"><strong>Cosine Series (Angles in AP: $\alpha, \alpha+\beta, \dots$, $n$ terms):</strong></div>
+                <div class="math-row">$$\sum_{k=0}^{n-1} \cos(\alpha + k\beta) = \frac{\sin\left(\frac{n\beta}{2}\right)}{\sin\left(\frac{\beta}{2}\right)} \cos\left(\alpha + \frac{(n-1)\beta}{2}\right)$$</div>
+                <div class="math-row"><strong>Cosine Product with Doubled Angles ($n$ terms):</strong></div>
+                <div class="math-row">$$\cos A \cdot \cos 2A \cdot \cos 4A \cdots \cos(2^{n-1}A) = \frac{\sin(2^n A)}{2^n \sin A}$$</div>
+              </div>
+            </div>
+
+            <div class="box" data-scope="jee">
+              <div class="box-head">
+                <span class="box-title">15. Range & Extrema of Trigonometric Expressions</span>
+                <span class="tag tag-jee">[JEE Main & Adv]</span>
+              </div>
+              <div class="math-list">
+                <div class="math-row"><strong>Linear Combination (same angle $\theta$):</strong></div>
+                <div class="math-row">$y = a\sin\theta + b\cos\theta + c \implies c - \sqrt{a^2+b^2} \le y \le c + \sqrt{a^2+b^2}$</div>
+                <div class="math-row"><strong>Exponential Sum via $\text{AM} \ge \text{GM}$ ($p > 1$):</strong></div>
+                <div class="math-row">$p^{\sin x} + p^{\cos x} \ge 2\sqrt{p^{\sin x + \cos x}} \ge 2 \cdot p^{-\frac{1}{\sqrt{2}}}$</div>
+                <div class="math-row"><strong>Reciprocal Squares ($a, b > 0$):</strong></div>
+                <div class="math-row">$a^2\tan^2\theta + b^2\cot^2\theta \ge 2ab \quad | \quad a^2\sec^2\theta + b^2\csc^2\theta \ge (a+b)^2$</div>
+              </div>
+            </div>
+
+            <div class="box" data-scope="jee">
+              <div class="box-head">
+                <span class="box-title">16. Algebra + Trig Exam Shortcuts</span>
+                <span class="tag tag-jee">[JEE Main & Adv]</span>
+              </div>
+              <div class="math-list">
+                <div class="math-row">• <strong>Componendo & Dividendo:</strong> $\frac{\sin\alpha}{\sin\beta} = \frac{n}{m} \implies \frac{\tan\frac{\alpha+\beta}{2}}{\tan\frac{\alpha-\beta}{2}} = \frac{n+m}{n-m}$</div>
+                <div class="math-row">• <strong>Sum of Squares $= 0$:</strong> $A^2 + B^2 = 0 \implies A = 0 \text{ AND } B = 0$ simultaneously.</div>
+                <div class="math-row">• <strong>Angle Target Rule:</strong> Always check relationship between given angles & target angles first ($2\alpha = (\alpha+\beta)+(\alpha-\beta)$, $\frac{\pi}{9} \xrightarrow{\times 3} \frac{\pi}{3}$, $18^\circ \xrightarrow{\times 5} 90^\circ$).</div>
+                <div class="math-row">• <strong>Prime Denominator ($\frac{2\pi}{7}$):</strong> Roots of $8x^3 + 4x^2 - 4x - 1 = 0$ are $\cos\frac{2\pi}{7}, \cos\frac{4\pi}{7}, \cos\frac{6\pi}{7}$.</div>
+              </div>
+            </div>
+
+            <div class="trap-strip">
+              <strong>⚡ EXAM DAY CHECKLIST:</strong> (1) Check degree ($^\circ$) vs radian; (2) Never subtract inequalities—multiply by $-1$ and add; (3) In $\tan\theta\tan(60^\circ-\theta)\tan(60^\circ+\theta) = \tan 3\theta$, do NOT divide by $4$; (4) Verify domain ($>0$) in $\log(\text{trig})$ equations.
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <span>Trigonometric Functions Revision Cheat Sheet • Page 2 of 2</span>
+        <span>Print at 100% Scale • Paper Size: A4</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      const toggleBtn = document.getElementById("toggleScopeBtn");
+      const boxes = document.querySelectorAll(".box[data-scope]");
+      const modes = ["all", "cbse", "jee"];
+      const labels = {
+        all: "Filter: All Formulas",
+        cbse: "Filter: CBSE + JEE Core Only",
+        jee: "Filter: JEE Main & Adv Only"
+      };
+      let idx = 0;
+
+      toggleBtn.addEventListener("click", () => {
+        idx = (idx + 1) % modes.length;
+        const mode = modes[idx];
+        toggleBtn.textContent = labels[mode];
+        boxes.forEach((box) => {
+          if (mode === "all" || box.dataset.scope === mode) {
+            box.style.display = "";
+          } else {
+            box.style.display = "none";
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

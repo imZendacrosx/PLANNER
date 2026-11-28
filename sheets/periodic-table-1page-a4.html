@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>JEE Periodic Table &amp; Short Notes — 1-Page A4 Landscape</title>
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 3mm;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    color: #0f172a;
+    width: 291mm;
+    height: 204mm;
+    margin: 0 auto;
+    padding: 2mm 2.5mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.5px solid #0f172a;
+    padding-bottom: 1.5px;
+    margin-bottom: 2px;
+  }
+  .header h1 {
+    font-size: 9.8px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+  .legend {
+    display: flex;
+    gap: 6px;
+    font-size: 5.8px;
+    font-weight: 600;
+    align-items: center;
+  }
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .box {
+    width: 7px;
+    height: 7px;
+    border: 0.6px solid #334155;
+    display: inline-block;
+  }
+
+  /* Periodic Table Grid */
+  .pt-grid {
+    display: grid;
+    grid-template-columns: 12px repeat(18, 1fr);
+    gap: 1.4px;
+    position: relative;
+  }
+  .group-label {
+    font-size: 5.2px;
+    font-weight: 800;
+    text-align: center;
+    color: #334155;
+    line-height: 1.05;
+  }
+  .period-label {
+    font-size: 5.8px;
+    font-weight: 800;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .el {
+    border: 0.55px solid #475569;
+    border-radius: 1.8px;
+    padding: 0.8px 1.6px;
+    height: 28.5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    line-height: 1;
+    position: relative;
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 4.9px;
+    font-weight: 700;
+  }
+  .mass {
+    font-weight: 500;
+    color: #334155;
+  }
+  .sym {
+    font-size: 8.2px;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: -0.2px;
+  }
+  .bot-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 4.3px;
+  }
+  .name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 72%;
+  }
+  .en {
+    font-weight: 800;
+    color: #1d4ed8;
+    font-size: 4.6px;
+  }
+  .empty { border: none; height: 28.5px; }
+  .spacer-row { grid-column: 1 / -1; height: 2px; }
+
+  /* Center Gap Insert (Periods 1-3, Groups 3-12) */
+  .center-notes {
+    grid-column: 4 / span 10;
+    grid-row: 2 / span 3;
+    border: 0.8px solid #64748b;
+    border-radius: 2.5px;
+    background: #f8fafc;
+    padding: 2.5px 4px;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 4px;
+    font-size: 5.5px;
+    line-height: 1.22;
+    overflow: hidden;
+  }
+  .center-notes h3 {
+    font-size: 6px;
+    font-weight: 800;
+    color: #0f172a;
+    border-bottom: 0.5px solid #cbd5e1;
+    margin-bottom: 1.5px;
+    text-transform: uppercase;
+  }
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5px 0;
+    font-size: 5.1px;
+  }
+  .mini-table th, .mini-table td {
+    border: 0.4px solid #cbd5e1;
+    padding: 0.5px 1px;
+    text-align: center;
+  }
+  .mini-table th { background: #e2e8f0; font-weight: 700; }
+
+  .f-block-label {
+    grid-column: 1 / span 4;
+    font-size: 5.6px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 4px;
+    color: #334155;
+  }
+  .f-block-row {
+    grid-column: 5 / span 14;
+    display: grid;
+    grid-template-columns: repeat(14, 1fr);
+    gap: 1.4px;
+  }
+  .f-block-row .el { height: 26.5px; }
+
+  /* Block Colors */
+  .s-block { background: #dbeafe; }
+  .p-block { background: #fef3c7; }
+  .d-block { background: #dcfce7; }
+  .f-block { background: #f3e8ff; }
+  .metalloid { background: #ffedd5; border: 0.75px dashed #c2410c; }
+  .noble { background: #e0e7ff; }
+
+  /* JEE Markers */
+  .exc { outline: 1.1px solid #dc2626; z-index: 2; }
+  .liq::after {
+    content: "L";
+    position: absolute;
+    top: 7px;
+    right: 1.5px;
+    font-size: 4.3px;
+    font-weight: 800;
+    color: #0284c7;
+  }
+
+  /* Bottom 5-Column Short Notes Panel */
+  .notes-panel {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr 1.02fr 1.02fr 1.08fr;
+    gap: 3px;
+    border-top: 1.3px solid #0f172a;
+    padding-top: 2.5px;
+    margin-top: 2px;
+    flex: 1;
+  }
+  .card {
+    border: 0.6px solid #64748b;
+    border-radius: 2px;
+    padding: 2.5px 3.5px;
+    background: #ffffff;
+    font-size: 5.55px;
+    line-height: 1.22;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .card h2 {
+    font-size: 6.1px;
+    font-weight: 800;
+    color: #ffffff;
+    background: #1e293b;
+    padding: 1.2px 3px;
+    border-radius: 1.5px;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+  }
+  .card ul { padding-left: 7.5px; }
+  .card li { margin-bottom: 1.2px; }
+  .hl { color: #b91c1c; font-weight: 700; }
+  .bl { color: #1d4ed8; font-weight: 700; }
+  .trap {
+    background: #fef2f2;
+    border-left: 1.8px solid #dc2626;
+    padding: 1px 2.5px;
+    margin-top: 1.5px;
+    font-size: 5.25px;
+  }
+  .mnemonic {
+    background: #eff6ff;
+    border-left: 1.8px solid #2563eb;
+    padding: 1px 2.5px;
+    margin-top: 1.5px;
+    font-size: 5.25px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>JEE Main &amp; Advanced Periodic Table + Complete Periodicity Short Notes (1-Page A4)</h1>
+    <div class="legend">
+      <span><i class="box s-block"></i>s</span>
+      <span><i class="box p-block"></i>p</span>
+      <span><i class="box metalloid"></i>Core Metalloids</span>
+      <span><i class="box noble"></i>Noble</span>
+      <span><i class="box d-block"></i>d</span>
+      <span><i class="box f-block"></i>f (G3)</span>
+      <span><i class="box exc" style="background:#fff"></i>Red = 11 d-Block Exceptions</span>
+      <span><b style="color:#1d4ed8">Blue</b> = Pauling EN</span>
+      <span><b style="color:#0284c7">L</b> = Liquid</span>
+    </div>
+  </div>
+
+  <!-- PERIODIC TABLE + CENTER GAP NOTES -->
+  <div class="pt-grid" id="grid">
+    <div class="center-notes">
+      <div>
+        <h3>Aufbau, Anchors &amp; Z = 101–120 Trick</h3>
+        <b>7-Row Chant:</b> <span class="bl">S | SP | SP | SDP | SDP | SFDP | SFDP</span><br/>
+        <b>Magic Nos:</b> 2, 8, 8, 18, 18, 32, 32 | <b>Shells:</b> n (Valence), n-1 (Penultimate), n-2 (Anti-penult.)<br/>
+        <b>Noble Anchors:</b> <span class="hl">2, 10, 18, 36, 54, 86, 118</span><br/>
+        <b>Z=101–120:</b> 101–103 = 5f (G3, P7). <span class="bl">104–118: Last 2 digits = Group!</span> (115→G15). 119=G1(P8), 120=G2(P8).<br/>
+        <b>Traps:</b> <span class="hl">La(57) &amp; Ac(89) are d-block</span>, NOT f-block! G11=IB, G12=IIB. Sum e⁻ to get Z before finding block.
+      </div>
+      <div>
+        <h3>IUPAC Roots (Z &gt; 100) &amp; Official Names</h3>
+        <table class="mini-table">
+          <tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
+          <tr><td>nil</td><td>un</td><td>bi</td><td>tri</td><td>quad</td><td>pent</td><td>hex</td><td>sept</td><td>oct</td><td>enn</td></tr>
+        </table>
+        <b>Rules:</b> Roots + <i>-ium</i>. Drop double <i>i</i> (102=Unnilbium) &amp; <i>n</i> in enn+nil (190=Unennilium).<br/>
+        <b>Z=101–118 Story:</b> <i>"<b>M</b>endeleev(101) <b>No</b>bel(102) <b>L</b>awrence(103); <b>R</b>utherford(104) <b>D</b>oobe(105) <b>S</b>ea(106), <b>B</b>ohr(107) <b>H</b>as(108) <b>M</b>at(109), <b>D</b>ar(110) <b>R</b>oye(111) <b>C</b>oper(112); <b>N</b>iho(113) <b>F</b>ly(114) <b>M</b>oscow(115) <b>L</b>iv(116) <b>T</b>en(117) <b>O</b>gain(118)."</i>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM 5-COLUMN COMPLETE SHORT NOTES -->
+  <div class="notes-panel">
+    <!-- COL 1 -->
+    <div class="card">
+      <h2>1. 11 d-Block Exceptions &amp; Basics</h2>
+      <ul>
+        <li><b>General Configs:</b> s: ns¹⁻² | p: ns²np¹⁻⁶ | d: (n-1)d¹⁻¹⁰ns⁰⁻² | f: (n-2)f¹⁻¹⁴(n-1)d⁰⁻¹ns².</li>
+        <li><b>40 d-Block:</b> 29 ns², <span class="hl">10 ns¹</span>, <span class="hl">1 ns⁰ (Pd)</span>:
+          <br/>• <b>3d(4s¹):</b> Cr(d⁵), Cu(d¹⁰)
+          <br/>• <b>4d(5s¹):</b> Nb(d⁴), Mo(d⁵), Ru(d⁷), Rh(d⁸), Ag(d¹⁰) | <b>5s⁰:</b> <span class="hl">Pd(4d¹⁰5s⁰)</span>
+          <br/>• <b>5d(6s¹):</b> Pt(d⁹), Au(d¹⁰) | <b>6d(7s¹):</b> Rg(111)
+        </li>
+        <li><b>La(57):</b> [Xe]5d¹6s² (No 4f!) | <b>Ac(89):</b> [Rn]6d¹7s² (No 5f!).</li>
+        <li><b>Transition Metals (36):</b> Incompletely filled d¹⁻⁹ in atom/M²⁺. <span class="hl">G12 (Zn, Cd, Hg, Cn)</span> are d-block, NOT transition!</li>
+        <li><b>Main Group:</b> s+p (G1,2,13–18). <b>Representative:</b> s+p excl. G18.</li>
+        <li><b>5 Core Metalloids:</b> <span class="bl">As, Sb, Se, Te, Ge</span> (<i>"Aaj Sab Se Te Ge"</i>).</li>
+      </ul>
+      <div class="mnemonic"><b>11 Exc:</b> <i>"<b>Rg Cu Ag Au</b>, <b>Pt Cr Nb</b>, <b>Mo Ru Rh Pd</b>."</i></div>
+    </div>
+
+    <!-- COL 2 -->
+    <div class="card">
+      <h2>2. Z<sub>eff</sub>, Shielding &amp; Radii</h2>
+      <ul>
+        <li><b>Z<sub>eff</sub> = Z − σ</b> | Penetration &amp; Shielding: <span class="bl">ns &gt; np &gt; nd &gt; nf</span>.</li>
+        <li><b>Radii:</b> r<sub>vdW</sub> &gt; r<sub>met</sub> &gt; r<sub>cov</sub>. Noble gas is largest in its period (only r<sub>vdW</sub> defined).</li>
+        <li><b>Group 13 Anomaly:</b> <span class="hl">B &lt; Ga &lt; Al &lt; In &lt; Tl</span> (poor 3d¹⁰ shielding in Ga). <i>No exception in M³⁺ ions!</i></li>
+        <li><b>Lanthanoid Contraction (4f¹⁴):</b> 4d ≈ 5d in G4–G12: <span class="hl">Zr ≈ Hf, Nb ≈ Ta, Mo ≈ W, Ag ≈ Au</span> (but Sc &lt; Y &lt; La). Neutral 4f: Eu largest; Ln³⁺ smooth Ce³⁺→Lu³⁺.</li>
+        <li><b>3d Radius:</b> Sc &gt; Ti &gt; V &gt; Cr &gt; Mn ≈ Fe ≈ Co ≈ Ni &lt; Cu &lt; Zn.</li>
+        <li><b>Isoelectronic:</b> r ∝ 1/Z. (Ar &gt; S²⁻ &gt; Cl⁻ &gt; K⁺ &gt; Ca²⁺).</li>
+      </ul>
+      <div class="trap"><b>Traps:</b> (1) 1-e⁻ (H, He⁺, Li²⁺, Be³⁺) have <b>σ=0</b>. (2) Smallest anion = <b>F⁻</b>, NOT H⁻ (F⁻&lt;Cl⁻&lt;Br⁻&lt;H⁻&lt;I⁻). (3) NCERT: r(Li) 152 &gt; r(I) 133 pm!</div>
+    </div>
+
+    <!-- COL 3 -->
+    <div class="card">
+      <h2>3. Ionization Energy (IE)</h2>
+      <ul>
+        <li><b>Always Endothermic (Δ<sub>i</sub>H &gt; 0).</b> IE₁ &lt; IE₂ &lt; IE₃... <b>Jump Rule:</b> Biggest jump between IE<sub>k</sub> &amp; IE<sub>k+1</sub> ⟹ <b>k valence e⁻</b>.</li>
+        <li><b>Priority:</b> (1) Half/Full-filled (p³,d⁵,s²,p⁶) &gt; (2) Penetration (ns&gt;np) &gt; (3) Z<sub>eff</sub> &gt; (4) 1/Size.</li>
+        <li><b>P2 (IE₁):</b> Li &lt; <span class="hl">B &lt; Be</span> &lt; C &lt; <span class="hl">O &lt; N</span> &lt; F &lt; Ne.</li>
+        <li><b>P3 (IE₁):</b> Na &lt; <span class="hl">Al &lt; Mg</span> &lt; Si &lt; <span class="hl">S &lt; P</span> &lt; Cl &lt; Ar.</li>
+        <li><b>G13 (Tilted "W"):</b> <span class="hl">B &gt; Tl &gt; Ga &gt; Al &gt; In</span>.</li>
+        <li><b>G14:</b> C &gt; Si &gt; Ge &gt; <span class="hl">Pb &gt; Sn</span> (4f¹⁴ contraction).</li>
+        <li><b>3d (IE₁):</b> Zn &gt; Fe &gt; Co &gt; Cu &gt; Ni &gt; Mn &gt; V &gt; Cr &gt; Ti &gt; Sc.</li>
+        <li><b>Extremes:</b> Max IE₁ = <b>He</b> | Min IE₁ = <b>Cs</b>. Metallic char. ∝ 1/IE.</li>
+      </ul>
+      <div class="trap"><b>IE₂ Traps:</b> <b>IE₂(Na)&gt;Mg</b> (2p⁶ core) | <b>IE₂(Cr)&gt;Mn</b> (3d⁵ vs 4s¹) | <b>IE₂(O)&gt;F</b> (2p³).</div>
+    </div>
+
+    <!-- COL 4 -->
+    <div class="card">
+      <h2>4. Electron Gain Enthalpy (Δ<sub>eg</sub>H)</h2>
+      <ul>
+        <li><b>Formula:</b> Δ<sub>eg</sub>H = −EA − (5/2)RT (At 0 K: Δ<sub>eg</sub>H = −EA).</li>
+        <li><b>Reverse Link:</b> Δ<sub>eg</sub>H(X) = −IE₁(X⁻) | Δ<sub>eg</sub>H(X⁺) = −IE₁(X).</li>
+        <li><b>Always Positive (+ve / Endothermic):</b>
+          <br/>• All anions / 2nd gain (<b>Δ<sub>eg</sub>H₂ &gt; 0</b>, e.g., O⁻→O²⁻ = +780).
+          <br/>• Neutral: <span class="hl">All Noble Gases, Be, Mg, N</span>. (Be⁻ = least stable anion!).
+        </li>
+        <li><b>3p &gt; 2p Anomaly:</b> Cl&gt;F, S&gt;O, P&gt;N, Si&gt;C <span class="hl">(Exc: B &gt; Al!)</span>.</li>
+        <li><b>G17 (-ve):</b> <span class="hl">Cl(-349) &gt; F &gt; Br &gt; I &gt; At</span> (Cl = max -ve).</li>
+        <li><b>G16 (-ve):</b> <span class="hl">S &gt; Se &gt; Te &gt; Po &gt; O</span> (O is lowest in G16!).</li>
+        <li><b>G18 (+ve):</b> <span class="hl">Ne(+116) &gt; Ar≈Kr(+96) &gt; Xe &gt; Rn &gt; He(+48)</span>.</li>
+        <li><b>G1:</b> H &gt; Li &gt; Na &gt; K≈Rb≈Cs | <b>P2:</b> Li(2s¹) &gt; B(2p¹).</li>
+      </ul>
+      <div class="trap"><b>Max Δ(Δ<sub>eg</sub>H):</b> Between <b>Ne (+116)</b> &amp; <b>Cl (-349)</b> = 465 kJ/mol.</div>
+    </div>
+
+    <!-- COL 5 -->
+    <div class="card">
+      <h2>5. EN, Oxides &amp; Moseley's Law</h2>
+      <ul>
+        <li><b>EN Anchors:</b> F(4.0), O(3.5), N≈Cl(3.0), Br(2.8), I≈S≈C(2.5), P≈H(2.1). Hybridization: sp &gt; sp² &gt; sp³.</li>
+        <li><b>EN Anomalies:</b> G13: <span class="hl">B&gt;Tl&gt;In&gt;Ga&gt;Al</span> | G14: C&gt;<span class="hl">Pb(1.9)&gt;Si≈Ge≈Sn(1.8)</span>.</li>
+        <li><b>Diagonal Pairs:</b> (Li, Mg), (Be, Al), (B, Si) — same charge/radius.</li>
+        <li><b>4-Step Oxide Algorithm:</b>
+          <br/>1. <b>Neutral (3):</b> <span class="bl">CO, NO, N₂O</span>.
+          <br/>2. <b>Amphoteric:</b> Fixed O.S. (<i>"Aaj Sab Car Vento Tera"</i>): <span class="hl">As₂O₃, Sb₂O₃, Cr₂O₃, V₂O₅, TeO₂</span>. Any O.S. (<i>"Jaan Suno Be Alia Pub Gayi"</i>): <span class="hl">ZnO, SnO/O₂, BeO, Al₂O₃, PbO/O₂/₃O₄, Ga₂O₃</span> + MnO₂, TiO₂, ZrO₂.
+          <br/>3. <b>Metals:</b> +1/+2/+3 Basic; +6/+7 Acidic (CrO₃, Mn₂O₇).
+          <br/>4. <b>Non-metals:</b> Acidic (↑ left→right &amp; with +O.S.).
+        </li>
+        <li><b>Moseley's Law:</b> <span class="bl">√ν = a(Z − b) = aZ − ab</span> (Slope = a = tanθ, y-int = −ab).</li>
+      </ul>
+    </div>
+  </div>
+
+<script>
+const groupHeaders = [
+  "1<br/>IA", "2<br/>IIA", "3<br/>IIIB", "4<br/>IVB", "5<br/>VB", "6<br/>VIB",
+  "7<br/>VIIB", "8<br/>VIII", "9<br/>VIII", "10<br/>VIII", "11<br/>IB", "12<br/>IIB",
+  "13<br/>IIIA", "14<br/>IVA", "15<br/>VA", "16<br/>VIA", "17<br/>VIIA", "18<br/>0"
+];
+
+const elements = [
+  {z:1,s:"H",m:"1.0",en:"2.1",n:"Hydrogen",p:[1,1],c:"s-block"},
+  {z:2,s:"He",m:"4.0",en:"—",n:"Helium",p:[1,18],c:"noble"},
+  {z:3,s:"Li",m:"6.9",en:"1.0",n:"Lithium",p:[2,1],c:"s-block"},
+  {z:4,s:"Be",m:"9.0",en:"1.5",n:"Beryllium",p:[2,2],c:"s-block"},
+  {z:5,s:"B",m:"10.8",en:"2.0",n:"Boron",p:[2,13],c:"p-block"},
+  {z:6,s:"C",m:"12.0",en:"2.5",n:"Carbon",p:[2,14],c:"p-block"},
+  {z:7,s:"N",m:"14.0",en:"3.0",n:"Nitrogen",p:[2,15],c:"p-block"},
+  {z:8,s:"O",m:"16.0",en:"3.5",n:"Oxygen",p:[2,16],c:"p-block"},
+  {z:9,s:"F",m:"19.0",en:"4.0",n:"Fluorine",p:[2,17],c:"p-block"},
+  {z:10,s:"Ne",m:"20.2",en:"—",n:"Neon",p:[2,18],c:"noble"},
+  {z:11,s:"Na",m:"23.0",en:"0.9",n:"Sodium",p:[3,1],c:"s-block"},
+  {z:12,s:"Mg",m:"24.3",en:"1.2",n:"Magnesium",p:[3,2],c:"s-block"},
+  {z:13,s:"Al",m:"27.0",en:"1.5",n:"Aluminium",p:[3,13],c:"p-block"},
+  {z:14,s:"Si",m:"28.1",en:"1.8",n:"Silicon",p:[3,14],c:"p-block"},
+  {z:15,s:"P",m:"31.0",en:"2.1",n:"Phosphorus",p:[3,15],c:"p-block"},
+  {z:16,s:"S",m:"32.1",en:"2.5",n:"Sulfur",p:[3,16],c:"p-block"},
+  {z:17,s:"Cl",m:"35.5",en:"3.0",n:"Chlorine",p:[3,17],c:"p-block"},
+  {z:18,s:"Ar",m:"39.9",en:"—",n:"Argon",p:[3,18],c:"noble"},
+  {z:19,s:"K",m:"39.1",en:"0.8",n:"Potassium",p:[4,1],c:"s-block"},
+  {z:20,s:"Ca",m:"40.1",en:"1.0",n:"Calcium",p:[4,2],c:"s-block"},
+  {z:21,s:"Sc",m:"45.0",en:"1.3",n:"Scandium",p:[4,3],c:"d-block"},
+  {z:22,s:"Ti",m:"47.9",en:"1.5",n:"Titanium",p:[4,4],c:"d-block"},
+  {z:23,s:"V",m:"50.9",en:"1.6",n:"Vanadium",p:[4,5],c:"d-block"},
+  {z:24,s:"Cr",m:"52.0",en:"1.6",n:"Chromium",p:[4,6],c:"d-block",e:1},
+  {z:25,s:"Mn",m:"54.9",en:"1.5",n:"Manganese",p:[4,7],c:"d-block"},
+  {z:26,s:"Fe",m:"55.8",en:"1.8",n:"Iron",p:[4,8],c:"d-block"},
+  {z:27,s:"Co",m:"58.9",en:"1.8",n:"Cobalt",p:[4,9],c:"d-block"},
+  {z:28,s:"Ni",m:"58.7",en:"1.8",n:"Nickel",p:[4,10],c:"d-block"},
+  {z:29,s:"Cu",m:"63.5",en:"1.9",n:"Copper",p:[4,11],c:"d-block",e:1},
+  {z:30,s:"Zn",m:"65.4",en:"1.6",n:"Zinc",p:[4,12],c:"d-block"},
+  {z:31,s:"Ga",m:"69.7",en:"1.6",n:"Gallium",p:[4,13],c:"p-block"},
+  {z:32,s:"Ge",m:"72.6",en:"1.8",n:"Germanium",p:[4,14],c:"metalloid"},
+  {z:33,s:"As",m:"74.9",en:"2.0",n:"Arsenic",p:[4,15],c:"metalloid"},
+  {z:34,s:"Se",m:"79.0",en:"2.4",n:"Selenium",p:[4,16],c:"metalloid"},
+  {z:35,s:"Br",m:"79.9",en:"2.8",n:"Bromine",p:[4,17],c:"p-block",l:1},
+  {z:36,s:"Kr",m:"83.8",en:"3.0",n:"Krypton",p:[4,18],c:"noble"},
+  {z:37,s:"Rb",m:"85.5",en:"0.8",n:"Rubidium",p:[5,1],c:"s-block"},
+  {z:38,s:"Sr",m:"87.6",en:"1.0",n:"Strontium",p:[5,2],c:"s-block"},
+  {z:39,s:"Y",m:"88.9",en:"1.2",n:"Yttrium",p:[5,3],c:"d-block"},
+  {z:40,s:"Zr",m:"91.2",en:"1.4",n:"Zirconium",p:[5,4],c:"d-block"},
+  {z:41,s:"Nb",m:"92.9",en:"1.6",n:"Niobium",p:[5,5],c:"d-block",e:1},
+  {z:42,s:"Mo",m:"95.9",en:"1.8",n:"Molybdenum",p:[5,6],c:"d-block",e:1},
+  {z:43,s:"Tc",m:"(98)",en:"1.9",n:"Technetium",p:[5,7],c:"d-block"},
+  {z:44,s:"Ru",m:"101",en:"2.2",n:"Ruthenium",p:[5,8],c:"d-block",e:1},
+  {z:45,s:"Rh",m:"103",en:"2.2",n:"Rhodium",p:[5,9],c:"d-block",e:1},
+  {z:46,s:"Pd",m:"106",en:"2.2",n:"Palladium",p:[5,10],c:"d-block",e:1},
+  {z:47,s:"Ag",m:"108",en:"1.9",n:"Silver",p:[5,11],c:"d-block",e:1},
+  {z:48,s:"Cd",m:"112",en:"1.7",n:"Cadmium",p:[5,12],c:"d-block"},
+  {z:49,s:"In",m:"115",en:"1.7",n:"Indium",p:[5,13],c:"p-block"},
+  {z:50,s:"Sn",m:"119",en:"1.8",n:"Tin",p:[5,14],c:"p-block"},
+  {z:51,s:"Sb",m:"122",en:"1.9",n:"Antimony",p:[5,15],c:"metalloid"},
+  {z:52,s:"Te",m:"128",en:"2.1",n:"Tellurium",p:[5,16],c:"metalloid"},
+  {z:53,s:"I",m:"127",en:"2.5",n:"Iodine",p:[5,17],c:"p-block"},
+  {z:54,s:"Xe",m:"131",en:"2.6",n:"Xenon",p:[5,18],c:"noble"},
+  {z:55,s:"Cs",m:"133",en:"0.7",n:"Cesium",p:[6,1],c:"s-block"},
+  {z:56,s:"Ba",m:"137",en:"0.9",n:"Barium",p:[6,2],c:"s-block"},
+  {z:57,s:"La",m:"139",en:"1.1",n:"Lanthanum*",p:[6,3],c:"d-block"},
+  {z:72,s:"Hf",m:"178",en:"1.3",n:"Hafnium",p:[6,4],c:"d-block"},
+  {z:73,s:"Ta",m:"181",en:"1.5",n:"Tantalum",p:[6,5],c:"d-block"},
+  {z:74,s:"W",m:"184",en:"1.7",n:"Tungsten",p:[6,6],c:"d-block"},
+  {z:75,s:"Re",m:"186",en:"1.9",n:"Rhenium",p:[6,7],c:"d-block"},
+  {z:76,s:"Os",m:"190",en:"2.2",n:"Osmium",p:[6,8],c:"d-block"},
+  {z:77,s:"Ir",m:"192",en:"2.2",n:"Iridium",p:[6,9],c:"d-block"},
+  {z:78,s:"Pt",m:"195",en:"2.2",n:"Platinum",p:[6,10],c:"d-block",e:1},
+  {z:79,s:"Au",m:"197",en:"2.4",n:"Gold",p:[6,11],c:"d-block",e:1},
+  {z:80,s:"Hg",m:"201",en:"1.9",n:"Mercury",p:[6,12],c:"d-block",l:1},
+  {z:81,s:"Tl",m:"204",en:"1.8",n:"Thallium",p:[6,13],c:"p-block"},
+  {z:82,s:"Pb",m:"207",en:"1.9",n:"Lead",p:[6,14],c:"p-block"},
+  {z:83,s:"Bi",m:"209",en:"1.9",n:"Bismuth",p:[6,15],c:"p-block"},
+  {z:84,s:"Po",m:"(209)",en:"2.0",n:"Polonium",p:[6,16],c:"p-block"},
+  {z:85,s:"At",m:"(210)",en:"2.2",n:"Astatine",p:[6,17],c:"p-block"},
+  {z:86,s:"Rn",m:"(222)",en:"—",n:"Radon",p:[6,18],c:"noble"},
+  {z:87,s:"Fr",m:"(223)",en:"0.7",n:"Francium",p:[7,1],c:"s-block"},
+  {z:88,s:"Ra",m:"(226)",en:"0.9",n:"Radium",p:[7,2],c:"s-block"},
+  {z:89,s:"Ac",m:"(227)",en:"1.1",n:"Actinium*",p:[7,3],c:"d-block"},
+  {z:104,s:"Rf",m:"(267)",en:"",n:"Rutherford.",p:[7,4],c:"d-block"},
+  {z:105,s:"Db",m:"(268)",en:"",n:"Dubnium",p:[7,5],c:"d-block"},
+  {z:106,s:"Sg",m:"(269)",en:"",n:"Seaborgium",p:[7,6],c:"d-block"},
+  {z:107,s:"Bh",m:"(270)",en:"",n:"Bohrium",p:[7,7],c:"d-block"},
+  {z:108,s:"Hs",m:"(277)",en:"",n:"Hassium",p:[7,8],c:"d-block"},
+  {z:109,s:"Mt",m:"(278)",en:"",n:"Meitnerium",p:[7,9],c:"d-block"},
+  {z:110,s:"Ds",m:"(281)",en:"",n:"Darmstadt.",p:[7,10],c:"d-block"},
+  {z:111,s:"Rg",m:"(282)",en:"",n:"Roentgen.",p:[7,11],c:"d-block",e:1},
+  {z:112,s:"Cn",m:"(285)",en:"",n:"Copernic.",p:[7,12],c:"d-block"},
+  {z:113,s:"Nh",m:"(286)",en:"",n:"Nihonium",p:[7,13],c:"p-block"},
+  {z:114,s:"Fl",m:"(289)",en:"",n:"Flerovium",p:[7,14],c:"p-block"},
+  {z:115,s:"Mc",m:"(290)",en:"",n:"Moscovium",p:[7,15],c:"p-block"},
+  {z:116,s:"Lv",m:"(293)",en:"",n:"Livermor.",p:[7,16],c:"p-block"},
+  {z:117,s:"Ts",m:"(294)",en:"",n:"Tennessine",p:[7,17],c:"p-block"},
+  {z:118,s:"Og",m:"(294)",en:"",n:"Oganesson",p:[7,18],c:"noble"}
+];
+
+const lanthanides = [
+  {z:58,s:"Ce",m:"140",en:"1.1",n:"Cerium"},{z:59,s:"Pr",m:"141",en:"1.1",n:"Praseody."},
+  {z:60,s:"Nd",m:"144",en:"1.1",n:"Neodym."},{z:61,s:"Pm",m:"(145)",en:"1.1",n:"Prometh."},
+  {z:62,s:"Sm",m:"150",en:"1.2",n:"Samarium"},{z:63,s:"Eu",m:"152",en:"1.2",n:"Europium"},
+  {z:64,s:"Gd",m:"157",en:"1.2",n:"Gadolin."},{z:65,s:"Tb",m:"159",en:"1.2",n:"Terbium"},
+  {z:66,s:"Dy",m:"163",en:"1.2",n:"Dyspros."},{z:67,s:"Ho",m:"165",en:"1.2",n:"Holmium"},
+  {z:68,s:"Er",m:"167",en:"1.2",n:"Erbium"},{z:69,s:"Tm",m:"169",en:"1.3",n:"Thulium"},
+  {z:70,s:"Yb",m:"173",en:"1.1",n:"Ytterbium"},{z:71,s:"Lu",m:"175",en:"1.3",n:"Lutetium"}
+];
+
+const actinides = [
+  {z:90,s:"Th",m:"232",en:"1.3",n:"Thorium"},{z:91,s:"Pa",m:"231",en:"1.5",n:"Protactin."},
+  {z:92,s:"U",m:"238",en:"1.4",n:"Uranium"},{z:93,s:"Np",m:"(237)",en:"1.4",n:"Neptun."},
+  {z:94,s:"Pu",m:"(244)",en:"1.3",n:"Plutonium"},{z:95,s:"Am",m:"(243)",en:"1.3",n:"Americium"},
+  {z:96,s:"Cm",m:"(247)",en:"1.3",n:"Curium"},{z:97,s:"Bk",m:"(247)",en:"1.3",n:"Berkelium"},
+  {z:98,s:"Cf",m:"(251)",en:"1.3",n:"Californ."},{z:99,s:"Es",m:"(252)",en:"1.3",n:"Einstein."},
+  {z:100,s:"Fm",m:"(257)",en:"1.3",n:"Fermium"},{z:101,s:"Md",m:"(258)",en:"1.3",n:"Mendelev."},
+  {z:102,s:"No",m:"(259)",en:"1.3",n:"Nobelium"},{z:103,s:"Lr",m:"(266)",en:"1.3",n:"Lawrenc."}
+];
+
+const grid = document.getElementById("grid");
+
+// Row 1: Corner + Group Headers
+const corner = document.createElement("div");
+corner.className = "group-label";
+corner.style.gridRow = "1";
+corner.style.gridColumn = "1";
+corner.innerHTML = "P\\G";
+grid.appendChild(corner);
+
+groupHeaders.forEach((g, idx) => {
+  const gh = document.createElement("div");
+  gh.className = "group-label";
+  gh.style.gridRow = "1";
+  gh.style.gridColumn = idx + 2;
+  gh.innerHTML = g;
+  grid.appendChild(gh);
+});
+
+function makeCell(el, isFBlock = false) {
+  const div = document.createElement("div");
+  div.className = `el ${isFBlock ? "f-block" : el.c} ${el.e ? "exc" : ""} ${el.l ? "liq" : ""}`;
+  div.innerHTML = `
+    <div class="top-row"><span>${el.z}</span><span class="mass">${el.m}</span></div>
+    <div class="sym">${el.s}</div>
+    <div class="bot-row"><span class="name">${el.n}</span><span class="en">${el.en || ""}</span></div>
+  `;
+  return div;
+}
+
+// Rows 2 to 8: Periods 1 to 7
+for (let r = 1; r <= 7; r++) {
+  const pl = document.createElement("div");
+  pl.className = "period-label";
+  pl.style.gridRow = r + 1;
+  pl.style.gridColumn = "1";
+  pl.textContent = r;
+  grid.appendChild(pl);
+
+  for (let c = 1; c <= 18; c++) {
+    // Skip cells occupied by the center-notes box (Periods 1-3, Groups 3-12)
+    if (r <= 3 && c >= 3 && c <= 12) continue;
+
+    const found = elements.find(item => item.p[0] === r && item.p[1] === c);
+    if (found) {
+      const cell = makeCell(found);
+      cell.style.gridRow = r + 1;
+      cell.style.gridColumn = c + 1;
+      grid.appendChild(cell);
+    }
+  }
+}
+
+// Spacer row (Row 9)
+const spacer = document.createElement("div");
+spacer.className = "spacer-row";
+spacer.style.gridRow = "9";
+grid.appendChild(spacer);
+
+// Lanthanides (Row 10)
+const lanLabel = document.createElement("div");
+lanLabel.className = "f-block-label";
+lanLabel.style.gridRow = "10";
+lanLabel.innerHTML = "*4f Lanthanoids (P6, G3) →";
+grid.appendChild(lanLabel);
+
+const lanRow = document.createElement("div");
+lanRow.className = "f-block-row";
+lanRow.style.gridRow = "10";
+lanthanides.forEach(el => lanRow.appendChild(makeCell(el, true)));
+grid.appendChild(lanRow);
+
+// Actinides (Row 11)
+const actLabel = document.createElement("div");
+actLabel.className = "f-block-label";
+actLabel.style.gridRow = "11";
+actLabel.innerHTML = "*5f Actinoids (P7, G3) →";
+grid.appendChild(actLabel);
+
+const actRow = document.createElement("div");
+actRow.className = "f-block-row";
+actRow.style.gridRow = "11";
+actinides.forEach(el => actRow.appendChild(makeCell(el, true)));
+grid.appendChild(actRow);
+</script>
+</body>
+</html>

@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-to-IOI Gold 10-Week Master OS (8h/Day C++ Roadmap)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .clean-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03), 0 1px 2px rgba(15, 23, 42, 0.02);
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .clean-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.06);
+    }
+    .navbar-glass {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .tab-pill-active {
+      background: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+    }
+  </style>
+</head>
+<body class="selection:bg-slate-900 selection:text-white min-h-screen flex flex-col">
+
+  <!-- Alarm Banner -->
+  <div id="alarm-banner" class="hidden fixed top-0 left-0 right-0 z-50 bg-rose-600 text-white px-4 py-3 shadow-xl">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="text-lg">🔔</span>
+        <span id="alarm-banner-text" class="text-xs sm:text-sm font-bold">Focus Block Complete!</span>
+        <span id="alarm-countdown" class="bg-white/20 px-2 py-0.5 rounded text-xs font-mono font-bold">10s</span>
+      </div>
+      <button id="alarm-banner-stop" class="bg-white text-rose-700 hover:bg-rose-50 text-xs font-extrabold px-3.5 py-1.5 rounded-lg shadow-xs">Stop Alarm</button>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Sticky Top Navbar -->
+  <header class="sticky top-0 z-40 navbar-glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-900 to-slate-700 text-amber-400 flex items-center justify-center font-black text-xs tracking-wider shrink-0 mono shadow-sm border border-slate-800">
+          IOI
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">Zero-to-IOI Gold Master OS</h1>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
+              0 C++ Start • 8h/Day • 10 Weeks
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 font-medium">Complete ZCO → INOI → IOI Syllabus • Apna College C++ DSA + 106 CodeChef + CSES/USACO</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- View Switcher Pills -->
+        <div class="hidden sm:flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+          <button id="nav-view-roadmap" class="px-3 py-1.5 rounded-lg text-xs font-bold transition tab-pill-active">
+            📅 70-Day Roadmap
+          </button>
+          <button id="nav-view-syllabus" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+            📚 ZCO/INOI/IOI Syllabus
+          </button>
+        </div>
+
+        <!-- Quick Focus Timer Pill -->
+        <button id="pomo-header-pill" class="flex items-center gap-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-xl transition text-left" title="Jump to 8-Hour Focus Timer">
+          <span class="relative flex h-2 w-2">
+            <span id="pomo-pill-ping" class="hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span id="pomo-pill-dot" class="relative inline-flex rounded-full h-2 w-2 bg-blue-600"></span>
+          </span>
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500" id="pomo-pill-label">2.5h Lecture</div>
+            <div id="pomo-pill-timer" class="text-xs sm:text-sm font-extrabold font-mono text-slate-900 leading-none">150:00</div>
+          </div>
+        </button>
+
+        <button id="btn-export" title="Export Backup JSON" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 transition">
+          Backup
+        </button>
+        <label for="input-import" title="Restore Backup JSON" class="cursor-pointer px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 transition">
+          Restore
+          <input id="input-import" type="file" accept=".json" class="hidden" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Mobile View Bar -->
+    <div class="flex sm:hidden border-t border-slate-100 px-4 py-2 gap-2 bg-white">
+      <button id="mob-view-roadmap" class="flex-1 py-1.5 rounded-lg text-xs font-bold tab-pill-active">📅 70-Day Roadmap</button>
+      <button id="mob-view-syllabus" class="flex-1 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">📚 Complete Syllabus</button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Next Active Target Spotlight -->
+    <section class="clean-card p-4 sm:p-5 border-l-4 border-l-slate-900 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+      <div class="flex items-start sm:items-center gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-slate-900 text-amber-400 flex items-center justify-center font-bold text-xl shrink-0 shadow-xs">🏆</div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900 text-white">Next Active Target</span>
+            <span id="spotlight-seq-badge" class="text-xs font-bold font-mono text-slate-800 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">Day #1</span>
+            <span id="spotlight-subj-badge" class="text-[11px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">Week 1 • Monday</span>
+          </div>
+          <h2 id="spotlight-title" class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">C++ Zero-to-Hero: Variables, Loops, Functions &amp; Arrays</h2>
+          <p id="spotlight-subtitle" class="text-xs text-slate-500 mt-0.5">Starts from literal zero C++ syntax — compiles your first program and solves your first CodeChef problems on Day 1.</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-end border-t lg:border-t-0 pt-3 lg:pt-0 border-slate-100">
+        <a id="spotlight-yt-btn" href="https://youtube.com/playlist?list=PLfqMhTWNBTe137I_EPQd34TsgV6IO55pt" target="_blank" class="px-3.5 py-2 rounded-xl text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition">
+          ▶ Watch Lecture
+        </a>
+        <a href="https://www.codechef.com/practice/zco-inoi-problems" target="_blank" class="px-3.5 py-2 rounded-xl text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition">
+          💻 CodeChef ZCO/INOI
+        </a>
+        <button id="spotlight-jump-btn" class="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 transition shadow-xs">
+          Locate Card ↓
+        </button>
+      </div>
+    </section>
+
+    <!-- 4 Key Progress Metrics -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="clean-card p-4 border-l-4 border-l-emerald-600">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">ZCO/INOI Course</span>
+          <span id="stat-prob-pct" class="text-xs font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">0%</span>
+        </div>
+        <div class="text-2xl font-black font-mono text-slate-900">
+          <span id="stat-prob-count">0</span> <span class="text-xs font-normal text-slate-400">/ 106 Solved</span>
+        </div>
+        <div class="w-full bg-slate-100 rounded-full h-1.5 mt-2.5 overflow-hidden">
+          <div id="bar-prob" class="bg-emerald-600 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="text-[11px] text-slate-500 mt-1.5 flex justify-between">
+          <span>IARCS (44) + ZCO + INOI</span>
+          <span id="stat-prob-rem">106 left</span>
+        </div>
+      </div>
+
+      <div class="clean-card p-4 border-l-4 border-l-blue-600">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-700">10-Week Execution</span>
+          <span id="stat-days-pct" class="text-xs font-mono font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">0%</span>
+        </div>
+        <div class="text-2xl font-black font-mono text-slate-900">
+          <span id="stat-days-count">0</span> <span class="text-xs font-normal text-slate-400">/ 70 Days</span>
+        </div>
+        <div class="w-full bg-slate-100 rounded-full h-1.5 mt-2.5 overflow-hidden">
+          <div id="bar-days" class="bg-blue-600 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="text-[11px] text-slate-500 mt-1.5 flex justify-between">
+          <span>60 Study (480h) + 10 Sun</span>
+          <span id="stat-later-badge">0 Later</span>
+        </div>
+      </div>
+
+      <div class="clean-card p-4 border-l-4 border-l-amber-500">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Sunday Revisions</span>
+          <span id="stat-rev-pct" class="text-xs font-mono font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">0%</span>
+        </div>
+        <div class="text-2xl font-black font-mono text-slate-900">
+          <span id="stat-rev-count">0</span> <span class="text-xs font-normal text-slate-400">/ 10 Sundays</span>
+        </div>
+        <div class="w-full bg-slate-100 rounded-full h-1.5 mt-2.5 overflow-hidden">
+          <div id="bar-rev" class="bg-amber-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="text-[11px] text-slate-500 mt-1.5 flex justify-between">
+          <span>Zero New Lectures</span>
+          <span id="stat-checked-badge">0 Cards Revised</span>
+        </div>
+      </div>
+
+      <div class="clean-card p-4 border-l-4 border-l-purple-600">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-purple-700">IOI Syllabus Topics</span>
+          <span id="stat-syl-pct" class="text-xs font-mono font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-200">0%</span>
+        </div>
+        <div class="text-2xl font-black font-mono text-slate-900">
+          <span id="stat-syl-count">0</span> <span class="text-xs font-normal text-slate-400">/ 36 Mastered</span>
+        </div>
+        <div class="w-full bg-slate-100 rounded-full h-1.5 mt-2.5 overflow-hidden">
+          <div id="bar-syl" class="bg-purple-600 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="text-[11px] text-slate-500 mt-1.5 flex justify-between">
+          <span>ZCO + INOI + IOI Gold</span>
+          <span id="stat-hours-logged">0.0h Timer</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8-Hour Daily Focus Engine -->
+    <section id="focus-station" class="clean-card p-4 sm:p-5 space-y-3.5">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="text-base">⏱️</span>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">8-Hour Daily Focus Engine (Zero-to-Gold Pacing)</h2>
+          </div>
+          <p class="text-xs text-slate-500">
+            <strong>Weeks 1–2</strong> build C++ from literal zero + STL/Sorting • <strong>Weeks 3–6</strong> finish all 106 CodeChef problems • <strong>Weeks 7–10</strong> conquer IOI Gold algorithms (Segment Trees, Lazy Prop, Centroid, HLD, Flows, Convex Hull Trick, Game Theory) &amp; 12 Virtual Contests.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-between lg:justify-end">
+          <div class="flex items-center gap-2.5 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200">
+            <span id="timer-badge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-800">2.5h Lecture</span>
+            <span id="timer-display" class="text-xl font-black font-mono text-slate-900">150:00</span>
+          </div>
+
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button id="btn-timer-toggle" class="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 transition">▶ Start</button>
+            <button id="btn-preset-b1" class="px-2.5 py-2 rounded-xl text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition">2.5h Lecture</button>
+            <button id="btn-preset-b2" class="px-2.5 py-2 rounded-xl text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition">3.5h CodeChef</button>
+            <button id="btn-preset-b3" class="px-2.5 py-2 rounded-xl text-xs font-semibold text-purple-700 bg-purple-50 hover:bg-purple-100 border border-purple-200 transition">2h IOI Depth</button>
+            <button id="btn-preset-break" class="px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition">20m Break</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 1: 70-DAY ROADMAP ==================== -->
+    <div id="view-roadmap" class="space-y-4">
+      <!-- Search & Filter Bar -->
+      <section class="clean-card p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div class="relative flex-1">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
+            <input id="search-input" type="text" placeholder="Search Day #1–70, Week 1–10, C++ basics, topic (DP, Graphs, Segment Tree, Flows), or problem name..." class="w-full pl-9 pr-4 py-2 rounded-xl text-xs font-medium bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900" />
+          </div>
+
+          <div id="status-tabs" class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl overflow-x-auto no-scrollbar shrink-0">
+            <button data-status="ALL" class="status-tab bg-white text-slate-900 shadow-xs px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap">
+              All (<span id="cnt-ALL">70</span>)
+            </button>
+            <button data-status="pending" class="status-tab text-slate-600 hover:text-slate-900 px-3 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap">
+              ⏳ Pending (<span id="cnt-pending">0</span>)
+            </button>
+            <button data-status="watched" class="status-tab text-slate-600 hover:text-slate-900 px-3 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap">
+              ✅ Done (<span id="cnt-watched">0</span>)
+            </button>
+            <button data-status="later" class="status-tab text-slate-600 hover:text-slate-900 px-3 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap">
+              🔖 Later (<span id="cnt-later">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 pt-2 border-t border-slate-100">
+          <div id="module-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button data-mod="ALL" class="mod-chip px-3 py-1 rounded-full text-xs font-bold bg-slate-900 text-white transition">All 10 Weeks</button>
+            <button data-mod="W1_2_ZERO" class="mod-chip px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">W1–W2: Zero C++ → STL &amp; Binary Search</button>
+            <button data-mod="W3_4_GRAPH" class="mod-chip px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">W3–W4: Stacks, Trees &amp; Full Graphs</button>
+            <button data-mod="W5_6_DP" class="mod-chip px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">W5–W6: Complete DP &amp; 106/106 Done</button>
+            <button data-mod="W7_10_IOI" class="mod-chip px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">W7–W10: IOI Gold Topics &amp; Virtuals</button>
+            <button data-mod="SUNDAY" class="mod-chip px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Sundays (Revision)</button>
+          </div>
+
+          <div class="text-xs text-slate-500 font-medium self-end sm:self-auto">
+            Showing <strong id="visible-count" class="text-slate-900 font-mono">70</strong> days
+          </div>
+        </div>
+      </section>
+
+      <!-- 70-Day Cards Grid -->
+      <section id="roadmap-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pb-16"></section>
+    </div>
+
+    <!-- ==================== VIEW 2: COMPLETE ZCO / INOI / IOI GOLD SYLLABUS ==================== -->
+    <div id="view-syllabus" class="hidden space-y-6 pb-16">
+      <section class="clean-card p-5 border-l-4 border-l-amber-500 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-100 text-amber-900">Official IARCS &amp; IOI Syllabus Checklist</span>
+          <h2 class="text-lg font-extrabold text-slate-900 mt-1">Complete Topic Blueprint: ZCO → INOI → IOITC → IOI Gold Medal</h2>
+          <p class="text-xs text-slate-600 mt-0.5">
+            Click any topic checkbox below as you master it. Every single topic here is scheduled into your 10-week 8h/day roadmap.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 border border-blue-200">Tier 1: ZCO</span>
+          <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200">Tier 2: INOI</span>
+          <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-200">Tier 3: IOI Gold</span>
+        </div>
+      </section>
+
+      <div id="syllabus-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </div>
+
+  </main>
+
+  <!-- Modal for Linking C++ Notes / Solutions -->
+  <div class="modal-backdrop" id="linkModal">
+    <div class="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+      <div>
+        <h3 id="modalTitle" class="text-base font-bold text-slate-900">Link C++ Notes / Solutions</h3>
+        <p class="text-xs text-slate-500 mt-1">Attach local HTML note file, GitHub repo link, or CodeChef submission URL.</p>
+      </div>
+      <div>
+        <label for="noteLinkInput" class="text-xs font-semibold text-slate-700 block mb-1">File Path or URL</label>
+        <input type="text" id="noteLinkInput" placeholder="e.g. w1d1-cpp-basics.html or https://github.com/..." class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono text-xs focus:outline-none focus:ring-1 focus:ring-slate-900" />
+      </div>
+      <div class="flex items-center justify-between pt-2">
+        <button id="clearLinkBtn" class="text-xs font-semibold text-rose-600 hover:text-rose-800">Remove Link</button>
+        <div class="flex items-center gap-2">
+          <button id="cancelModalBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200">Cancel</button>
+          <button id="saveLinkBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-slate-800">Save Link</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE ZCO -> INOI -> IOI GOLD SYLLABUS (36 CORE TOPICS)
+    // =========================================================================
+    const SYLLABUS_DATA = [
+      {
+        tier: "Tier 1: ZCO & IARCS Foundation (Weeks 1–3)",
+        badgeClass: "bg-blue-50 text-blue-800 border-blue-200",
+        desc: "Required to qualify ZCO comfortably and clear all 44 IARCS + 33 ZCO problems.",
+        topics: [
+          { id: "s1", name: "C++17/20 Fundamentals, Fast I/O, Pointers & References", weekRef: "W1 D1–D2" },
+          { id: "s2", name: "Asymptotic Complexity (Big-O, Time/Memory Constraints, 10^8 Ops Rule)", weekRef: "W1 D3" },
+          { id: "s3", name: "C++ STL Mastery: vector, pair, tuple, string, map, set, multiset, priority_queue", weekRef: "W1 D3–D4" },
+          { id: "s4", name: "Prefix Sums, Difference Arrays, Coordinate Compression & Sliding Windows", weekRef: "W1 D4–D5" },
+          { id: "s5", name: "Sorting Algorithms (Merge/Quick Sort), Custom Comparators & Two Pointers", weekRef: "W1 D5" },
+          { id: "s6", name: "Greedy Algorithms & Exchange Arguments (Interval Scheduling, Huffman)", weekRef: "W1 D6" },
+          { id: "s7", name: "Binary Search & Binary Search on Answer (Monotonic Predicates)", weekRef: "W2 D2–D3" },
+          { id: "s8", name: "Recursion, Divide & Conquer, and Backtracking with Pruning", weekRef: "W2 D4–D5" },
+          { id: "s9", name: "Stacks, Bracket Matching, Monotonic Stacks & Deque Sliding Window", weekRef: "W2 D6" }
+        ]
+      },
+      {
+        tier: "Tier 2: INOI & IOITC Core (Weeks 3–6)",
+        badgeClass: "bg-emerald-50 text-emerald-800 border-emerald-200",
+        desc: "Required to rank Top 30 in INOI (C++ only) and qualify for the IOI Training Camp (IOITC).",
+        topics: [
+          { id: "s10", name: "Number Theory: Prime Sieve, Euclid GCD/Extended GCD, Modular Inverse, Binary Exponentiation", weekRef: "W2 D1" },
+          { id: "s11", name: "Combinatorics: Factorials, nCr mod P, Pigeonhole Principle, Inclusion-Exclusion", weekRef: "W2 D1 & W7 D2" },
+          { id: "s12", name: "Graph Traversals: Adjacency Lists, BFS, DFS, Connected Components & Grid Flood Fill", weekRef: "W3 D2–D3" },
+          { id: "s13", name: "Cycle Detection (Directed/Undirected), Bipartite 2-Coloring & Topological Sort (Kahn/DFS)", weekRef: "W3 D4–D5" },
+          { id: "s14", name: "Shortest Paths: Dijkstra's Algorithm, Multi-State Dijkstra, 0-1 BFS, Bellman-Ford, Floyd-Warshall", weekRef: "W3 D6 & W4 D1" },
+          { id: "s15", name: "Minimum Spanning Trees (Kruskal & Prim) & Disjoint Set Union (DSU by Size + Path Compression)", weekRef: "W4 D1" },
+          { id: "s16", name: "1D & Circular Dynamic Programming (SUPW, IPL, Round Table, Calvin's Game, LIS in O(N log N))", weekRef: "W4 D2–D4" },
+          { id: "s17", name: "2D Grid DP, Multi-State Streak DP (Highway Bypass) & 0/1 / Unbounded Knapsack DP", weekRef: "W4 D5–D6" },
+          { id: "s18", name: "Interval DP (MCM, Break Up, Brackets), LCS/Edit Distance & Prefix-Sum Optimized DP (Special Sums)", weekRef: "W5 D1–D3" }
+        ]
+      },
+      {
+        tier: "Tier 3A: IOI Gold — Advanced Data Structures & Trees (Weeks 6–8)",
+        badgeClass: "bg-purple-50 text-purple-800 border-purple-200",
+        desc: "Essential IOI syllabus data structures for sub-linear range updates and tree queries.",
+        topics: [
+          { id: "s19", name: "Fenwick Trees (Binary Indexed Trees) & 2D Fenwick / Order Statistics", weekRef: "W6 D1" },
+          { id: "s20", name: "Segment Trees with Lazy Propagation (Range Updates & Range Queries)", weekRef: "W6 D2" },
+          { id: "s21", name: "Persistent Segment Trees & Merge Sort Trees (Offline/Online K-th Order Queries)", weekRef: "W7 D1" },
+          { id: "s22", name: "Sweep-Line Geometry, Convex Hull (Monotone Chain) & Line Segment Intersection", weekRef: "W6 D3" },
+          { id: "s23", name: "Tree DP (Include/Exclude, Subtree Knapsack) & Tree Rerooting Technique", weekRef: "W5 D4" },
+          { id: "s24", name: "Binary Lifting, Lowest Common Ancestor (LCA) & Euler Tour Flattening (Subtree to Array)", weekRef: "W6 D4" },
+          { id: "s25", name: "Heavy-Light Decomposition (HLD) & Small-to-Large Merging (DSU on Trees)", weekRef: "W7 D5" },
+          { id: "s26", name: "Centroid Decomposition (Divide & Conquer on Trees for Path Counting)", weekRef: "W7 D6" },
+          { id: "s27", name: "Sparse Table (O(1) Static RMQ) & Disjoint Sparse Table", weekRef: "W6 D2" }
+        ]
+      },
+      {
+        tier: "Tier 3B: IOI Gold — Advanced Graphs, DP Optimizations & Flows (Weeks 7–10)",
+        badgeClass: "bg-amber-50 text-amber-900 border-amber-200",
+        desc: "Differentiators between IOI Bronze/Silver and an IOI Gold Medal.",
+        topics: [
+          { id: "s28", name: "Tarjan's Low-Link: Bridges, Articulation Points, Bridge Trees & Kosaraju/Tarjan SCC", weekRef: "W7 D4" },
+          { id: "s29", name: "Eulerian Paths/Circuits (Hierholzer's Algorithm) & 2-SAT (Implication Graph + SCC)", weekRef: "W8 D1" },
+          { id: "s30", name: "Bitmask DP (SOS DP / Sum Over Subsets) & Profile / Broken-Profile Grid DP", weekRef: "W7 D2" },
+          { id: "s31", name: "Convex Hull Trick (CHT) & Li Chao Tree (Optimizing dp[i] = min(m_j * x_i + c_j))", weekRef: "W8 D2" },
+          { id: "s32", name: "Divide & Conquer DP Optimization & Knuth's Quadrangle Inequality Optimization", weekRef: "W8 D3" },
+          { id: "s33", name: "Network Flows: Dinic's Max-Flow, Min-Cut Theorem & Bipartite Matching (Hopcroft-Karp)", weekRef: "W8 D4" },
+          { id: "s34", name: "String Algorithms: Rolling Polynomial Hashing, Z-Algorithm & KMP Prefix Function", weekRef: "W8 D5" },
+          { id: "s35", name: "Combinatorial Game Theory: Nim, Grundy Numbers (Sprague-Grundy Theorem) & Game Graphs", weekRef: "W8 D6" },
+          { id: "s36", name: "Interactive Problems, Communication Tasks, Randomized Hashing & Stress-Testing", weekRef: "W9 D1–D6" }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. COMPLETE 70-DAY (10-WEEK, 8 HRS/DAY) ROADMAP FROM ZERO C++ TO IOI GOLD
+    // =========================================================================
+    const ROADMAP_DATA = [
+      // ================= WEEK 1: ZERO C++ TO STL & GREEDY =================
+      { seq: 1, week: 1, day: "Monday", mod: "W1_2_ZERO", badge: "W1 • Zero C++ Start",
+        title: "C++ Setup, Variables, Data Types, Conditionals & Loops",
+        b1: "Watch Lectures 1–4 (Flowcharts, Compiler Setup, Variables, Data Types, If-Else, Loops, Patterns — 3h at 1.5x)",
+        b2: "Write & compile 10 basic C++ programs from scratch + solve Lead Game (IARCS) & Average (IARCS) (3h)",
+        b3: "Master integer overflow (int vs long long), fast I/O (ios::sync_with_stdio(false)), and g++ -O2 flags (2h)",
+        targetCount: 2, ytQuery: "Lecture 1 2 3 Variables Data Types Conditional Statements Loops Apna College C++", defaultFile: "w1d1-zero-cpp-basics.html" },
+
+      { seq: 2, week: 1, day: "Tuesday", mod: "W1_2_ZERO", badge: "W1 • Functions & Arrays",
+        title: "Functions, Pass-by-Reference, Arrays & Vectors",
+        b1: "Watch Lectures 5, 8, 9 (Functions, Pass by Value/Reference, Array Data Structure, std::vector — 2.5h)",
+        b2: "Solve 3 IARCS problems: The Timber Auction, Reverse, Word List (3.5h)",
+        b3: "Practice 1D/2D std::vector resizing, prefix sums, and difference arrays on 4 CSES/CodeChef warmup tasks (2h)",
+        targetCount: 3, ytQuery: "Functions Arrays Vectors in C++ Apna College", defaultFile: "w1d2-functions-vectors.html" },
+
+      { seq: 3, week: 1, day: "Wednesday", mod: "W1_2_ZERO", badge: "W1 • Complexity & Kadane",
+        title: "Time/Space Complexity, Kadane's Algo & Pointers",
+        b1: "Watch Lectures 10, 12, 16 (Kadane's Algorithm, Time & Space Complexity, Pointers in C++ — 2.5h)",
+        b2: "Solve 3 problems: Smart Phone (ZCO14003), Variation (ZCO15002), Chewing (ZCO13003) (3.5h)",
+        b3: "Memorize constraint-to-complexity table (N<=20 -> 2^N, N<=5000 -> N^2, N<=2e5 -> N log N) (2h)",
+        targetCount: 3, ytQuery: "Kadane's Algorithm Time Space Complexity Pointers Apna College C++", defaultFile: "w1d3-complexity-kadane.html" },
+
+      { seq: 4, week: 1, day: "Thursday", mod: "W1_2_ZERO", badge: "W1 • C++ STL Mastery",
+        title: "C++ STL Complete Arsenal (Pair, Map, Set, Multiset, PQ)",
+        b1: "Watch C++ STL One-Shot / Playlist Lectures (pair, tuple, map, unordered_map, set, multiset, priority_queue — 2.5h)",
+        b2: "Solve 4 IARCS problems: Discrepancies in the Voters List, End of Corruption, Next Permutation, Video Game (ZCO14001) (3.5h)",
+        b3: "Drill lower_bound, upper_bound, and multiset.erase(multiset.find(x)) pitfalls (2h)",
+        targetCount: 4, ytQuery: "C++ STL Complete Tutorial Apna College", defaultFile: "w1d4-cpp-stl.html" },
+
+      { seq: 5, week: 1, day: "Friday", mod: "W1_2_ZERO", badge: "W1 • Sorting & Two Pointers",
+        title: "Sorting Algorithms, Custom Comparators & Two Pointers",
+        b1: "Watch Lectures 11, 13–15 (Pair Sum, Two Pointers, Prefix/Suffix Products) + Merge Sort & Quick Sort (2.5h)",
+        b2: "Solve 4 problems: Sorting Rows of Numbers (IARCS), Sorting Books (IARCS), Tournament (ZCO13001), Four Sum (ZCO17001) (3.5h)",
+        b3: "Write custom struct comparators & coordinate compression template (2h)",
+        targetCount: 4, ytQuery: "Two Pointer Approach Merge Sort Quick Sort Apna College C++", defaultFile: "w1d5-sorting-twopointers.html" },
+
+      { seq: 6, week: 1, day: "Saturday", mod: "W1_2_ZERO", badge: "W1 • Greedy Intervals",
+        title: "Greedy Algorithms, Interval Scheduling & Exchange Arguments",
+        b1: "Watch Greedy Algorithms & Interval Merging / Activity Selection lectures in playlist (2.5h)",
+        b2: "Solve 4 problems: The Siruseri Sports Stadium (IARCS), Covering (ZCO15003), Bookshelves (ZCO16001), Moving Intervals (MOVINTRL) (3.5h)",
+        b3: "Solve Singing Tournament (SINGTOUR) & prove greedy exchange arguments on paper (2h)",
+        targetCount: 5, ytQuery: "Greedy Algorithms Activity Selection Apna College C++", defaultFile: "w1d6-greedy-intervals.html" },
+
+      { seq: 7, week: 1, day: "Sunday", mod: "SUNDAY", type: "REVISION", badge: "Sunday Revision #1",
+        title: "Week 1 Revision: Zero C++ to 21 Problems Conquered!",
+        b1: "NO NEW LECTURES: Review C++ syntax, STL containers, and all 21 problems solved in Week 1 (2.5h)",
+        b2: "Timed 3-Hour Virtual Mini-Contest: Re-solve ZCO14003, ZCO15003, ZCO13001, MOVINTRL from scratch (3h)",
+        b3: "Write your clean 40-line C++ Competitive Programming Starter Template (1.5h)",
+        targetCount: 2, ytQuery: "", defaultFile: "w1-sunday-revision.html" },
+
+      // ================= WEEK 2: MATH, STRINGS, BINARY SEARCH & STACKS =================
+      { seq: 8, week: 2, day: "Monday", mod: "W1_2_ZERO", badge: "W2 • Math & Strings",
+        title: "Number Theory (Sieve, GCD, Modulo), Bitwise Ops & Strings",
+        b1: "Watch Lecture 7 (Bitwise), Maths for DSA (Sieve, Euclid GCD, Modulo) & Strings Module (2.5h)",
+        b2: "Solve 5 problems: Repetition Free Numbers (IARCS), Longest Palindrome (IARCS), Periodic Strings (INOI1502), Substring Importance (STRIMPOR), Sequence Land (INOI1302) (3.5h)",
+        b3: "Implement binary exponentiation (modPow) & modular inverse (Fermat's Little Theorem) (2h)",
+        targetCount: 5, ytQuery: "Maths for DSA Strings Bitwise Operators Apna College C++", defaultFile: "w2d1-math-strings.html" },
+
+      { seq: 9, week: 2, day: "Tuesday", mod: "W1_2_ZERO", badge: "W2 • Binary Search Core",
+        title: "Binary Search Fundamentals, Rotated Arrays & Grid Sweeps",
+        b1: "Watch Lectures 17–20 (Binary Search Iterative/Recursive, Rotated Array, Peak Index, Single Element — 2.5h)",
+        b2: "Solve 4 problems: Find the Numbers (IARCS), Whats the Rank (IARCS), Wormholes (ZCO12002), Rays (ZCO17002) (3.5h)",
+        b3: "Solve Weightage (ZCO23002) & master binary search invariant templates (2h)",
+        targetCount: 5, ytQuery: "Binary Search Algorithm Iterative Recursive Apna College C++", defaultFile: "w2d2-binary-search.html" },
+
+      { seq: 10, week: 2, day: "Wednesday", mod: "W1_2_ZERO", badge: "W2 • BS on Answer",
+        title: "Binary Search on Answer (Minimax & Monotonic Predicates)",
+        b1: "Watch Lectures 21–24 (Book Allocation, Painter's Partition, Aggressive Cows — 2.5h)",
+        b2: "Solve 2 INOI/IARCS problems: Interesting Sequences (INOI1902), The Bickering Task Force (IARCS) (3.5h)",
+        b3: "Solve 4 CSES Binary Search on Answer problems (Factory Machines, Array Division, etc.) (2h)",
+        targetCount: 2, ytQuery: "Aggressive Cows Book Allocation Binary Search Apna College C++", defaultFile: "w2d3-bs-answer.html" },
+
+      { seq: 11, week: 2, day: "Thursday", mod: "W1_2_ZERO", badge: "W2 • Recursion",
+        title: "Recursion Mastery & Divide-and-Conquer",
+        b1: "Watch Recursion Lectures 1–3 (Subsets, Permutations, Combination Sum — 2.5h)",
+        b2: "Solve 2 problems: Permutation Cycles (IARCS), Weird Ordering (ZCO20001) (3.5h)",
+        b3: "Trace recursive divide-and-conquer structure of ZCO20001 & bitmask subsets (2h)",
+        targetCount: 2, ytQuery: "Recursion Subsets Permutations Apna College C++", defaultFile: "w2d4-recursion.html" },
+
+      { seq: 12, week: 2, day: "Friday", mod: "W1_2_ZERO", badge: "W2 • Backtracking",
+        title: "Backtracking & State-Space Pruning",
+        b1: "Watch Backtracking Lectures (Rat in a Maze, N-Queens, Sudoku Solver — 2.5h)",
+        b2: "Solve 2 hard IARCS problems: Find the Permutation (IARCS), A Puzzle (IARCS) (3.5h)",
+        b3: "Optimize pruning conditions & practice recursive state-space search (2h)",
+        targetCount: 2, ytQuery: "Backtracking N Queens Rat in a Maze Apna College C++", defaultFile: "w2d5-backtracking.html" },
+
+      { seq: 13, week: 2, day: "Saturday", mod: "W1_2_ZERO", badge: "W2 • Stacks & Queues",
+        title: "Monotonic Stacks, Deque Sliding Window & Priority Queues",
+        b1: "Watch Stack Lectures 1–4 (Valid Parentheses, NGE, Histogram) + Queue/Deque & Heap Lectures (2.5h)",
+        b2: "Solve 6 ZCO/INOI problems: Matched Brackets (ZCO12001), Matched Brackets 2 (ZCO12003), Rectangle (ZCO15004), Save Spaceman Spiff (ZCO13004), Table Sum (INOI1202), Queue (ZCO26P1) (3.5h)",
+        b3: "Solve Processor Scheduling (INOI1901) & Messages (ZCO22002) (2h)",
+        targetCount: 8, ytQuery: "Largest Rectangle in Histogram Sliding Window Maximum Apna College C++", defaultFile: "w2d6-stacks-queues.html" },
+
+      { seq: 14, week: 2, day: "Sunday", mod: "SUNDAY", type: "REVISION", badge: "Sunday Revision #2",
+        title: "Week 2 Revision: 45/106 Problems & Tier 1 ZCO Complete!",
+        b1: "NO NEW LECTURES: Re-code Binary Search on Answer, Histogram Stack, and Monotonic Deque from memory (2.5h)",
+        b2: "Timed 3-Hour Past ZCO Exam Simulation #1 (Pick 2 unseen ZCO problems, offline IDE) (3h)",
+        b3: "Editorial audit & log any WA/TLE patterns (1.5h)",
+        targetCount: 2, ytQuery: "", defaultFile: "w2-sunday-revision.html" },
+
+      // ================= WEEK 3: TREES & GRAPH TRAVERSALS =================
+      { seq: 15, week: 3, day: "Monday", mod: "W3_4_GRAPH", badge: "W3 • Trees Core",
+        title: "Binary Trees, Rooted Trees & Subtree DFS",
+        b1: "Watch Binary Trees Lectures 1–5 (Traversals, Level Order, Height, Diameter, LCA — 2.5h)",
+        b2: "Solve 4 problems: Wealth Disparity (INOI1601), Catering Contracts (IARCS), Devious Minister (IARCS), Posting (INOI2201) (3.5h)",
+        b3: "Practice adjacency-list rooted tree DFS (passing parent p) on CSES Tree Algorithms (2h)",
+        targetCount: 4, ytQuery: "Binary Trees Traversals Lowest Common Ancestor Apna College C++", defaultFile: "w3d1-trees-dfs.html" },
+
+      { seq: 16, week: 3, day: "Tuesday", mod: "W3_4_GRAPH", badge: "W3 • Graphs Part 1",
+        title: "Graph Representations, BFS & DFS Connected Components",
+        b1: "Watch Graphs Lectures 1–3 (Adjacency List, BFS, DFS, Connected Components — 2.5h)",
+        b2: "Solve 3 problems: The Great Escape (IARCS), Road Trips and Museums (ROADTRIP), Department Strengths (INOI2001) (3.5h)",
+        b3: "Build clean BFS shortest-path & DFS component templates (2h)",
+        targetCount: 3, ytQuery: "Graphs BFS DFS Adjacency List Apna College C++", defaultFile: "w3d2-graphs-bfs-dfs.html" },
+
+      { seq: 17, week: 3, day: "Wednesday", mod: "W3_4_GRAPH", badge: "W3 • Grid Graphs",
+        title: "Grid BFS/DFS, Flood Fill & Sparse Grid Perimeter",
+        b1: "Watch Graphs Lectures 4–5 (Number of Islands, Flood Fill, Multi-Source BFS — 2.5h)",
+        b2: "Solve 3 problems: Medu Vada Maze (IARCS), Treasure Hunt (IARCS), Fence (INOI1702) (3.5h)",
+        b3: "Upsolve Fence (INOI1702) coordinate hashing for 10^9 grid bounds (2h)",
+        targetCount: 3, ytQuery: "Number of Islands Flood Fill Graph Apna College C++", defaultFile: "w3d3-grid-graphs.html" },
+
+      { seq: 18, week: 3, day: "Thursday", mod: "W3_4_GRAPH", badge: "W3 • Cycles & Bipartite",
+        title: "Cycle Detection & Bipartite 2-Coloring",
+        b1: "Watch Graphs Lectures 6–7 (Cycle Detection Undirected/Directed, Bipartite Graph — 2.5h)",
+        b2: "Solve 3 problems: Among Us (INOI2101), Word Hopping (IARCS), Critical Intersections (IARCS) (3.5h)",
+        b3: "Master bipartite component counting with parity constraints (INOI2101) (2h)",
+        targetCount: 3, ytQuery: "Cycle Detection Bipartite Graph Apna College C++", defaultFile: "w3d4-bipartite-cycles.html" },
+
+      { seq: 19, week: 3, day: "Friday", mod: "W3_4_GRAPH", badge: "W3 • Topological Sort",
+        title: "Topological Sort (Kahn's BFS & DFS) & Implicit Graphs",
+        b1: "Watch Graphs Lectures 8–9 (Topological Sort, Kahn's Algorithm, Course Schedule — 2.5h)",
+        b2: "Solve 3 problems: Number of Routings (IARCS), History (INOI2303), Diocletian - Part 2 (INOI) (3.5h)",
+        b3: "Practice DAG longest/shortest path DP using topological ordering (2h)",
+        targetCount: 3, ytQuery: "Topological Sort Kahn's Algorithm Apna College C++", defaultFile: "w3d5-topological-sort.html" },
+
+      { seq: 20, week: 3, day: "Saturday", mod: "W3_4_GRAPH", badge: "W3 • Dijkstra",
+        title: "Dijkstra's Shortest Path & Multi-State Graph Modeling",
+        b1: "Watch Graphs Lecture 10 (Dijkstra's Algorithm with Priority Queue — 2.5h)",
+        b2: "Solve 4 problems: Number Triples (IARCS), Siruseri Metro (IARCS), Min Turn Route (IARCS), Training (INOI1701) (3.5h)",
+        b3: "Upsolve Min Turn Route (state = node + direction) & Siruseri Metro cycle waiting times (2h)",
+        targetCount: 4, ytQuery: "Dijkstra Algorithm Priority Queue Apna College C++", defaultFile: "w3d6-dijkstra-states.html" },
+
+      { seq: 21, week: 3, day: "Sunday", mod: "SUNDAY", type: "REVISION", badge: "Sunday Revision #3",
+        title: "Week 3 Revision: Graphs & Shortest Paths (65/106 Solved)",
+        b1: "NO NEW LECTURES: Re-write BFS, DFS, Bipartite, Topo-Sort, and State Dijkstra from scratch (2.5h)",
+        b2: "Timed 3-Hour Past INOI Virtual Exam #1 (ROADTRIP, INOI2101) (3h)",
+        b3: "Audit recursion stack limits & graph memory footprints (1.5h)",
+        targetCount: 2, ytQuery: "", defaultFile: "w3-sunday-revision.html" },
+
+      // ================= WEEK 4: FLOYD-WARSHALL, DSU/MST & 1D/2D DP =================
+      { seq: 22, week: 4, day: "Monday", mod: "W3_4_GRAPH", badge: "W4 • Floyd-Warshall & DSU",
+        title: "Floyd-Warshall, Bellman-Ford, DSU & Kruskal/Prim MST",
+        b1: "Watch Graphs Lectures 11–14 (Bellman-Ford, Floyd-Warshall, Disjoint Set Union, Kruskal/Prim MST — 2.5h)",
+        b2: "Solve 3 problems: Free Ticket (INOI1402), High Speed Network (IARCS), Rank Fraud (IARCS) (3.5h)",
+        b3: "Solve 4 CSES Graph/DSU problems (Road Construction, Road Reparation, Flight Routes Check) (2h)",
+        targetCount: 3, ytQuery: "Floyd Warshall Disjoint Set Union Kruskal MST Apna College C++", defaultFile: "w4d1-floyd-dsu-mst.html" },
+
+      { seq: 23, week: 4, day: "Tuesday", mod: "W3_4_GRAPH", badge: "W4 • 1D DP Foundations",
+        title: "DP Foundations: Memoization, Tabulation & Tiling",
+        b1: "Watch DP Lectures 1–3 (Fibonacci, Climbing Stairs, Min Cost Climbing Stairs — 2.5h)",
+        b2: "Solve 4 problems: Zero One Tiles (IARCS), Number of Tilings (IARCS), Indraneels Pyramid (IARCS), 3xN Tiling (INOI2002) (3.5h)",
+        b3: "Derive mutually recursive profile states for 3xN Tiling (INOI2002) (2h)",
+        targetCount: 4, ytQuery: "Dynamic Programming Memoization Tabulation Apna College C++", defaultFile: "w4d2-dp-foundations.html" },
+
+      { seq: 24, week: 4, day: "Wednesday", mod: "W3_4_GRAPH", badge: "W4 • ZCO Classic 1D DP",
+        title: "Non-Adjacent & Circular DP (SUPW, IPL, Round Table)",
+        b1: "Watch DP Lectures 4–5 (House Robber I & II, Maximum Non-Adjacent Sum — 2.5h)",
+        b2: "Solve 4 iconic ZCO/INOI problems: SUPW (ZCO14002), IPL (ZCO14004), Round Table (ZCO12004), Calvins Game (INOI1301) (3.5h)",
+        b3: "Re-write all 4 solutions with O(1) space optimization & verify N=1, N=2 edge cases (2h)",
+        targetCount: 4, ytQuery: "House Robber 1 2 Dynamic Programming Apna College C++", defaultFile: "w4d3-supw-ipl-calvin.html" },
+
+      { seq: 25, week: 4, day: "Thursday", mod: "W3_4_GRAPH", badge: "W4 • LIS & State DP",
+        title: "LIS in O(N log N), Arithmetic DP & State-Machine DP",
+        b1: "Watch Longest Increasing Subsequence (LIS) & Buy/Sell Stock with States DP lectures (2.5h)",
+        b2: "Solve 4 problems: Dividing Sequences (IARCS), Bamboo Art (ZCO16002), UpDown Sequences (UPDOWSEQ), Triathlon (INOI1201) (3.5h)",
+        b3: "Master patience sorting O(N log N) LIS & 2D difference DP for Bamboo Art (2h)",
+        targetCount: 4, ytQuery: "Longest Increasing Subsequence Buy and Sell Stock DP Apna College C++", defaultFile: "w4d4-lis-bamboo-updown.html" },
+
+      { seq: 26, week: 4, day: "Friday", mod: "W3_4_GRAPH", badge: "W4 • 2D Grid DP",
+        title: "2D Grid DP with Obstacles & Multi-State Streaks",
+        b1: "Watch DP Lectures on Unique Paths I & II, Minimum Path Sum, Triangle (2.5h)",
+        b2: "Solve 4 problems: Little Red Riding Hood (ZCO13002), Vacation (ZCO22001), Highway Bypass (INOI1401), Two Paths (TWOPATHS) (3.5h)",
+        b3: "Upsolve Highway Bypass (4D state: r, c, dir, streak) & Two Paths prefix optimization (2h)",
+        targetCount: 4, ytQuery: "Unique Paths Grid Dynamic Programming Apna College C++", defaultFile: "w4d5-2d-grid-dp.html" },
+
+      { seq: 27, week: 4, day: "Saturday", mod: "W3_4_GRAPH", badge: "W4 • Knapsack & Subset DP",
+        title: "0/1 Knapsack, Subset Partition & Bounded DP",
+        b1: "Watch DP Lectures on 0/1 Knapsack, Partition Equal Subset Sum, Coin Change, Rod Cutting (2.5h)",
+        b2: "Solve 4 IARCS problems: Equal Gifts, Three-Way Split, Speculating on Buffaloes, Railway Caterers (3.5h)",
+        b3: "Optimize 2D knapsack memory to 1D rolling arrays & solve 3 CSES DP subset tasks (2h)",
+        targetCount: 4, ytQuery: "0 1 Knapsack Partition Equal Subset Sum Coin Change Apna College C++", defaultFile: "w4d6-knapsack-subset.html" },
+
+      { seq: 28, week: 4, day: "Sunday", mod: "SUNDAY", type: "REVISION", badge: "Sunday Revision #4",
+        title: "Week 4 Revision: 88/106 CodeChef Problems Solved!",
+        b1: "NO NEW LECTURES: Review all 1D, 2D Grid & Knapsack DP transitions from Week 4 (2.5h)",
+        b2: "Timed 3-Hour Virtual Contest: ZCO12004, INOI1301, INOI1401 (3h)",
+        b3: "Create your DP State-Transition Cheat Sheet (1.5h)",
+        targetCount: 2, ytQuery: "", defaultFile: "w4-sunday-revision.html" },
+
+      // ================= WEEK 5: INTERVAL/TREE/PREFIX DP & 106/106 COMPLETION =================
+      { seq: 29, week: 5, day: "Monday", mod: "W5_6_DP", badge: "W5 • Two-Sequence DP",
+        title: "LCS, Edit Distance & Sequence Interleaving DP",
+        b1: "Watch DP Lectures on Longest Common Subsequence (LCS) & Edit Distance (2.5h)",
+        b2: "Solve 3 problems: Interleavings and Blocks (ZCO20002), Indraneels Experiment (IARCS), Draw Fixing (IARCS) (3.5h)",
+        b3: "Upsolve ZCO20002 (3D DP tracking index in A, index in B, and block count) (2h)",
+        targetCount: 3, ytQuery: "Longest Common Subsequence Edit Distance Apna College C++", defaultFile: "w5d1-lcs-interleavings.html" },
+
+      { seq: 30, week: 5, day: "Tuesday", mod: "W5_6_DP", badge: "W5 • Interval DP",
+        title: "Interval DP (Matrix Chain Multiplication & Brackets)",
+        b1: "Watch DP Lectures on Matrix Chain Multiplication (MCM) & Burst Balloons (2.5h)",
+        b2: "Solve 2 flagship Olympiad problems: Break Up (ZCO15001), Brackets (INOI1602) (3.5h)",
+        b3: "Master O(N^3) interval length loop & split-point k transitions (2h)",
+        targetCount: 2, ytQuery: "Matrix Chain Multiplication Interval DP Apna College C++", defaultFile: "w5d2-interval-dp.html" },
+
+      { seq: 31, week: 5, day: "Wednesday", mod: "W5_6_DP", badge: "W5 • Prefix-Opt DP",
+        title: "String Partition DP & O(N) Prefix-Optimized DP",
+        b1: "Watch Palindrome Partitioning II & Word Break DP Lectures (2.5h)",
+        b2: "Solve 2 hard INOI problems: Break the string (INOI2102), Special Sums (INOI1501) (3.5h)",
+        b3: "Write down the algebraic prefix-min trick for Special Sums (i < j vs i > j cases) (2h)",
+        targetCount: 2, ytQuery: "Palindrome Partitioning Word Break DP Apna College C++", defaultFile: "w5d3-special-sums.html" },
+
+      { seq: 32, week: 5, day: "Thursday", mod: "W5_6_DP", badge: "W5 • Tree DP & Rerooting",
+        title: "Dynamic Programming on Trees & Rerooting Technique",
+        b1: "Watch House Robber III (Tree DP) + learn Tree Rerooting (All-Roots DP) (2.5h)",
+        b2: "Re-solve Catering Contracts (IARCS) with Tree DP + solve CSES Tree Distances I & II (3.5h)",
+        b3: "Write clean 2-DFS Tree Rerooting template (2h)",
+        targetCount: 2, ytQuery: "House Robber 3 Tree DP Apna College C++", defaultFile: "w5d4-tree-dp-reroot.html" },
+
+      { seq: 33, week: 5, day: "Friday", mod: "W5_6_DP", badge: "W5 • 106/106 Sweep",
+        title: "Complete 106/106 CodeChef ZCO & INOI Course Sweep",
+        b1: "Audit all 3 CodeChef modules (44 IARCS + ~33 ZCO + ~29 INOI) for any remaining tasks (2h)",
+        b2: "Solve all remaining ZCO 2022–2026 & INOI 2022–2023+ problems to hit 106/106! (4h)",
+        b3: "Upsolve editorials for any problem where you needed partial subtasks (2h)",
+        targetCount: 4, ytQuery: "", defaultFile: "w5d5-106-sweep.html" },
+
+      { seq: 34, week: 5, day: "Saturday", mod: "W5_6_DP", badge: "W5 • Virtual ZCO #2",
+        title: "Official 3-Hour Past ZCO Virtual Exam #2",
+        b1: "Simulate real 3-hour ZCO contest (offline IDE, no internet, strict timer) (3h)",
+        b2: "Upsolve both problems to 100/100 points & optimize runtime constants (3h)",
+        b3: "Update Mistake & Observation Log (2h)",
+        targetCount: 2, ytQuery: "", defaultFile: "w5d6-virtual-zco2.html" },
+
+      { seq: 35, week: 5, day: "Sunday", mod: "SUNDAY", type: "REVISION", badge: "Sunday Revision #5",
+        title: "Halfway Milestone: All 106 CodeChef Problems Done!",
+        b1: "NO NEW LECTURES: Re-solve the 5 hardest INOI problems (INOI1501, INOI1602, INOI2102, ZCO15001, INOI1401) (4h)",
+        b2: "Audit all 18 Tier 1 & Tier 2 syllabus checkboxes in the Syllabus tab (2h)",
+        b3: "Prepare for Tier 3 IOI Gold Data Structures & Algorithms starting tomorrow (1h)",
+        targetCount: 2, ytQuery: "", defaultFile: "w5-sunday-revision.html" },
+
+      // ================= WEEK 6: IOI GOLD DATA STRUCTURES (FENWICK, SEGTREE, SWEEP, LCA) =================
+      { seq: 36, week: 6, day: "Monday", mod: "W5_6_DP", badge: "W6 • Fenwick & Sparse Table",
+        title: "Fenwick Trees (BIT) & O(1) Sparse Table RMQ",
+        b1: "Learn Fenwick Tree (Point Update, Prefix Query, Binary Lifting on BIT) & Sparse Table (2.5h)",
+        b2: "Solve 4 CSES Range Queries problems (Dynamic Range Sum, Static Range Min, Range Xor, Salary Queries) (3.5h)",
+        b3: "Write 15-line Fenwick Tree & 20-line Sparse Table templates (2h)",
+        targetCount: 2, ytQuery: "Fenwick Tree Binary Indexed Tree Sparse Table RMQ C++", defaultFile: "w6d1-fenwick-sparse.html" },
+
+      { seq: 37, week: 6, day: "Tuesday", mod: "W5_6_DP", badge: "W6 • Segment Tree + Lazy",
+        title: "Segment Trees & Lazy Propagation (Playlist Finale)",
+        b1: "Watch Segment Tree Lectures in Apna College C++ DSA Playlist + Lazy Propagation (2.5h)",
+        b2: "Solve 4 CSES Range Query problems (Range Update Queries, Hotel Queries, List Removals, Pizzeria Queries) (3.5h)",
+        b3: "Write clean, bug-free Segment Tree with Lazy Propagation template (2h)",
+        targetCount: 2, ytQuery: "Segment Tree Lazy Propagation Apna College C++", defaultFile: "w6d2-segtree-lazy.html" },
+
+      { seq: 38, week: 6, day: "Wednesday", mod: "W5_6_DP", badge: "W6 • Sweep-Line & Convex Hull",
+        title: "Sweep-Line Geometry & Monotone Chain Convex Hull",
+        b1: "Learn 2D Sweep-Line (interval union, rectangle area union) & Monotone Chain Convex Hull (2.5h)",
+        b2: "Solve CSES Geometry tasks (Point Location Test, Line Segment Intersection, Polygon Area, Convex Hull) (3.5h)",
+        b3: "Re-solve Covering (ZCO15003) & Rays (ZCO17002) using Sweep-Line events (2h)",
+        targetCount: 2, ytQuery: "Sweep Line Algorithm Convex Hull Monotone Chain C++", defaultFile: "w6d3-geometry-sweepline.html" },
+
+      { seq: 39, week: 6, day: "Thursday", mod: "W5_6_DP", badge: "W6 • Binary Lifting & Euler Tour",
+        title: "Binary Lifting, LCA & Euler Tour Subtree Flattening",
+        b1: "Learn Binary Lifting (up[v][k]), LCA in O(log N), and Euler Tour Tree Flattening (tin[v], tout[v]) (2.5h)",
+        b2: "Solve 4 CSES Tree Queries tasks (Company Queries I & II, Distance Queries, Subtree Queries, Path Queries) (3.5h)",
+        b3: "Combine Euler Tour + Fenwick Tree for O(log N) subtree updates & path queries (2h)",
+        targetCount: 2, ytQuery: "Binary Lifting LCA Euler Tour Tree Flattening C++", defaultFile: "w6d4-lca-eulertour.html" },
+
+      { seq: 40, week: 6, day: "Friday", mod: "W5_6_DP", badge: "W6 • Virtual INOI #2",
+        title: "Official 3-Hour Past INOI Virtual Exam #2",
+        b1: "Simulate real 3-hour INOI contest under strict exam rules (3h)",
+        b2: "Upsolve both problems to 100/100 points & verify subtask breakdowns (3h)",
+        b3: "Log key observations & time split per subtask (2h)",
+        targetCount: 2, ytQuery: "", defaultFile: "w6d5-virtual-inoi2.html" },
+
+      { seq: 41, week: 6, day: "Saturday", mod: "W5_6_DP", badge: "W6 • Constructive & Invariants",
+        title: "Olympiad Constructive Algorithms, Parity & Invariants",
+        b1: "Study IOI/USACO constructive proof patterns (pigeonhole, coloring, working backwards) (2.5h)",
+        b2: "Solve 4 USACO Silver/Gold Constructive & Ad-Hoc problems (3.5h)",
+        b3: "Document 5 universal constructive heuristics for unknown IOI tasks (2h)",
+        targetCount: 2, ytQuery: "", defaultFile: "w6d6-constructive-invariants.html" },
+
+      { seq: 42, week: 6, day: "Sunday", mod: "SUNDAY", type: "REVISION", badge: "Sunday Revision #6",
+        title: "Week 6 Revision: Segment Trees, Euler Tour & Geometry",
+        b1: "NO NEW LECTURES: Re-code Fenwick Tree, Lazy Segment Tree, and Binary Lifting from memory (2.5h)",
+        b2: "Re-solve all problems missed in Virtual Contests #1 and #2 (3h)",
+        b3: "Light flashcard review of data structure complexities (1.5h)",
+        targetCount: 2, ytQuery: "", defaultFile: "w6-sunday-revision.html" },
+
+      // ================= WEEK 7: IOI GOLD — PERSISTENT SEGTREE, SOS DP, TARJAN, HLD & CENTROID =================
+      { seq: 43, week: 7, day: "Monday", mod: "W7_10_IOI", badge: "W7 • Persistent SegTree",
+        title: "Persistent Segment Trees & Merge Sort Trees",
+        b1: "Learn Persistent Segment Tree (path copying for K-th smallest in range [L, R]) & Merge Sort Tree (2.5h)",
+        b2: "Solve CSES Range Queries & Copies + SPOJ MKTHNUM (3.5h)",
+        b3: "Write clean pointer/index-based Persistent Segment Tree template (2h)",
+        targetCount: 2, ytQuery: "Persistent Segment Tree Competitive Programming C++", defaultFile: "w7d1-persistent-segtree.html" },
+
+      { seq: 44, week: 7, day: "Tuesday", mod: "W7_10_IOI", badge: "W7 • Bitmask & SOS DP",
+        title: "Bitmask DP, SOS DP (Sum Over Subsets) & Profile DP",
+        b1: "Learn Bitmask DP, SOS DP (O(N * 2^N) subset zeta transform), and Broken-Profile Grid DP (2.5h)",
+        b2: "Solve CSES Bitmask DP tasks (Hamiltonian Flights, Elevator Rides, Counting Tilings) + SOS DP task (3.5h)",
+        b3: "Connect Broken-Profile DP to 3xN Tiling (INOI2002) (2h)",
+        targetCount: 2, ytQuery: "SOS DP Sum Over Subsets Bitmask DP C++", defaultFile: "w7d2-sos-bitmask-dp.html" },
+
+      { seq: 45, week: 7, day: "Wednesday", mod: "W7_10_IOI", badge: "W7 • 0-1 BFS & Shortest Paths",
+        title: "0-1 BFS, Dial's Algorithm & K-Shortest Paths",
+        b1: "Learn 0-1 BFS (deque), Dial's bucket Dijkstra, and K-shortest paths (2.5h)",
+        b2: "Solve CSES Shortest Path problems (Flight Discount, Cycle Finding, Flight Routes, Investigation) (3.5h)",
+        b3: "Re-verify Siruseri Metro & Min Turn Route using 0-1 BFS / state Dijkstra (2h)",
+        targetCount: 2, ytQuery: "0 1 BFS Deque Shortest Path C++", defaultFile: "w7d3-01bfs-kshortest.html" },
+
+      { seq: 46, week: 7, day: "Thursday", mod: "W7_10_IOI", badge: "W7 • Tarjan Bridges & SCC",
+        title: "Tarjan's Low-Link: Bridges, Articulation Points & SCC",
+        b1: "Learn Tarjan's Low-Link (Bridges, Articulation Points, Bridge-Tree) & Kosaraju/Tarjan SCC (2.5h)",
+        b2: "Re-solve Critical Intersections (IARCS) in O(V+E) + solve CSES Planets & Kingdoms, Coin Collector (3.5h)",
+        b3: "Write clean Tarjan SCC + Condensation DAG template (2h)",
+        targetCount: 2, ytQuery: "Tarjan Algorithm Bridges Articulation Points SCC C++", defaultFile: "w7d4-tarjan-scc.html" },
+
+      { seq: 47, week: 7, day: "Friday", mod: "W7_10_IOI", badge: "W7 • HLD & DSU on Trees",
+        title: "Heavy-Light Decomposition (HLD) & Small-to-Large Merging",
+        b1: "Learn Small-to-Large Merging (DSU on Trees in O(N log^2 N)) & Heavy-Light Decomposition (HLD) (2.5h)",
+        b2: "Solve CSES Path Queries II & Distinct Colors (DSU on Trees) (3.5h)",
+        b3: "Write modular HLD + Segment Tree template for arbitrary tree path updates/queries (2h)",
+        targetCount: 2, ytQuery: "Heavy Light Decomposition Small to Large Merging C++", defaultFile: "w7d5-hld-dsu-trees.html" },
+
+      { seq: 48, week: 7, day: "Saturday", mod: "W7_10_IOI", badge: "W7 • Centroid Decomposition",
+        title: "Centroid Decomposition (Divide & Conquer on Trees)",
+        b1: "Learn Centroid Decomposition (O(N log N) tree divide-and-conquer for path length problems) (2.5h)",
+        b2: "Solve CSES Finding a Centroid, Fixed-Length Paths I & II (3.5h)",
+        b3: "Compare Centroid Decomposition vs Small-to-Large Merging tradeoffs (2h)",
+        targetCount: 2, ytQuery: "Centroid Decomposition Tree Competitive Programming C++", defaultFile: "w7d6-centroid-decomp.html" },
+
+      { seq: 49, week: 7, day: "Sunday", mod: "SUNDAY", type: "REVISION", badge: "Sunday Revision #7",
+        title: "Week 7 Revision: HLD, Centroid, Tarjan & SOS DP Drill",
+        b1: "NO NEW LECTURES: Re-write Tarjan SCC, Small-to-Large Merging, and Centroid finder from memory (2.5h)",
+        b2: "Timed 3-Hour Virtual INOI Exam #3 (3h)",
+        b3: "Editorial upsolve & template cleanup (1.5h)",
+        targetCount: 2, ytQuery: "", defaultFile: "w7-sunday-revision.html" },
+
+      // ================= WEEK 8: IOI GOLD — DP OPTIMIZATIONS, FLOWS, STRINGS & GAMES =================
+      { seq: 50, week: 8, day: "Monday", mod: "W7_10_IOI", badge: "W8 • Eulerian & 2-SAT",
+        title: "Eulerian Paths/Circuits & 2-SAT Implication Graphs",
+        b1: "Learn Hierholzer's Algorithm (Eulerian Path/Circuit) & 2-SAT (Boolean satisfiability via SCC) (2.5h)",
+        b2: "Solve CSES Mail Delivery, Teleporters Path, and Giant Pizza (2-SAT) (3.5h)",
+        b3: "Document 2-SAT clause-to-implication-edge construction rules (2h)",
+        targetCount: 2, ytQuery: "2 SAT Implication Graph Eulerian Path Hierholzer C++", defaultFile: "w8d1-euler-2sat.html" },
+
+      { seq: 51, week: 8, day: "Tuesday", mod: "W7_10_IOI", badge: "W8 • Convex Hull Trick",
+        title: "Convex Hull Trick (CHT) & Li Chao Segment Tree",
+        b1: "Learn Convex Hull Trick (monotonic slopes/queries) & Li Chao Tree (arbitrary lines) (2.5h)",
+        b2: "Solve CSES Monster Game I & II (CHT / Li Chao Tree) + USACO Gold/Plat CHT problem (3.5h)",
+        b3: "Write 25-line Li Chao Tree template for O(N log C) DP optimization (2h)",
+        targetCount: 2, ytQuery: "Convex Hull Trick Li Chao Tree DP Optimization C++", defaultFile: "w8d2-cht-lichao.html" },
+
+      { seq: 52, week: 8, day: "Wednesday", mod: "W7_10_IOI", badge: "W8 • D&C and Knuth DP",
+        title: "Divide & Conquer DP Optimization & Knuth's Optimization",
+        b1: "Learn D&C DP Optimization (opt[i][j] <= opt[i][j+1]) & Knuth's Optimization (2.5h)",
+        b2: "Solve CSES Subarray Squares (D&C DP) + 2 classic D&C/Knuth DP problems (3.5h)",
+        b3: "Memorize the quadrangle inequality conditions for spotting D&C/Knuth DP in contests (2h)",
+        targetCount: 2, ytQuery: "Divide and Conquer DP Optimization Knuth Optimization C++", defaultFile: "w8d3-dc-knuth-dp.html" },
+
+      { seq: 53, week: 8, day: "Thursday", mod: "W7_10_IOI", badge: "W8 • Network Flows",
+        title: "Max-Flow (Dinic's Algorithm), Min-Cut & Bipartite Matching",
+        b1: "Learn Dinic's Max-Flow Algorithm, Max-Flow Min-Cut Theorem, and Maximum Bipartite Matching (2.5h)",
+        b2: "Solve CSES Download Speed, Police Chase (Min-Cut), School Dance (Matching), Distinct Routes (3.5h)",
+        b3: "Write clean Dinic's Max-Flow template with BFS level graph + DFS blocking flow (2h)",
+        targetCount: 2, ytQuery: "Dinic Algorithm Max Flow Min Cut Bipartite Matching C++", defaultFile: "w8d4-flows-matching.html" },
+
+      { seq: 54, week: 8, day: "Friday", mod: "W7_10_IOI", badge: "W8 • String Algorithms",
+        title: "Double Polynomial Rolling Hashing, Z-Algorithm & KMP",
+        b1: "Learn Double Rolling Hash (collision-proof), Z-Function, and KMP Prefix Function (2.5h)",
+        b2: "Solve CSES String Matching, Finding Borders, Finding Periods, Minimal Rotation (3.5h)",
+        b3: "Re-solve Longest Palindrome (IARCS) in O(N log N) using Rolling Hash + Binary Search (2h)",
+        targetCount: 2, ytQuery: "String Hashing Z Algorithm KMP Competitive Programming C++", defaultFile: "w8d5-strings-kmp-hash.html" },
+
+      { seq: 55, week: 8, day: "Saturday", mod: "W7_10_IOI", badge: "W8 • Game Theory",
+        title: "Combinatorial Game Theory: Nim, Grundy Numbers & Mex",
+        b1: "Learn Winning/Losing States, Nim-Sum, and Sprague-Grundy Theorem (mex) on DAGs (2.5h)",
+        b2: "Solve CSES Nim Game I & II, Stair Game, Grundy's Game (3.5h)",
+        b3: "Audit all 36 topics in the Syllabus tab — 100% of IOI Gold syllabus covered! (2h)",
+        targetCount: 2, ytQuery: "Game Theory Nim Grundy Numbers Sprague Grundy C++", defaultFile: "w8d6-game-theory.html" },
+
+      { seq: 56, week: 8, day: "Sunday", mod: "SUNDAY", type: "REVISION", badge: "Sunday Revision #8",
+        title: "Week 8 Revision: Full IOI Gold Syllabus Consolidation",
+        b1: "NO NEW LECTURES: Re-write Li Chao Tree, Dinic's Flow, Double Hash, and 2-SAT templates (3h)",
+        b2: "Timed 3-Hour Past ZCO Virtual Exam #3 (target 200/200) (3h)",
+        b3: "Rest & light flashcard recall (1h)",
+        targetCount: 2, ytQuery: "", defaultFile: "w8-sunday-revision.html" },
+
+      // ================= WEEK 9: STRESS-TESTING, INTERACTIVE TASKS & IOITC/IOI CONTESTS =================
+      { seq: 57, week: 9, day: "Monday", mod: "W7_10_IOI", badge: "W9 • Stress-Testing",
+        title: "Automated Bash/C++ Stress-Testing & Interactive Tasks",
+        b1: "Build automated stress-testing harness (gen.cpp + brute.cpp + fast.cpp diff loop) + Interactive grader protocol (2.5h)",
+        b2: "Stress-test 4 tricky ZCO/INOI problems on randomized small graphs/arrays (3.5h)",
+        b3: "Solve 3 Interactive binary-search/graph problems (2h)",
+        targetCount: 2, ytQuery: "Stress Testing Interactive Problems Competitive Programming C++", defaultFile: "w9d1-stress-interactive.html" },
+
+      { seq: 58, week: 9, day: "Tuesday", mod: "W7_10_IOI", badge: "W9 • IOI 5-Hour Sim #1",
+        title: "Full 5-Hour IOI / IOITC Contest Simulation #1 (3 Tasks)",
+        b1: "Simulate real IOI Day 1 (5 hours, 3 multi-subtask tasks, partial scoring maximization) (5h)",
+        b2: "Deep editorial analysis & subtask-by-subtask upsolving (3h)",
+        b3: "Log partial-point extraction strategy",
+        targetCount: 3, ytQuery: "", defaultFile: "w9d2-ioi-sim1.html" },
+
+      { seq: 59, week: 9, day: "Wednesday", mod: "W7_10_IOI", badge: "W9 • IOI 5-Hour Sim #2",
+        title: "Full 5-Hour IOI / IOITC Contest Simulation #2 (3 Tasks)",
+        b1: "Simulate real IOI Day 2 (5 hours, 3 multi-subtask tasks, strict offline IDE) (5h)",
+        b2: "Deep editorial analysis & clean C++ implementation of all 3 full solutions (3h)",
+        b3: "Compare Day 1 vs Day 2 stamina and time allocation",
+        targetCount: 3, ytQuery: "", defaultFile: "w9d3-ioi-sim2.html" },
+
+      { seq: 60, week: 9, day: "Thursday", mod: "W7_10_IOI", badge: "W9 • INOI Speed Marathon",
+        title: "INOI Speed Marathon: 8 Past INOI Problems in 8 Hours",
+        b1: "Re-solve INOI1201, INOI1301, INOI1401, INOI1402 from scratch under 4 hours (4h)",
+        b2: "Re-solve INOI1501, INOI1601, INOI1602, INOI2101 from scratch under 4 hours (4h)",
+        b3: "Verify zero WA/TLE on first submission",
+        targetCount: 4, ytQuery: "", defaultFile: "w9d4-inoi-marathon.html" },
+
+      { seq: 61, week: 9, day: "Friday", mod: "W7_10_IOI", badge: "W9 • Hard IARCS Sweep",
+        title: "Top 8 Hardest IARCS Problems Zero-Hint Drill",
+        b1: "Re-solve Catering Contracts, Devious Minister, Three-Way Split, Min Turn Route (4h)",
+        b2: "Re-solve Number of Routings, Rank Fraud, Word Hopping, Indraneels Experiment (4h)",
+        b3: "Document modeling patterns in personal HTML vault",
+        targetCount: 4, ytQuery: "", defaultFile: "w9d5-hard-iarcs.html" },
+
+      { seq: 62, week: 9, day: "Saturday", mod: "W7_10_IOI", badge: "W9 • Virtual INOI #4",
+        title: "Official 3-Hour Past INOI Virtual Exam #4",
+        b1: "Simulate real 3-hour INOI contest (target 200/200) (3h)",
+        b2: "Upsolve & stress-test corner cases (3h)",
+        b3: "Update Pre-Contest Bug Checklist (2h)",
+        targetCount: 2, ytQuery: "", defaultFile: "w9d6-virtual-inoi4.html" },
+
+      { seq: 63, week: 9, day: "Sunday", mod: "SUNDAY", type: "REVISION", badge: "Sunday Revision #9",
+        title: "Week 9 Revision: 10-Contest Log & Template Audit",
+        b1: "NO NEW LECTURES: Review all mistakes across your 10 virtual contests (3h)",
+        b2: "Re-write your 2-page Master Olympiad Codebook from memory (3h)",
+        b3: "Early sleep & mental recovery before Final Week 10 (1h)",
+        targetCount: 2, ytQuery: "", defaultFile: "w9-sunday-revision.html" },
+
+      // ================= WEEK 10: CHAMPIONSHIP POLISH & PEAK READINESS =================
+      { seq: 64, week: 10, day: "Monday", mod: "W7_10_IOI", badge: "W10 • Final ZCO #4",
+        title: "Championship ZCO Dress Rehearsal #4",
+        b1: "Final 3-hour ZCO dress rehearsal (target 200/200 in < 2 hours) (3h)",
+        b2: "Editorial audit & clean code refactor (3h)",
+        b3: "Confirm 100% green ticks across all ZCO problems (2h)",
+        targetCount: 2, ytQuery: "", defaultFile: "w10d1-final-zco.html" },
+
+      { seq: 65, week: 10, day: "Tuesday", mod: "W7_10_IOI", badge: "W10 • Final INOI #5",
+        title: "Championship INOI Dress Rehearsal #5",
+        b1: "Final 3-hour INOI dress rehearsal (target 200/200) (3h)",
+        b2: "Editorial audit & subtask extraction drill (3h)",
+        b3: "Confirm 100% green ticks across all INOI problems (2h)",
+        targetCount: 2, ytQuery: "", defaultFile: "w10d2-final-inoi.html" },
+
+      { seq: 66, week: 10, day: "Wednesday", mod: "W7_10_IOI", badge: "W10 • 106/106 Green Audit",
+        title: "Complete 106/106 CodeChef Course Verification",
+        b1: "Audit all 44 IARCS + ~33 ZCO + ~29 INOI problems on CodeChef (4h)",
+        b2: "Re-code any problem whose trick feels slightly rusty (4h)",
+        b3: "Export final JSON backup of your 10-week progress",
+        targetCount: 4, ytQuery: "", defaultFile: "w10d3-green-audit.html" },
+
+      { seq: 67, week: 10, day: "Thursday", mod: "W7_10_IOI", badge: "W10 • Pitfall Handbook",
+        title: "Zero-Bug Edge-Case & Overflow Handbook",
+        b1: "Audit 1LL * a * b overflow, 0-based vs 1-based indexing, disconnected graphs, and N=1 base cases (4h)",
+        b2: "Audit DP -INF initialization, binary search mid overflow, and interactive fflush(stdout) / cout << endl (4h)",
+        b3: "Finalize 2-page exam-morning quick-reference handbook",
+        targetCount: 2, ytQuery: "", defaultFile: "w10d4-pitfall-handbook.html" },
+
+      { seq: 68, week: 10, day: "Friday", mod: "W7_10_IOI", badge: "W10 • Light Warmup",
+        title: "Confidence Warmup: Favorite Classic Problems",
+        b1: "Solve 4 favorite ZCO/INOI classics calmly (SUPW, Matched Brackets, Wormholes, Free Ticket) (4h)",
+        b2: "Read through your personal HTML notes vault & algorithm playbook (3h)",
+        b3: "Step away from coding in the evening to stay sharp (1h)",
+        targetCount: 4, ytQuery: "", defaultFile: "w10d5-confidence-warmup.html" },
+
+      { seq: 69, week: 10, day: "Saturday", mod: "W7_10_IOI", badge: "W10 • Contest Blueprint",
+        title: "Environment Check & 5-Hour IOI Pacing Blueprint",
+        b1: "Verify compiler flags (g++ -O2 -std=c++17 -Wall -Wextra -fsanitize=address,undefined) (3h)",
+        b2: "Review contest timeline: 0–25m Read All & Subtasks, 25–90m Secure Partial Subtasks, 90–240m Full Solutions, 240–300m Stress-Test (3h)",
+        b3: "Light walk & zero late-night cramming (2h)",
+        targetCount: 2, ytQuery: "", defaultFile: "w10d6-contest-blueprint.html" },
+
+      { seq: 70, week: 10, day: "Sunday", mod: "SUNDAY", type: "REVISION", badge: "Final Milestone #10",
+        title: "Zero-to-IOI Gold 10-Week Master OS Complete!",
+        b1: "NO NEW LECTURES: 480 hours invested, 36/36 IOI Gold topics mastered, 106/106 CodeChef problems solved!",
+        b2: "Calm 1-hour read of your 2-page exam-morning quick-reference handbook",
+        b3: "Trust your training and go win Gold!",
+        targetCount: 2, ytQuery: "", defaultFile: "w10-final-gold.html" }
+    ];
+
+    const STORAGE_KEY = "zero_to_ioi_gold_10week_os_v1";
+    let state = loadState();
+    let alarmInterval = null;
+    let activeAudioNodes = [];
+    let editingSeq = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            view: parsed.view || 'roadmap',
+            statusFilter: 'ALL',
+            modFilter: 'ALL',
+            search: '',
+            items: parsed.items || {},
+            syllabus: parsed.syllabus || {},
+            timer: {
+              label: '2.5h Lecture',
+              secondsLeft: 150 * 60,
+              running: false,
+              minutesLogged: parsed.timer?.minutesLogged || 0
+            }
+          };
+        }
+      } catch (e) {}
+
+      const initial = {
+        view: 'roadmap',
+        statusFilter: 'ALL',
+        modFilter: 'ALL',
+        search: '',
+        items: {},
+        syllabus: {},
+        timer: {
+          label: '2.5h Lecture',
+          secondsLeft: 150 * 60,
+          running: false,
+          minutesLogged: 0
+        }
+      };
+
+      ROADMAP_DATA.forEach(item => {
+        initial.items[item.seq] = {
+          status: 'pending',
+          solved: 0,
+          noteLink: item.defaultFile || '',
+          revised: false
+        };
+      });
+      return initial;
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateDashboard();
+    }
+
+    function showToast(msg, icon = '✨') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'clean-card px-3.5 py-2.5 rounded-xl shadow-lg text-xs font-bold text-slate-900 flex items-center gap-2 transition-all duration-200';
+      el.innerHTML = `<span>${icon}</span><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 2200);
+    }
+
+    // VIEW SWITCHER
+    function switchView(viewName) {
+      state.view = viewName;
+      const isRoadmap = viewName === 'roadmap';
+      document.getElementById('view-roadmap').classList.toggle('hidden', !isRoadmap);
+      document.getElementById('view-syllabus').classList.toggle('hidden', isRoadmap);
+
+      const deskR = document.getElementById('nav-view-roadmap');
+      const deskS = document.getElementById('nav-view-syllabus');
+      const mobR = document.getElementById('mob-view-roadmap');
+      const mobS = document.getElementById('mob-view-syllabus');
+
+      if (isRoadmap) {
+        deskR.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition tab-pill-active';
+        deskS.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        mobR.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold tab-pill-active';
+        mobS.className = 'flex-1 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700';
+      } else {
+        deskS.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition tab-pill-active';
+        deskR.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        mobS.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold tab-pill-active';
+        mobR.className = 'flex-1 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700';
+        renderSyllabus();
+      }
+      saveState();
+    }
+
+    document.getElementById('nav-view-roadmap').addEventListener('click', () => switchView('roadmap'));
+    document.getElementById('nav-view-syllabus').addEventListener('click', () => switchView('syllabus'));
+    document.getElementById('mob-view-roadmap').addEventListener('click', () => switchView('roadmap'));
+    document.getElementById('mob-view-syllabus').addEventListener('click', () => switchView('syllabus'));
+
+    // 10-SECOND MELODIC ALARM
+    function playAlarm(title = "Block Complete!") {
+      stopAlarm();
+      const banner = document.getElementById('alarm-banner');
+      document.getElementById('alarm-banner-text').textContent = title;
+      banner.classList.remove('hidden');
+
+      let sec = 10;
+      document.getElementById('alarm-countdown').textContent = `${sec}s`;
+      alarmInterval = setInterval(() => {
+        sec--;
+        document.getElementById('alarm-countdown').textContent = `${sec}s`;
+        if (sec <= 0) stopAlarm();
+      }, 1000);
+
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        const now = ctx.currentTime;
+        for (let loop = 0; loop < 5; loop++) {
+          notes.forEach((f, idx) => {
+            const t = now + loop * 1.8 + idx * 0.25;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.2, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.5);
+            activeAudioNodes.push(osc);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function stopAlarm() {
+      if (alarmInterval) { clearInterval(alarmInterval); alarmInterval = null; }
+      activeAudioNodes.forEach(n => { try { n.stop(); } catch (e) {} });
+      activeAudioNodes = [];
+      document.getElementById('alarm-banner').classList.add('hidden');
+    }
+    document.getElementById('alarm-banner-stop').addEventListener('click', stopAlarm);
+
+    // TIMER LOGIC
+    function renderTimer() {
+      const m = Math.floor(state.timer.secondsLeft / 60);
+      const s = state.timer.secondsLeft % 60;
+      const str = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      document.getElementById('timer-display').textContent = str;
+      document.getElementById('pomo-pill-timer').textContent = str;
+      document.getElementById('timer-badge').textContent = state.timer.label;
+      document.getElementById('pomo-pill-label').textContent = state.timer.label;
+      document.getElementById('btn-timer-toggle').textContent = state.timer.running ? '⏸ Pause' : '▶ Start';
+      document.getElementById('pomo-pill-ping').classList.toggle('hidden', !state.timer.running);
+    }
+
+    function tickTimer() {
+      if (!state.timer.running) return;
+      state.timer.secondsLeft--;
+      if (state.timer.secondsLeft % 60 === 0) {
+        state.timer.minutesLogged = (state.timer.minutesLogged || 0) + 1;
+        saveState();
+      }
+      if (state.timer.secondsLeft <= 0) {
+        state.timer.running = false;
+        state.timer.secondsLeft = 0;
+        playAlarm(`${state.timer.label} Finished!`);
+        showToast(`${state.timer.label} Complete!`, '🔔');
+        saveState();
+      }
+      renderTimer();
+    }
+
+    document.getElementById('btn-timer-toggle').addEventListener('click', () => {
+      state.timer.running = !state.timer.running;
+      renderTimer();
+    });
+
+    function setTimerPreset(label, mins) {
+      state.timer.label = label;
+      state.timer.secondsLeft = mins * 60;
+      state.timer.running = true;
+      renderTimer();
+      showToast(`Started ${label} (${mins}m)`, '⏱️');
+    }
+
+    document.getElementById('btn-preset-b1').addEventListener('click', () => setTimerPreset('2.5h Lecture', 150));
+    document.getElementById('btn-preset-b2').addEventListener('click', () => setTimerPreset('3.5h CodeChef', 210));
+    document.getElementById('btn-preset-b3').addEventListener('click', () => setTimerPreset('2h IOI Depth', 120));
+    document.getElementById('btn-preset-break').addEventListener('click', () => setTimerPreset('20m Break', 20));
+    document.getElementById('pomo-header-pill').addEventListener('click', () => {
+      document.getElementById('focus-station').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // DASHBOARD METRICS
+    function updateDashboard() {
+      const totalDays = ROADMAP_DATA.length; // 70
+      let doneDays = 0;
+      let laterDays = 0;
+      let pendingDays = 0;
+      let sundaysDone = 0;
+      let cardsRevised = 0;
+      let totalSolvedRaw = 0;
+      let totalTargetRaw = 0;
+      let nextTarget = null;
+
+      ROADMAP_DATA.forEach(item => {
+        const st = state.items[item.seq] || { status: 'pending', solved: 0, noteLink: item.defaultFile || '', revised: false };
+        if (st.status === 'watched') {
+          doneDays++;
+          if (item.type === 'REVISION') sundaysDone++;
+        } else if (st.status === 'later') {
+          laterDays++;
+        } else {
+          pendingDays++;
+          if (!nextTarget) nextTarget = item;
+        }
+
+        if (st.revised) cardsRevised++;
+
+        // Days 1-35 cover all 106 CodeChef problems
+        if (item.seq <= 35) {
+          totalSolvedRaw += Math.min(item.targetCount, Number(st.solved) || 0);
+          totalTargetRaw += item.targetCount;
+        }
+      });
+
+      if (!nextTarget) nextTarget = ROADMAP_DATA[0];
+
+      const scaledSolved = Math.min(106, Math.round((totalSolvedRaw / (totalTargetRaw || 1)) * 106));
+      const probPct = Math.round((scaledSolved / 106) * 100);
+      document.getElementById('stat-prob-count').textContent = scaledSolved;
+      document.getElementById('stat-prob-pct').textContent = `${probPct}%`;
+      document.getElementById('bar-prob').style.width = `${probPct}%`;
+      document.getElementById('stat-prob-rem').textContent = `${106 - scaledSolved} left`;
+
+      const daysPct = Math.round((doneDays / totalDays) * 100);
+      document.getElementById('stat-days-count').textContent = doneDays;
+      document.getElementById('stat-days-pct').textContent = `${daysPct}%`;
+      document.getElementById('bar-days').style.width = `${daysPct}%`;
+      document.getElementById('stat-later-badge').textContent = `${laterDays} Later`;
+
+      const revPct = Math.round((sundaysDone / 10) * 100);
+      document.getElementById('stat-rev-count').textContent = sundaysDone;
+      document.getElementById('stat-rev-pct').textContent = `${revPct}%`;
+      document.getElementById('bar-rev').style.width = `${revPct}%`;
+      document.getElementById('stat-checked-badge').textContent = `${cardsRevised} Cards Revised`;
+
+      // Syllabus progress (36 topics)
+      let sylDone = 0;
+      SYLLABUS_DATA.forEach(sec => sec.topics.forEach(t => { if (state.syllabus[t.id]) sylDone++; }));
+      const sylPct = Math.round((sylDone / 36) * 100);
+      document.getElementById('stat-syl-count').textContent = sylDone;
+      document.getElementById('stat-syl-pct').textContent = `${sylPct}%`;
+      document.getElementById('bar-syl').style.width = `${sylPct}%`;
+      document.getElementById('stat-hours-logged').textContent = `${((state.timer.minutesLogged || 0) / 60).toFixed(1)}h Timer`;
+
+      document.getElementById('cnt-ALL').textContent = totalDays;
+      document.getElementById('cnt-pending').textContent = pendingDays;
+      document.getElementById('cnt-watched').textContent = doneDays;
+      document.getElementById('cnt-later').textContent = laterDays;
+
+      // Spotlight
+      document.getElementById('spotlight-seq-badge').textContent = `Day #${nextTarget.seq}`;
+      document.getElementById('spotlight-subj-badge').textContent = `Week ${nextTarget.week} • ${nextTarget.day}`;
+      document.getElementById('spotlight-title').textContent = nextTarget.title;
+      document.getElementById('spotlight-subtitle').textContent = `${nextTarget.b1} → ${nextTarget.b2}`;
+
+      const ytBtn = document.getElementById('spotlight-yt-btn');
+      if (nextTarget.ytQuery) {
+        ytBtn.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(nextTarget.ytQuery)}`;
+        ytBtn.textContent = '▶ Find Lecture';
+      } else {
+        ytBtn.href = 'https://youtube.com/playlist?list=PLfqMhTWNBTe137I_EPQd34TsgV6IO55pt';
+        ytBtn.textContent = '▶ Open Playlist';
+      }
+
+      document.getElementById('spotlight-jump-btn').onclick = () => {
+        if (state.view !== 'roadmap') switchView('roadmap');
+        setTimeout(() => {
+          const card = document.getElementById(`card-${nextTarget.seq}`);
+          if (card) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            card.classList.add('ring-2', 'ring-slate-900');
+            setTimeout(() => card.classList.remove('ring-2', 'ring-slate-900'), 1400);
+          }
+        }, 50);
+      };
+    }
+
+    // RENDER SYLLABUS VIEW
+    function renderSyllabus() {
+      const container = document.getElementById('syllabus-container');
+      container.innerHTML = '';
+
+      SYLLABUS_DATA.forEach(sec => {
+        const doneCount = sec.topics.filter(t => state.syllabus[t.id]).length;
+        const card = document.createElement('section');
+        card.className = 'clean-card p-5 space-y-3.5';
+
+        const topicsHtml = sec.topics.map(t => {
+          const checked = Boolean(state.syllabus[t.id]);
+          return `
+            <label class="flex items-start justify-between gap-3 p-2.5 rounded-xl border ${checked ? 'bg-emerald-50/50 border-emerald-200' : 'bg-slate-50/70 border-slate-200/80 hover:bg-slate-100/70'} cursor-pointer transition select-none">
+              <div class="flex items-start gap-2.5">
+                <input type="checkbox" data-syl-id="${t.id}" ${checked ? 'checked' : ''} class="mt-0.5 rounded border-slate-300 text-slate-900 focus:ring-slate-900" />
+                <span class="text-xs font-semibold ${checked ? 'line-through text-slate-500' : 'text-slate-800'}">${t.name}</span>
+              </div>
+              <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600 shrink-0">${t.weekRef}</span>
+            </label>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-100">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md border ${sec.badgeClass}">${sec.tier}</span>
+              <p class="text-xs text-slate-500 mt-1.5">${sec.desc}</p>
+            </div>
+            <span class="text-xs font-mono font-extrabold text-slate-900 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200 shrink-0">${doneCount}/${sec.topics.length}</span>
+          </div>
+          <div class="space-y-2">${topicsHtml}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    document.getElementById('syllabus-container').addEventListener('change', e => {
+      const id = e.target.getAttribute('data-syl-id');
+      if (!id) return;
+      state.syllabus[id] = e.target.checked;
+      saveState();
+      renderSyllabus();
+      showToast(e.target.checked ? 'Syllabus topic mastered! 🏆' : 'Topic unchecked', e.target.checked ? '🏆' : '↩️');
+    });
+
+    // RENDER 70-DAY ROADMAP GRID
+    function renderGrid() {
+      const grid = document.getElementById('roadmap-grid');
+      grid.innerHTML = '';
+      const q = state.search.trim().toLowerCase();
+
+      const filtered = ROADMAP_DATA.filter(item => {
+        const st = state.items[item.seq] || { status: 'pending' };
+        if (state.statusFilter !== 'ALL' && st.status !== state.statusFilter) return false;
+        if (state.modFilter !== 'ALL' && item.mod !== state.modFilter) return false;
+        if (q) {
+          const hay = `day ${item.seq} week ${item.week} ${item.day} ${item.title} ${item.b1} ${item.b2} ${item.b3} ${item.badge}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('visible-count').textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full clean-card p-10 text-center">
+            <div class="text-2xl mb-1">🔍</div>
+            <h3 class="text-sm font-bold text-slate-800">No matching days found</h3>
+            <p class="text-xs text-slate-500 mt-1">Clear your search filter or switch to "All".</p>
+          </div>`;
+        return;
+      }
+
+      const modColors = {
+        W1_2_ZERO: 'bg-blue-50 text-blue-700 border-blue-200',
+        W3_4_GRAPH: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        W5_6_DP: 'bg-purple-50 text-purple-700 border-purple-200',
+        W7_10_IOI: 'bg-rose-50 text-rose-700 border-rose-200',
+        SUNDAY: 'bg-amber-50 text-amber-800 border-amber-200'
+      };
+
+      filtered.forEach(item => {
+        const st = state.items[item.seq] || { status: 'pending', solved: 0, noteLink: item.defaultFile || '', revised: false };
+        const isSunday = item.type === 'REVISION';
+        const link = (st.noteLink || '').trim();
+        const hasLink = link !== '';
+
+        let borderClass = 'border-slate-200';
+        if (st.status === 'watched') borderClass = 'border-emerald-300 bg-emerald-50/20';
+        else if (st.status === 'later') borderClass = 'border-amber-300 bg-amber-50/20';
+        else if (isSunday) borderClass = 'border-amber-200 bg-amber-50/15';
+
+        const card = document.createElement('article');
+        card.id = `card-${item.seq}`;
+        card.className = `clean-card p-4 sm:p-5 flex flex-col justify-between gap-3.5 border ${borderClass}`;
+
+        card.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-extrabold font-mono text-slate-900 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">Day #${item.seq}</span>
+                <span class="text-[11px] font-semibold text-slate-500">Week ${item.week} • ${item.day}</span>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-md border ${modColors[item.mod]}">${item.badge}</span>
+            </div>
+
+            <h3 class="text-base font-extrabold text-slate-900 leading-snug ${st.status === 'watched' ? 'line-through text-slate-500' : ''}">${item.title}</h3>
+
+            <div class="space-y-1.5 text-xs">
+              <div class="p-2.5 rounded-xl bg-blue-50/50 border border-blue-100 text-slate-700">
+                <strong class="text-blue-800 text-[10px] uppercase tracking-wider block mb-0.5">${isSunday ? 'Part 1 • Review & Clean Up' : 'Block 1 (2.5h) • Lecture & Concepts'}</strong>
+                ${item.b1}
+              </div>
+              <div class="p-2.5 rounded-xl bg-emerald-50/50 border border-emerald-100 text-slate-700">
+                <strong class="text-emerald-800 text-[10px] uppercase tracking-wider block mb-0.5">${isSunday ? 'Part 2 • Virtual Exam / Re-Solve' : 'Block 2 (3.5h) • Problem Solving'}</strong>
+                ${item.b2}
+              </div>
+              <div class="p-2.5 rounded-xl bg-purple-50/50 border border-purple-100 text-slate-700">
+                <strong class="text-purple-800 text-[10px] uppercase tracking-wider block mb-0.5">${isSunday ? 'Part 3 • Error Log & Rest' : 'Block 3 (2.0h) • Upsolve & Templates'}</strong>
+                ${item.b3}
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pt-3 border-t border-slate-100 mt-auto">
+            ${item.ytQuery ? `
+              <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(item.ytQuery)}" target="_blank" rel="noopener" class="w-full py-1.5 px-3 rounded-xl text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition flex items-center justify-center gap-1.5">
+                ▶ Watch Lecture Video
+              </a>` : `
+              <a href="https://www.codechef.com/practice/zco-inoi-problems" target="_blank" rel="noopener" class="w-full py-1.5 px-3 rounded-xl text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition flex items-center justify-center gap-1.5">
+                🏆 Open CodeChef ZCO/INOI Practice
+              </a>`}
+
+            <!-- 3-Status Toggle -->
+            <div class="grid grid-cols-3 gap-1 bg-slate-200/70 p-1 rounded-xl border border-slate-200">
+              ${[
+                { val: 'pending', label: '⏳ Pending', active: 'bg-white text-slate-900 font-bold shadow-xs' },
+                { val: 'watched', label: '✅ Done', active: 'bg-emerald-600 text-white font-bold shadow-xs' },
+                { val: 'later', label: '🔖 Later', active: 'bg-amber-600 text-white font-bold shadow-xs' }
+              ].map(o => `
+                <button data-seq="${item.seq}" data-action="set-status" data-status="${o.val}" class="py-1 rounded-lg text-[11px] transition ${st.status === o.val ? o.active : 'text-slate-600 hover:text-slate-900 font-medium'}">${o.label}</button>
+              `).join('')}
+            </div>
+
+            <!-- Solved Counter & Revised -->
+            <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl border border-slate-200 text-xs">
+              <div class="flex items-center gap-1.5">
+                <span class="text-slate-500 font-medium">Solved:</span>
+                <button data-seq="${item.seq}" data-action="dec-solved" class="w-5 h-5 rounded bg-white border border-slate-200 font-bold text-slate-600 hover:bg-slate-100">-</button>
+                <span class="font-mono font-bold text-slate-900 px-1">${st.solved}/${item.targetCount}</span>
+                <button data-seq="${item.seq}" data-action="inc-solved" class="w-5 h-5 rounded bg-slate-900 text-white font-bold hover:bg-slate-800">+</button>
+              </div>
+
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-slate-700 font-semibold">
+                <input type="checkbox" data-seq="${item.seq}" data-action="toggle-revised" ${st.revised ? 'checked' : ''} class="rounded border-slate-300 text-slate-900" />
+                <span>Revised</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5 text-xs">
+              ${hasLink
+                ? `<a href="${link.replace(/"/g, '&quot;')}" target="_blank" rel="noopener" class="py-1.5 px-2 rounded-lg font-semibold text-slate-900 bg-white hover:bg-slate-100 border border-slate-200 text-center truncate">📖 ${link}</a>`
+                : `<button data-seq="${item.seq}" data-action="edit-link" class="py-1.5 px-2 rounded-lg font-semibold text-slate-500 bg-white hover:bg-slate-100 border border-slate-200">➕ Add Note</button>`}
+              <button data-seq="${item.seq}" data-action="edit-link" class="py-1.5 px-2 rounded-lg font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200">✏️ Edit Link</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // EVENT DELEGATION
+    document.getElementById('roadmap-grid').addEventListener('click', e => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const seq = Number(btn.getAttribute('data-seq'));
+      const action = btn.getAttribute('data-action');
+      const item = ROADMAP_DATA.find(x => x.seq === seq);
+      if (!state.items[seq]) state.items[seq] = { status: 'pending', solved: 0, noteLink: '', revised: false };
+      const st = state.items[seq];
+
+      if (action === 'set-status') {
+        st.status = btn.getAttribute('data-status');
+        if (st.status === 'watched' && st.solved < item.targetCount) st.solved = item.targetCount;
+        saveState();
+        renderGrid();
+        showToast(`Day #${seq} updated!`, st.status === 'watched' ? '✅' : '📌');
+      } else if (action === 'inc-solved') {
+        st.solved = Math.min(item.targetCount, (Number(st.solved) || 0) + 1);
+        if (st.solved >= item.targetCount && st.status !== 'watched') {
+          st.status = 'watched';
+          showToast(`Day #${seq} Completed!`, '🎉');
+        }
+        saveState();
+        renderGrid();
+      } else if (action === 'dec-solved') {
+        st.solved = Math.max(0, (Number(st.solved) || 0) - 1);
+        saveState();
+        renderGrid();
+      } else if (action === 'edit-link') {
+        editingSeq = seq;
+        document.getElementById('modalTitle').textContent = `Day #${seq}: ${item.title}`;
+        document.getElementById('noteLinkInput').value = st.noteLink || '';
+        document.getElementById('linkModal').classList.add('open');
+      }
+    });
+
+    document.getElementById('roadmap-grid').addEventListener('change', e => {
+      if (e.target.getAttribute('data-action') === 'toggle-revised') {
+        const seq = Number(e.target.getAttribute('data-seq'));
+        state.items[seq].revised = e.target.checked;
+        saveState();
+        showToast(e.target.checked ? `Day #${seq} marked Revised` : `Revision cleared`, '📖');
+      }
+    });
+
+    // FILTERS & SEARCH
+    document.getElementById('status-tabs').addEventListener('click', e => {
+      const btn = e.target.closest('.status-tab');
+      if (!btn) return;
+      document.querySelectorAll('.status-tab').forEach(b => b.className = 'status-tab text-slate-600 hover:text-slate-900 px-3 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap');
+      btn.className = 'status-tab bg-white text-slate-900 shadow-xs px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap';
+      state.statusFilter = btn.getAttribute('data-status');
+      renderGrid();
+    });
+
+    document.getElementById('module-tabs').addEventListener('click', e => {
+      const btn = e.target.closest('.mod-chip');
+      if (!btn) return;
+      document.querySelectorAll('.mod-chip').forEach(b => b.className = 'mod-chip px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition');
+      btn.className = 'mod-chip px-3 py-1 rounded-full text-xs font-bold bg-slate-900 text-white transition';
+      state.modFilter = btn.getAttribute('data-mod');
+      renderGrid();
+    });
+
+    document.getElementById('search-input').addEventListener('input', e => {
+      state.search = e.target.value;
+      renderGrid();
+    });
+
+    // MODAL
+    document.getElementById('saveLinkBtn').addEventListener('click', () => {
+      if (!editingSeq) return;
+      state.items[editingSeq].noteLink = document.getElementById('noteLinkInput').value.trim();
+      saveState();
+      renderGrid();
+      document.getElementById('linkModal').classList.remove('open');
+      showToast('Note link saved!', '📎');
+    });
+
+    document.getElementById('clearLinkBtn').addEventListener('click', () => {
+      if (!editingSeq) return;
+      state.items[editingSeq].noteLink = '';
+      saveState();
+      renderGrid();
+      document.getElementById('linkModal').classList.remove('open');
+    });
+
+    document.getElementById('cancelModalBtn').addEventListener('click', () => {
+      document.getElementById('linkModal').classList.remove('open');
+    });
+
+    // BACKUP & RESTORE
+    document.getElementById('btn-export').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Zero_to_IOI_Gold_10Week_Backup.json`;
+      a.click();
+      showToast('Backup JSON downloaded!', '💾');
+    });
+
+    document.getElementById('input-import').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.items) {
+            state.items = parsed.items;
+            if (parsed.syllabus) state.syllabus = parsed.syllabus;
+            if (parsed.timer) state.timer = { ...state.timer, ...parsed.timer };
+            saveState();
+            renderGrid();
+            renderSyllabus();
+            renderTimer();
+            showToast('Progress restored!', '🎉');
+          }
+        } catch (err) {
+          showToast('Invalid JSON file.', '⚠️');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    // INIT
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTimer();
+      setInterval(tickTimer, 1000);
+      updateDashboard();
+      renderGrid();
+      renderSyllabus();
+      if (state.view === 'syllabus') switchView('syllabus');
+    });
+  </script>
+</body>
+</html>

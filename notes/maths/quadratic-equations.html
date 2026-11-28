@@ -1,0 +1,3668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quadratic Equations — JEE Main & Advanced + CBSE Complete Revision Notes</title>
+  <!-- KaTeX CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="window.__renderQuadMath && window.__renderQuadMath();"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-topbar: rgba(255, 255, 255, 0.96);
+      --bg-solved: #fcfffd;
+      --bg-card-blue: #eff6ff;
+      --border-card-blue: #bfdbfe;
+      --bg-card-purple: #f5f3ff;
+      --border-card-purple: #ddd6fe;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent-blue: #2563eb;
+      --accent-blue-bg: #eff6ff;
+      --accent-blue-border: #bfdbfe;
+      --accent-purple: #7c3aed;
+      --accent-purple-bg: #f5f3ff;
+      --accent-purple-border: #ddd6fe;
+      --accent-amber: #b45309;
+      --accent-amber-bg: #fffbeb;
+      --accent-amber-border: #fde68a;
+      --accent-emerald: #047857;
+      --accent-emerald-bg: #ecfdf5;
+      --accent-emerald-border: #a7f3d0;
+      --accent-rose: #be123c;
+      --accent-rose-bg: #fff1f2;
+      --accent-rose-border: #fecdd3;
+      --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+      --sidebar-width: 280px;
+      --topbar-height: 64px;
+      --topbar-h: 64px;
+    }
+
+    body.theme-sepia {
+      --bg-page: #f4ecd8;
+      --bg-surface: #fbf5e6;
+      --bg-subtle: #eadfc5;
+      --bg-topbar: rgba(251, 245, 230, 0.96);
+      --bg-solved: #eff5e4;
+      --bg-card-blue: #e7eef6;
+      --border-card-blue: #b8cde5;
+      --bg-card-purple: #efeaf6;
+      --border-card-purple: #cbbde3;
+      --text-primary: #2c2219;
+      --text-secondary: #4a3b2c;
+      --text-muted: #786550;
+      --border-light: #dfd2b5;
+      --border-strong: #c8b692;
+      --accent-blue: #1d4ed8;
+      --accent-blue-bg: #e7eef6;
+      --accent-blue-border: #b8cde5;
+      --accent-purple: #6d28d9;
+      --accent-purple-bg: #efeaf6;
+      --accent-purple-border: #cbbde3;
+      --accent-amber: #92400e;
+      --accent-amber-bg: #faefd4;
+      --accent-amber-border: #e7cf93;
+      --accent-emerald: #065f46;
+      --accent-emerald-bg: #e5f3ea;
+      --accent-emerald-border: #a7d7bc;
+      --accent-rose: #9f1239;
+      --accent-rose-bg: #f8e5e6;
+      --accent-rose-border: #e7b5ba;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--topbar-h, 64px) + 18px);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      font-size: 15.5px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    code, pre, .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Sticky Top Navigation Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      min-height: 64px;
+      height: auto;
+      background: var(--bg-topbar);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 20px;
+      gap: 10px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .btn-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .btn-icon:hover {
+      background: var(--bg-subtle);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s;
+      flex-shrink: 0;
+    }
+
+    .back-link:hover {
+      background: var(--bg-subtle);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 15.5px;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-subtitle {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+      display: block;
+    }
+
+    .topbar-center {
+      flex: 1 1 240px;
+      max-width: 380px;
+      min-width: 180px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 7px 32px 7px 32px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      background: var(--bg-surface);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 14px;
+      display: none;
+    }
+
+    .topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-utility {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn-utility:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-utility.active {
+      background: var(--accent-purple-bg);
+      color: var(--accent-purple);
+      border-color: var(--accent-purple-border);
+    }
+
+    .progress-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .progress-bar-wrap {
+      width: 56px;
+      height: 6px;
+      background: var(--border-strong);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--accent-emerald);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--text-primary);
+      background: var(--text-primary);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.15s;
+    }
+
+    .btn-print:hover {
+      opacity: 0.9;
+    }
+
+    /* Layout Container */
+    .layout {
+      display: flex;
+      min-height: calc(100vh - var(--topbar-h, 64px));
+    }
+
+    /* Collapsible Sidebar TOC */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-light);
+      position: sticky;
+      top: calc(var(--topbar-h, 64px) + 0.75rem);
+      height: calc(100vh - var(--topbar-h, 64px) - 1.5rem);
+      max-height: calc(100vh - var(--topbar-h, 64px) - 1.5rem);
+      overflow-y: auto;
+      padding: 18px 14px;
+      flex-shrink: 0;
+      transition: margin-left 0.22s ease, transform 0.22s ease;
+    }
+
+    .sidebar.collapsed {
+      margin-left: calc(-1 * var(--sidebar-width));
+    }
+
+    .toc-heading {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 0 0 10px 10px;
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: 7px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .toc-link:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .toc-link.active {
+      background: var(--accent-blue-bg);
+      color: var(--accent-blue);
+      font-weight: 600;
+    }
+
+    .toc-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 28px 32px 72px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    section[id],
+    .question-card[id] {
+      scroll-margin-top: calc(var(--topbar-h, 64px) + 0.9rem);
+    }
+
+    /* Hero / Lecture Header */
+    .lecture-header {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+
+    .lecture-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .lecture-title {
+      margin: 0 0 8px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .lecture-desc {
+      margin: 0 0 16px;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+    }
+
+    .yt-watch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #dc2626;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .yt-watch-btn:hover {
+      background: #b91c1c;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .filter-btn.active {
+      background: var(--text-primary);
+      color: #ffffff;
+      border-color: var(--text-primary);
+    }
+
+    .btn-reset-progress {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-reset-progress:hover {
+      color: var(--accent-rose);
+      border-color: var(--accent-rose-border);
+    }
+
+    /* Syllabus & Exam Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      vertical-align: middle;
+      line-height: 1.3;
+    }
+
+    .badge-core {
+      background: var(--accent-blue-bg);
+      color: var(--accent-blue);
+      border-color: var(--accent-blue-border);
+    }
+
+    .badge-jee {
+      background: var(--accent-purple-bg);
+      color: var(--accent-purple);
+      border-color: var(--accent-purple-border);
+    }
+
+    .badge-exam {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .badge-trick {
+      background: var(--accent-emerald-bg);
+      color: var(--accent-emerald);
+      border-color: var(--accent-emerald-border);
+    }
+
+    .ts-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #dc2626;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .ts-link:hover {
+      background: #fee2e2;
+    }
+
+    /* Section Cards */
+    .module-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .module-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .module-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .mastery-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      background: var(--bg-page);
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-light);
+    }
+
+    .mastery-check input {
+      accent-color: var(--accent-emerald);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .flag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-page);
+      border: 1px solid var(--border-strong);
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .flag-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .flag-btn.flagged {
+      background: var(--accent-rose-bg);
+      color: var(--accent-rose);
+      border-color: var(--accent-rose-border);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-weight: 700;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: var(--bg-page);
+    }
+
+    /* Concept Cards & Formula Blocks */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: 16px;
+      margin: 14px 0;
+    }
+
+    .concept-grid > *,
+    .graph-grid > *,
+    .q-options > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .concept-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 16px 18px;
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    .concept-box h4 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .formula-display {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    .formula-cond {
+      display: block;
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Zero horizontal formula sliders — KaTeX wraps or scales cleanly inside cards */
+    .katex-display {
+      overflow-x: visible !important;
+      overflow-y: visible !important;
+      max-width: 100%;
+      margin: 0.45em 0 !important;
+      white-space: normal;
+      text-align: center;
+    }
+
+    .katex-display > .katex {
+      display: inline-block;
+      max-width: 100%;
+      white-space: normal !important;
+      text-align: center;
+    }
+
+    .katex-display > .katex > .katex-html {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: baseline;
+      row-gap: 0.4em;
+      column-gap: 0.15em;
+      max-width: 100%;
+      white-space: normal !important;
+    }
+
+    .katex-display .base {
+      max-width: 100%;
+    }
+
+    .formula-display .katex,
+    .concept-box .katex,
+    .question-card .katex,
+    .q-card .katex,
+    td .katex {
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    .katex-inline-wrap {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      row-gap: 0.25em;
+      max-width: 100%;
+    }
+
+    .module-section,
+    .lecture-header,
+    .question-card,
+    .q-card,
+    .solution-body,
+    .callout,
+    .graph-card,
+    .q-opt {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    /* Callout Boxes: Exam Traps, Shortcut Tricks & Bridges */
+    .callout {
+      border-radius: 10px;
+      padding: 15px 18px;
+      margin: 16px 0;
+      border: 1px solid;
+      overflow-wrap: break-word;
+    }
+
+    .callout-trap {
+      background: var(--accent-rose-bg);
+      border-color: var(--accent-rose-border);
+      border-left: 4px solid var(--accent-rose);
+    }
+
+    .callout-trick {
+      background: var(--accent-amber-bg);
+      border-color: var(--accent-amber-border);
+      border-left: 4px solid var(--accent-amber);
+    }
+
+    .callout-bridge {
+      background: var(--accent-emerald-bg);
+      border-color: var(--accent-emerald-border);
+      border-left: 4px solid var(--accent-emerald);
+    }
+
+    .callout-guard {
+      background: var(--accent-blue-bg);
+      border-color: var(--accent-blue-border);
+      border-left: 4px solid var(--accent-blue);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 14px;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .callout-trap .callout-title {
+      color: var(--accent-rose);
+    }
+
+    .callout-trick .callout-title {
+      color: var(--accent-amber);
+    }
+
+    .callout-bridge .callout-title {
+      color: var(--accent-emerald);
+    }
+
+    .callout-guard .callout-title {
+      color: var(--accent-blue);
+    }
+
+    .callout p, .callout ul {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .callout ul {
+      padding-left: 20px;
+      margin-top: 6px;
+    }
+
+    /* SVG Parabola & Location of Roots Grid */
+    .graph-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .graph-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .graph-card.graph-card-blue {
+      border-color: var(--border-card-blue);
+      background: var(--bg-card-blue);
+    }
+
+    .graph-card.graph-card-purple {
+      border-color: var(--border-card-purple);
+      background: var(--bg-card-purple);
+    }
+
+    .graph-card svg {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    .graph-caption {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .graph-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Questions & PYQs Cards */
+    .question-card {
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      background: var(--bg-surface);
+      transition: border-color 0.15s;
+    }
+
+    .question-card.solved {
+      border-color: var(--accent-emerald-border);
+      background: var(--bg-solved);
+    }
+
+    .question-card.flagged {
+      border-left: 4px solid var(--accent-rose);
+    }
+
+    .q-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .q-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .q-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .q-statement {
+      font-size: 15px;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .q-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .q-opt {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      padding: 7px 12px;
+      border-radius: 7px;
+    }
+
+    details.solution-details {
+      border-top: 1px dashed var(--border-strong);
+      padding-top: 10px;
+      margin-top: 8px;
+    }
+
+    details.solution-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--accent-blue);
+      user-select: none;
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    details.solution-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.solution-details summary::before {
+      content: "▶";
+      font-size: 10px;
+      transition: transform 0.15s;
+    }
+
+    details.solution-details[open] summary::before {
+      transform: rotate(90deg);
+    }
+
+    .solution-body {
+      margin-top: 12px;
+      padding: 14px 16px;
+      background: var(--bg-page);
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+
+    .final-ans-box {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 14px;
+      background: var(--accent-emerald-bg);
+      border: 1px solid var(--accent-emerald-border);
+      color: var(--accent-emerald);
+      font-weight: 700;
+      border-radius: 7px;
+      font-size: 14px;
+    }
+
+    /* Recall Mode Blur */
+    body.recall-mode .final-ans-box,
+    body.recall-mode .final-ans,
+    body.recall-mode .recall-blur {
+      filter: blur(6px);
+      cursor: pointer;
+      transition: filter 0.18s ease;
+      user-select: none;
+    }
+
+    body.recall-mode .final-ans-box:hover,
+    body.recall-mode .final-ans:hover,
+    body.recall-mode .recall-blur:hover,
+    body.recall-mode .final-ans-box.revealed,
+    body.recall-mode .final-ans.revealed,
+    body.recall-mode .recall-blur.revealed {
+      filter: none;
+      user-select: text;
+    }
+
+    /* Cram Mode: Formulas, Tables, Traps, Shortcuts & SVG Cards Only */
+    body.cram-mode #sec-pyqs,
+    body.cram-mode .lecture-desc,
+    body.cram-mode .yt-watch-btn,
+    body.cram-mode .module-section > p:not(.cram-keep),
+    body.cram-mode .module-section > h3:not(.cram-keep),
+    body.cram-mode .concept-box > p:not(.cram-keep) {
+      display: none !important;
+    }
+
+    body.cram-mode .module-section {
+      padding: 18px 22px;
+    }
+
+    .hidden-by-filter {
+      display: none !important;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 960px) {
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: var(--topbar-h, 64px);
+        height: calc(100vh - var(--topbar-h, 64px));
+        max-height: calc(100vh - var(--topbar-h, 64px));
+        z-index: 95;
+        box-shadow: var(--shadow-md);
+        transform: translateX(-100%);
+        margin-left: 0 !important;
+      }
+      .sidebar.mobile-open {
+        transform: translateX(0);
+      }
+      .main-content {
+        padding: 20px 16px 60px;
+      }
+      .brand-subtitle {
+        display: none;
+      }
+    }
+
+    /* Print / Save as PDF Stylesheet */
+    @media print {
+      @page {
+        margin: 12mm;
+      }
+      body,
+      body.theme-sepia {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt;
+      }
+      .topbar, .sidebar, .filter-bar, .mastery-check, .flag-btn, .yt-watch-btn, .ts-link, .back-link, .no-results {
+        display: none !important;
+      }
+      .layout {
+        display: block;
+      }
+      .main-content {
+        max-width: 100%;
+        padding: 0;
+      }
+      .module-section {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        margin-bottom: 14px;
+        padding: 14px;
+        background: #ffffff !important;
+      }
+      .lecture-header,
+      .concept-box,
+      .formula-display,
+      .callout,
+      .graph-card,
+      .question-card,
+      .q-card {
+        box-shadow: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .lecture-header,
+      .question-card {
+        border: 1px solid #cbd5e1;
+        margin-bottom: 14px;
+        padding: 14px;
+        background: #ffffff !important;
+      }
+      details.solution-details {
+        display: block !important;
+      }
+      details.solution-details > summary {
+        display: none !important;
+      }
+      details.solution-details > .solution-body {
+        display: block !important;
+        background: #f8fafc !important;
+      }
+      body.recall-mode .final-ans-box,
+      body.recall-mode .final-ans,
+      body.recall-mode .recall-blur {
+        filter: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="../../index.html" class="back-link" title="Back to Academic OS Dashboard">← Dashboard</a>
+      <button type="button" class="btn-icon" id="toggleSidebar" title="Toggle Table of Contents" aria-label="Toggle Sidebar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div>
+        <div class="brand-title">Quadratic Equations — Complete Revision</div>
+        <span class="brand-subtitle">JEE Wallah (Manzil Series) • CBSE + JEE Main &amp; Advanced</span>
+      </div>
+    </div>
+
+    <div class="topbar-center">
+      <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search formulas, Newton's, omega, PYQs, traps... (/)" />
+      <button type="button" id="clearSearch" class="clear-search" title="Clear search">✕</button>
+    </div>
+
+    <div class="topbar-right">
+      <button type="button" class="btn-utility" id="themeToggleBtn" aria-pressed="false" title="Toggle Light / Sepia Reading Theme">🌗 Sepia</button>
+      <button type="button" class="btn-utility" id="recallModeBtn" aria-pressed="false" title="Blur final answers until hovered or clicked">🙈 Recall Mode</button>
+      <div class="progress-pill" title="Revision Mastery Progress">
+        <span id="progressText">0/39 Done</span>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+      </div>
+      <button type="button" class="btn-print" onclick="expandAllAndPrint()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Print / PDF
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Collapsible Sidebar TOC -->
+    <aside class="sidebar" id="sidebar">
+      <div class="toc-heading">Lecture Roadmap &amp; Modules</div>
+      <ul class="toc-list" id="tocList">
+        <li><a href="#sec-roadmap" class="toc-link"><span>0. Syllabus &amp; Weightage</span><span class="toc-time">[00:14:46]</span></a></li>
+        <li><a href="#sec-mod1" class="toc-link"><span>1. Equation vs Identity</span><span class="toc-time">[00:16:58]</span></a></li>
+        <li><a href="#sec-mod2" class="toc-link"><span>2. Reducible to Quadratic</span><span class="toc-time">[00:48:30]</span></a></li>
+        <li><a href="#sec-mod3" class="toc-link"><span>3. Roots &amp; Coefficients</span><span class="toc-time">[01:44:07]</span></a></li>
+        <li><a href="#sec-mod4" class="toc-link"><span>4. Difference &amp; Formation</span><span class="toc-time">[02:16:30]</span></a></li>
+        <li><a href="#sec-mod5" class="toc-link"><span>5. Higher Degree (Vieta's)</span><span class="toc-time">[02:34:47]</span></a></li>
+        <li><a href="#sec-mod6" class="toc-link"><span>6. Non-Real &amp; Cube Roots ($\omega$)</span><span class="toc-time">[03:27:50]</span></a></li>
+        <li><a href="#sec-mod7" class="toc-link"><span>7. Newton's Formula</span><span class="toc-time">[04:11:55]</span></a></li>
+        <li><a href="#sec-mod8" class="toc-link"><span>8. Common Roots Condition</span><span class="toc-time">[04:41:55]</span></a></li>
+        <li><a href="#sec-mod9" class="toc-link"><span>9. Graphs &amp; Sign of Quad.</span><span class="toc-time">[05:10:21]</span></a></li>
+        <li><a href="#sec-mod10" class="toc-link"><span>10. Location of Roots</span><span class="toc-time">[05:45:01]</span></a></li>
+        <li><a href="#sec-traps" class="toc-link"><span>11. Exam Traps &amp; Tricks</span><span class="toc-time">Summary</span></a></li>
+        <li><a href="#sec-pyqs" class="toc-link"><span>12. All 27 Lecture Qs &amp; PYQs</span><span class="toc-time">Full Sol.</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Lecture Hero Header -->
+      <section class="lecture-header">
+        <div class="lecture-meta-row">
+          <span class="badge badge-core">[CBSE + JEE Core]</span>
+          <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+          <span class="badge badge-exam">Duration: 06:07:36</span>
+          <span class="badge badge-exam">27 Worked Illustrations, PYQs &amp; HW</span>
+        </div>
+        <h1 class="lecture-title">Quadratic Equations in 1 Shot — Complete Revision &amp; PYQ Compendium</h1>
+        <p class="lecture-desc">
+          Exhaustive lecture notes covering every theorem, algebraic identity, Vieta's relation, cube roots of unity ($\omega$), Newton's power sums, common root algorithms, 6 parabolic graph regimes, location of roots, and all 27 JEE Main / Advanced problems solved in the session.
+        </p>
+        <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk" target="_blank" rel="noopener" class="yt-watch-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          Open Full Lecture on YouTube
+        </a>
+      </section>
+
+      <!-- Filter Controls -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <span class="filter-label">SYLLABUS FILTER:</span>
+          <button type="button" class="filter-btn active" data-filter="all">All Content</button>
+          <button type="button" class="filter-btn" data-filter="core">[CBSE + JEE Core]</button>
+          <button type="button" class="filter-btn" data-filter="jee">[JEE Main &amp; Advanced]</button>
+          <button type="button" class="filter-btn" data-filter="cram">⚡ Formulas &amp; Traps Only</button>
+          <button type="button" class="filter-btn" data-filter="pyq">Questions &amp; PYQs Only</button>
+          <button type="button" class="filter-btn" data-filter="flagged">🚩 Flagged Qs</button>
+        </div>
+        <div class="filter-group">
+          <button type="button" class="filter-btn" id="toggleAllSolutions">⊞ Expand All Solutions</button>
+          <button type="button" class="btn-reset-progress" id="resetProgress">Reset Checklist</button>
+        </div>
+      </div>
+
+      <div id="noResults" class="no-results">
+        <h3>No matching formulas, concepts, or questions found.</h3>
+        <p>Try clearing your search term, flagging questions first (for Flagged Qs view), or resetting all filters.</p>
+        <button type="button" class="filter-btn" id="resetFiltersBtn" style="margin-top: 10px;">Reset All Filters</button>
+      </div>
+
+      <!-- SECTION 0: SYLLABUS & WEIGHTAGE ROADMAP -->
+      <section class="module-section filterable" id="sec-roadmap" data-tags="core jee">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <h2 class="module-title">0. Syllabus &amp; Weightage Roadmap</h2>
+            <span class="badge badge-core">[CBSE + JEE Core]</span>
+            <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+            <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=886s" target="_blank" class="ts-link">[00:14:46]</a>
+          </div>
+          <label class="mastery-check"><input type="checkbox" class="track-item" data-id="mod-roadmap"> Mastered</label>
+        </div>
+        <p>
+          Analysis of the last 4 years of JEE Main &amp; Advanced papers shows that <strong>~90% of direct questions</strong> come from Modules 1–8 (Algebraic manipulation, Symmetric functions, Newton's formula, Cube roots of unity, and Common roots), while <strong>&lt;10%</strong> come directly from Graphs &amp; Location of Roots (though Graphs are heavily used indirectly across Calculus).
+        </p>
+
+        <div class="callout callout-bridge">
+          <div class="callout-title">Pre-Requisites &amp; Cross-Chapter Bridges + Exam Weightage</div>
+          <ul>
+            <li><strong>Relies On (Pre-Requisites):</strong> Basic Maths &amp; Inequalities (Wavy Curve / Sign Scheme), Factor &amp; Remainder Theorems, Elementary Complex Numbers ($i^2 = -1$), and Completing the Square.</li>
+            <li><strong>Powers Future Chapters:</strong> <em>Complex Numbers</em> (conjugate roots, $\omega$ Argand geometry), <em>Sequence &amp; Series</em> (Vieta's sums linked with AP/GP/HP), <em>Differential Calculus</em> (critical points $f'(x)=0$, monotonicity, Rolle's/LMVT root bounds), <em>Conic Sections</em> (line-conic tangency via $D=0$), and <em>Trigonometric / Log Equations</em> (hidden quadratic substitutions &amp; range rejection).</li>
+            <li><strong>Exam Weightage:</strong> <strong>JEE Main:</strong> 1–2 direct Qs (4–8 marks) per shift; <strong>JEE Advanced:</strong> 1 direct Q + frequent algebraic core inside Calculus/Conics; <strong>CBSE Class 11:</strong> Core part of Unit II (Complex Numbers &amp; Quadratic Equations).</li>
+          </ul>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Module</th>
+                <th>Topics Covered</th>
+                <th>Syllabus Tag</th>
+                <th>JEE / Board Priority</th>
+                <th>Jump Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Equation vs Identity</strong></td>
+                <td>Degenerate quadratics, $>2$ roots condition, vector/polynomial identity matching</td>
+                <td><span class="badge badge-core">[CBSE + JEE Core]</span></td>
+                <td>High (Conceptual Traps)</td>
+                <td><a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=1018s" target="_blank" class="ts-link">[00:16:58]</a></td>
+              </tr>
+              <tr>
+                <td><strong>2. Reducible to Quadratic</strong></td>
+                <td>Irrational equations (squaring checks), reciprocal $x+\frac{1}{x}$, symmetric quartics, infinite nested radicals &amp; continued fractions</td>
+                <td><span class="badge badge-core">[CBSE + JEE Core]</span></td>
+                <td>Very High (5+ recent PYQs)</td>
+                <td><a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=2910s" target="_blank" class="ts-link">[00:48:30]</a></td>
+              </tr>
+              <tr>
+                <td><strong>3. Roots &amp; Coefficients</strong></td>
+                <td>$\alpha+\beta = -b/a$, $\alpha\beta = c/a$, symmetric power sums ($\alpha^4+\beta^4$), minimum value via completing squares</td>
+                <td><span class="badge badge-core">[CBSE + JEE Core]</span></td>
+                <td>Very High (Core Foundation)</td>
+                <td><a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=6247s" target="_blank" class="ts-link">[01:44:07]</a></td>
+              </tr>
+              <tr>
+                <td><strong>4. Difference &amp; Formation</strong></td>
+                <td>$|\alpha-\beta| = \sqrt{D}/|a|$, shift invariance $(\alpha+h, \beta+h)$, $x^2 - Sx + P = 0$</td>
+                <td><span class="badge badge-core">[CBSE + JEE Core]</span></td>
+                <td>High (Board + JEE Main)</td>
+                <td><a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=8190s" target="_blank" class="ts-link">[02:16:30]</a></td>
+              </tr>
+              <tr>
+                <td><strong>5. Higher Degree Equations</strong></td>
+                <td>Vieta's relations for cubics &amp; quartics, alternating sign rule ($+,-,+,-$)</td>
+                <td><span class="badge badge-jee">[JEE Main &amp; Advanced]</span></td>
+                <td>High (Mixed with Seq. &amp; Series)</td>
+                <td><a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=9287s" target="_blank" class="ts-link">[02:34:47]</a></td>
+              </tr>
+              <tr>
+                <td><strong>6. Non-Real &amp; Cube Roots ($\omega$)</strong></td>
+                <td>Conjugate root theorem (real coefficients), $1, \omega, \omega^2$ properties, powers $\omega^{3n}$</td>
+                <td><span class="badge badge-core">[CBSE + JEE Core]</span></td>
+                <td>Very High (Cross-chapter favorite)</td>
+                <td><a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=12470s" target="_blank" class="ts-link">[03:27:50]</a></td>
+              </tr>
+              <tr>
+                <td><strong>7. Newton's Formula</strong></td>
+                <td>Recurrence $a S_{n+2} + b S_{n+1} + c S_n = 0$ for $S_n = \alpha^n \pm \beta^n$</td>
+                <td><span class="badge badge-jee">[JEE Main &amp; Advanced]</span></td>
+                <td>Extremely High (8+ PYQs)</td>
+                <td><a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=15115s" target="_blank" class="ts-link">[04:11:55]</a></td>
+              </tr>
+              <tr>
+                <td><strong>8. Common Roots Condition</strong></td>
+                <td>Both roots common ($a_1/a_2 = b_1/b_2 = c_1/c_2$) vs. 1 common root elimination method</td>
+                <td><span class="badge badge-jee">[JEE Main &amp; Advanced]</span></td>
+                <td>Very High (4+ recent PYQs)</td>
+                <td><a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=16915s" target="_blank" class="ts-link">[04:41:55]</a></td>
+              </tr>
+              <tr>
+                <td><strong>9. Graphs &amp; Sign of Quad.</strong></td>
+                <td>6 parabolic cases, vertex $(-\frac{b}{2a}, -\frac{D}{4a})$, range, $ax^2+bx+c > 0 \ \forall x \in \mathbb{R}$</td>
+                <td><span class="badge badge-jee">[JEE Main &amp; Advanced]</span></td>
+                <td>High (Essential for Calculus)</td>
+                <td><a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=18621s" target="_blank" class="ts-link">[05:10:21]</a></td>
+              </tr>
+              <tr>
+                <td><strong>10. Location of Roots</strong></td>
+                <td>6 boundary cases comparing roots with fixed numbers $k$ or interval $(d, e)$</td>
+                <td><span class="badge badge-jee">[JEE Main &amp; Advanced]</span></td>
+                <td>Low Direct / High Advanced</td>
+                <td><a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=20701s" target="_blank" class="ts-link">[05:45:01]</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MODULE 1: EQUATION VS IDENTITY -->
+      <section class="module-section filterable" id="sec-mod1" data-tags="core">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <h2 class="module-title">Module 1: Equation vs. Identity &amp; Degenerate Cases</h2>
+            <span class="badge badge-core">[CBSE + JEE Core]</span>
+            <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=1018s" target="_blank" class="ts-link">[00:16:58]</a>
+          </div>
+          <label class="mastery-check"><input type="checkbox" class="track-item" data-id="mod-1"> Mastered</label>
+        </div>
+
+        <p>
+          An <strong>Equation</strong> (e.g., $\sin\theta + \cos\theta = 1$) holds true only for discrete, specific values of the variable. An <strong>Identity</strong> (e.g., $\sin^2\theta + \cos^2\theta = 1$) holds true for <em>every</em> permissible value of the variable.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Case</th>
+                <th>Coefficient Conditions in $ax^2 + bx + c = 0$</th>
+                <th>Resulting Form</th>
+                <th>Number of Roots</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Standard Quadratic</strong></td>
+                <td>$a \neq 0$</td>
+                <td>$ax^2 + bx + c = 0$</td>
+                <td><strong>2 roots</strong> (Real or Non-real)</td>
+              </tr>
+              <tr>
+                <td><strong>Linear Degenerate</strong></td>
+                <td>$a = 0,\ b \neq 0$</td>
+                <td>$bx + c = 0 \implies x = -c/b$</td>
+                <td><strong>1 root</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Contradiction</strong></td>
+                <td>$a = 0,\ b = 0,\ c \neq 0$</td>
+                <td>$c = 0$ (False statement, e.g., $5=0$)</td>
+                <td><strong>0 roots (No solution)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Identity</strong></td>
+                <td>$a = 0,\ b = 0,\ c = 0$</td>
+                <td>$0\cdot x^2 + 0\cdot x + 0 = 0$ (Always true)</td>
+                <td><strong>Infinite roots ($\forall x \in \mathbb{R}$)</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="formula-display">
+          <strong>Key Identity Theorem:</strong> If a quadratic expression $ax^2 + bx + c = 0$ is satisfied by <strong>more than two distinct values</strong> of $x$, it must be an identity:
+          $$a = 0 \quad \text{AND} \quad b = 0 \quad \text{AND} \quad c = 0$$
+          <span class="formula-cond"><strong>Conditions:</strong> Valid for $a, b, c \in \mathbb{C}$ (or $\mathbb{R}$) independent of $x$. <em>Multivariate extension:</em> If $A(xy) + B(y^2 - 3x^2) = 0$ holds $\forall x, y \in \mathbb{R}$, then $A = 0$ and $B = 0$ independently (used in Q2).</span>
+        </div>
+
+        <div class="callout callout-trap">
+          <div class="callout-title">Parameter Boundary &amp; Domain Guard ($a = 0$ Collapse + Extraneous Roots)</div>
+          <ul>
+            <li><strong>Leading Coefficient Collapse ($a = 0$):</strong> Whenever the coefficient of $x^2$ contains a parameter (e.g., $(k-5)x^2 + bx + c = 0$), <strong>always test $a = 0$ separately</strong> before applying quadratic formulas ($D \ge 0$ or Vieta). Setting $a = 0$ collapses the quadratic into a linear equation ($bx+c=0$, 1 root), a contradiction ($c=0, c\neq 0$, 0 roots), or an identity ($0x^2+0x+0=0$, $\infty$ roots).</li>
+            <li><strong>Square / Log / Denominator Domain Guard:</strong> Never square $\sqrt{A(x)} = B(x)$ without enforcing $A(x) \ge 0$ <strong>and</strong> $B(x) \ge 0$ (rejecting negative-RHS extraneous roots). For $\log_b f(x)$, enforce $f(x) &gt; 0,\ b &gt; 0,\ b \neq 1$; for fractions $\frac{N(x)}{D(x)}$, always guard $D(x) \neq 0$.</li>
+          </ul>
+        </div>
+
+        <div class="concept-box">
+          <h4>Sum of Non-Negative Terms Rule <span class="badge badge-jee">[JEE Main &amp; Advanced]</span> <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=1943s" target="_blank" class="ts-link">[00:32:23]</a></h4>
+          <p>If $\alpha \ge 0,\ \beta \ge 0,\ \gamma \ge 0$ (such as squares $(f(x))^2$, absolute values $|f(x)|$, or even roots):</p>
+          <div class="formula-display">
+            $$\alpha + \beta + \gamma = 0 \iff \alpha = 0 \;\textbf{AND}\; \beta = 0 \;\textbf{AND}\; \gamma = 0$$
+            <span class="formula-cond"><strong>Conditions:</strong> Valid ONLY when $\alpha, \beta, \gamma \in \mathbb{R}$ and $\alpha, \beta, \gamma \ge 0$ simultaneously across the domain of $x$.</span>
+          </div>
+          <p>
+            Because of the logical <strong>AND</strong>, you must take the <strong>intersection</strong> of solution sets of each individual term. If no common $x$ makes all terms zero simultaneously, the equation has <strong>zero real solutions</strong> (see Q3 &amp; Q4).
+          </p>
+        </div>
+      </section>
+
+      <!-- MODULE 2: EQUATIONS REDUCIBLE TO QUADRATIC -->
+      <section class="module-section filterable" id="sec-mod2" data-tags="core jee">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <h2 class="module-title">Module 2: Equations Reducible to Quadratic</h2>
+            <span class="badge badge-core">[CBSE + JEE Core]</span>
+            <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+            <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=2910s" target="_blank" class="ts-link">[00:48:30]</a>
+          </div>
+          <label class="mastery-check"><input type="checkbox" class="track-item" data-id="mod-2"> Mastered</label>
+        </div>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h4>1. Reciprocal Substitutions <span class="badge badge-core">[CBSE + JEE Core]</span></h4>
+            <p>For equations involving $x + \frac{1}{x}$ and $x^2 + \frac{1}{x^2}$:</p>
+            <div class="formula-display">
+              $$x + \frac{1}{x} = t \implies x^2 + \frac{1}{x^2} = t^2 - 2$$
+              $$x - \frac{1}{x} = z \implies x^2 + \frac{1}{x^2} = z^2 + 2$$
+              $$x + \frac{1}{x} \in (-\infty, -2] \cup [2, \infty) \quad (x \in \mathbb{R} \setminus \{0\})$$
+              <span class="formula-cond"><strong>Guard:</strong> $x \neq 0$; for $x \in \mathbb{R}$, discard $t \in (-2, 2)$ immediately (0 real roots; note $z \in \mathbb{R}$ has no gap).</span>
+            </div>
+          </div>
+
+          <div class="concept-box">
+            <h4>2. Symmetric Quartic (Type-I &amp; Type-II) <span class="badge badge-jee">[JEE Main &amp; Advanced]</span></h4>
+            <p>When coefficients are symmetric ($a x^4 + b x^3 + c x^2 \pm b x + a = 0$):</p>
+            <div class="formula-display">
+              $$a\left(x^2 + \frac{1}{x^2}\right) + b\left(x \pm \frac{1}{x}\right) + c = 0$$
+              <span class="formula-cond"><strong>Steps ($a \neq 0,\ x \neq 0$):</strong> Divide by $x^2$, group terms, and put $t = x \pm \frac{1}{x}$. For $e^{4x} + be^{3x} + ce^{2x} \pm be^x + 1 = 0$, put $y = e^x &gt; 0$ and enforce $y + \frac{1}{y} \ge 2$.</span>
+            </div>
+          </div>
+
+          <div class="concept-box">
+            <h4>3. Conjugate Irrational Bases <span class="badge badge-jee">[JEE Main &amp; Advanced]</span></h4>
+            <p>When bases are conjugates whose product is $1$ (e.g., $\sqrt{3}+\sqrt{2}$ and $\sqrt{3}-\sqrt{2}$):</p>
+            <div class="formula-display">
+              $$(\sqrt{3}+\sqrt{2})(\sqrt{3}-\sqrt{2}) = 1 \implies (\sqrt{3}-\sqrt{2})^{f(x)} = \frac{1}{t}$$
+              <span class="formula-cond"><strong>Conditions:</strong> Let $t = (\sqrt{3}+\sqrt{2})^{f(x)} &gt; 0$ for real $f(x)$; reject any $t \le 0$.</span>
+            </div>
+          </div>
+
+          <div class="concept-box">
+            <h4>4. Infinite Nested Radicals &amp; Fractions <span class="badge badge-jee">[JEE Main &amp; Advanced]</span></h4>
+            <p>Removing one repeating block from an infinite series leaves the value unchanged ($y$):</p>
+            <div class="formula-display">
+              $$y = \sqrt{a + \sqrt{a + \sqrt{a + \cdots \infty}}} \implies y = \sqrt{a + y} \implies y^2 - y - a = 0$$
+              <span class="formula-cond"><strong>Conditions:</strong> $a &gt; 0$ (or $a + y \ge 0$), principal square root requires $y \ge 0$ (always reject negative roots!).</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Equation Trigger</th>
+                <th>Substitution</th>
+                <th>Domain / Range Guard</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$a x^4 + bx^3 + cx^2 + bx + a = 0$</td>
+                <td>Divide by $x^2$, set $t = x + \frac{1}{x}$</td>
+                <td>$x \neq 0$ and $|t| \ge 2$ for real $x$</td>
+              </tr>
+              <tr>
+                <td>$a x^4 + bx^3 + cx^2 - bx + a = 0$</td>
+                <td>Divide by $x^2$, set $z = x - \frac{1}{x}$</td>
+                <td>$x \neq 0$, $x^2+\frac{1}{x^2} = z^2 + 2$, $z \in \mathbb{R}$</td>
+              </tr>
+              <tr>
+                <td>$(p + \sqrt{q})^{f(x)} + (p - \sqrt{q})^{f(x)} = k$ ($p^2-q=1$)</td>
+                <td>$t = (p+\sqrt{q})^{f(x)}$, other $= 1/t$</td>
+                <td>$t &gt; 0$ strictly (reject $t \le 0$)</td>
+              </tr>
+              <tr>
+                <td>$e^{2x}, e^x$ or $\log_a x$ polynomial</td>
+                <td>$y = e^x$ or $y = \log_a x$</td>
+                <td>$y = e^x &gt; 0$; for $\log_a x$: $x &gt; 0,\ a &gt; 0,\ a \neq 1$</td>
+              </tr>
+              <tr>
+                <td>$(x-a)(x-b)(x-c)(x-d) = k$ ($a+b=c+d$)</td>
+                <td>Pair $(x-a)(x-b)$ &amp; $(x-c)(x-d)$, put $t = x^2-(a+b)x$</td>
+                <td>Verify final quadratic in $x$ has $D \ge 0$ for real roots</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MODULE 3: RELATION BETWEEN ROOTS & COEFFICIENTS -->
+      <section class="module-section filterable" id="sec-mod3" data-tags="core">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <h2 class="module-title">Module 3: Relation Between Roots &amp; Coefficients</h2>
+            <span class="badge badge-core">[CBSE + JEE Core]</span>
+            <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=6247s" target="_blank" class="ts-link">[01:44:07]</a>
+          </div>
+          <label class="mastery-check"><input type="checkbox" class="track-item" data-id="mod-3"> Mastered</label>
+        </div>
+
+        <p>For a quadratic equation $ax^2 + bx + c = 0$ ($a \neq 0$) with roots $\alpha$ and $\beta$:</p>
+        <div class="formula-display">
+          $$\alpha + \beta = -\frac{b}{a} = -\frac{\text{Coeff. of } x}{\text{Coeff. of } x^2} \qquad \qquad \alpha\beta = \frac{c}{a} = \frac{\text{Constant Term}}{\text{Coeff. of } x^2}$$
+          <span class="formula-cond"><strong>Conditions:</strong> Valid for $a \neq 0$ and $a, b, c \in \mathbb{C}$ (holds for both real and non-real roots $\alpha, \beta$).</span>
+        </div>
+
+        <div class="concept-box">
+          <h4>Quadratic Formula, Discriminant &amp; Board Proof (Completing the Square) <span class="badge badge-core">[CBSE + JEE Core]</span></h4>
+          <p>To solve $ax^2 + bx + c = 0$ ($a \neq 0$) for CBSE full-mark derivations and classify root nature:</p>
+          <div class="formula-display">
+            $$\begin{aligned}
+            ax^2 + bx + c = 0 &\implies x^2 + \frac{b}{a}x = -\frac{c}{a} \\
+            &\implies \left(x + \frac{b}{2a}\right)^2 = \frac{b^2 - 4ac}{4a^2} = \frac{D}{4a^2} \\
+            &\implies x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} \quad (D = b^2 - 4ac)
+            \end{aligned}$$
+            <span class="formula-cond"><strong>Root Nature ($a \neq 0,\ a,b,c \in \mathbb{R}$):</strong> $D &gt; 0 \implies$ 2 distinct real roots; $D = 0 \implies$ equal real roots ($\alpha = \beta = -\frac{b}{2a}$); $D &lt; 0 \implies$ non-real conjugate pair. If $a,b,c \in \mathbb{Q}$ and $D$ is a perfect square of a rational, roots are rational.</span>
+          </div>
+        </div>
+
+        <p><strong>Essential Symmetric Functions of Roots:</strong></p>
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h4>Quadratic &amp; Cubic Power Sums</h4>
+            <div class="formula-display">
+              $$\alpha^2 + \beta^2 = (\alpha + \beta)^2 - 2\alpha\beta$$
+              $$\alpha^3 + \beta^3 = (\alpha + \beta)^3 - 3\alpha\beta(\alpha + \beta)$$
+              $$\alpha^4 + \beta^4 = \left[(\alpha + \beta)^2 - 2\alpha\beta\right]^2 - 2(\alpha\beta)^2$$
+              <span class="formula-cond"><strong>Conditions:</strong> $a \neq 0$ (valid over $\mathbb{R}$ and $\mathbb{C}$).</span>
+            </div>
+          </div>
+          <div class="concept-box">
+            <h4>Reciprocal &amp; Fractional Combinations</h4>
+            <div class="formula-display">
+              $$\frac{1}{\alpha} + \frac{1}{\beta} = \frac{\alpha + \beta}{\alpha\beta} = -\frac{b}{c}$$
+              $$\frac{1}{\alpha^2} + \frac{1}{\beta^2} = \frac{(\alpha + \beta)^2 - 2\alpha\beta}{(\alpha\beta)^2}$$
+              $$\frac{\alpha}{\beta} + \frac{\beta}{\alpha} = \frac{\alpha^2 + \beta^2}{\alpha\beta} = \frac{(\alpha+\beta)^2 - 2\alpha\beta}{\alpha\beta}$$
+              <span class="formula-cond"><strong>Guard:</strong> Requires $\alpha\beta \neq 0 \iff c \neq 0$ (and $a \neq 0$).</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 4: DIFFERENCE OF ROOTS & FORMATION OF QUADRATIC -->
+      <section class="module-section filterable" id="sec-mod4" data-tags="core">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <h2 class="module-title">Module 4: Difference of Roots &amp; Formation of Quadratic</h2>
+            <span class="badge badge-core">[CBSE + JEE Core]</span>
+            <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=8190s" target="_blank" class="ts-link">[02:16:30]</a>
+          </div>
+          <label class="mastery-check"><input type="checkbox" class="track-item" data-id="mod-4"> Mastered</label>
+        </div>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h4>Difference of Roots &amp; Shift Invariance <span class="badge badge-core">[CBSE + JEE Core]</span></h4>
+            <div class="formula-display">
+              $$|\alpha - \beta| = \sqrt{(\alpha + \beta)^2 - 4\alpha\beta} = \frac{\sqrt{D}}{|a|} \quad (D = b^2 - 4ac \ge 0)$$
+              <span class="formula-cond"><strong>Conditions:</strong> $a \neq 0$ and $a,b,c \in \mathbb{R}$ with $D \ge 0$ (for $D &lt; 0$, $(\alpha-\beta)^2 = \frac{D}{a^2}$ and $|\alpha-\beta| = \frac{\sqrt{|D|}}{|a|}$).</span>
+            </div>
+            <p>
+              <strong>Shift Invariance Property:</strong> If $\alpha, \beta$ are roots of $ax^2 + bx + c = 0$ (discriminant $D_1$) and $\alpha + h, \beta + h$ are roots of $px^2 + qx + r = 0$ (discriminant $D_2$), then their root differences are identical:
+            </p>
+            <div class="formula-display">
+              $$|(\alpha + h) - (\beta + h)| = |\alpha - \beta| \implies \frac{\sqrt{D_1}}{|a|} = \frac{\sqrt{D_2}}{|p|} \implies \frac{D_1}{D_2} = \frac{a^2}{p^2}$$
+              <span class="formula-cond"><strong>Conditions:</strong> $a \neq 0,\ p \neq 0,\ h \in \mathbb{R}$ (ratio $\frac{D_1}{D_2} = \frac{a^2}{p^2}$ holds over $\mathbb{C}$ too).</span>
+            </div>
+          </div>
+
+          <div class="concept-box">
+            <h4>Formation of a Quadratic Equation <span class="badge badge-core">[CBSE + JEE Core]</span></h4>
+            <p>If $\alpha$ and $\beta$ are the two roots, the monic quadratic equation is:</p>
+            <div class="formula-display">
+              $$(x - \alpha)(x - \beta) = 0 \implies x^2 - (\alpha + \beta)x + \alpha\beta = 0$$
+              $$x^2 - (\text{Sum of Roots})x + (\text{Product of Roots}) = 0$$
+              <span class="formula-cond"><strong>Conditions:</strong> Monic form (leading coeff. $= 1$); general family is $k[x^2 - (\alpha+\beta)x + \alpha\beta] = 0$ ($k \neq 0$).</span>
+            </div>
+            <p><em>Note:</em> Consecutive integer roots $\alpha, \alpha+1 \implies |\alpha - \beta| = 1 \implies D = a^2$.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 5: HIGHER DEGREE EQUATIONS (VIETA'S FORMULAS) -->
+      <section class="module-section filterable" id="sec-mod5" data-tags="jee">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <h2 class="module-title">Module 5: Higher Degree Equations (Vieta's Relations)</h2>
+            <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+            <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=9287s" target="_blank" class="ts-link">[02:34:47]</a>
+          </div>
+          <label class="mastery-check"><input type="checkbox" class="track-item" data-id="mod-5"> Mastered</label>
+        </div>
+
+        <p>
+          Assign alternating signs starting with <strong>$+$</strong> from the leading term left-to-right: $\overset{+}{a}x^n + \overset{-}{b}x^{n-1} + \overset{+}{c}x^{n-2} + \overset{-}{d}x^{n-3} + \cdots = 0$.
+        </p>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h4>Cubic Equation: $ax^3 + bx^2 + cx + d = 0$</h4>
+            <p>Roots: $\alpha, \beta, \gamma$ (3 relations):</p>
+            <div class="formula-display">
+              $$\sum \alpha = \alpha + \beta + \gamma = -\frac{b}{a}$$
+              $$\sum \alpha\beta = \alpha\beta + \beta\gamma + \gamma\alpha = +\frac{c}{a}$$
+              $$\alpha\beta\gamma = -\frac{d}{a}$$
+              <span class="formula-cond"><strong>Conditions:</strong> $a \neq 0$, $a,b,c,d \in \mathbb{C}$, counting roots with multiplicity.</span>
+            </div>
+          </div>
+
+          <div class="concept-box">
+            <h4>Quartic (Biquadratic): $ax^4 + bx^3 + cx^2 + dx + e = 0$</h4>
+            <p>Roots: $\alpha, \beta, \gamma, \delta$ (4 relations):</p>
+            <div class="formula-display">
+              $$\sum \alpha = -\frac{b}{a}, \qquad \sum \alpha\beta = +\frac{c}{a}$$
+              $$\sum \alpha\beta\gamma = -\frac{d}{a}, \qquad \alpha\beta\gamma\delta = +\frac{e}{a}$$
+              <span class="formula-cond"><strong>Conditions:</strong> $a \neq 0$, $a,b,c,d,e \in \mathbb{C}$; missing powers have coefficient $0$!</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 6: NON-REAL ROOTS & CUBE ROOTS OF UNITY -->
+      <section class="module-section filterable" id="sec-mod6" data-tags="core jee">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <h2 class="module-title">Module 6: Non-Real Roots &amp; Cube Roots of Unity ($\omega$)</h2>
+            <span class="badge badge-core">[CBSE + JEE Core]</span>
+            <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+            <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=12470s" target="_blank" class="ts-link">[03:27:50]</a>
+          </div>
+          <label class="mastery-check"><input type="checkbox" class="track-item" data-id="mod-6"> Mastered</label>
+        </div>
+
+        <div class="concept-box">
+          <h4>Conjugate Root Theorem <span class="badge badge-core">[CBSE + JEE Core]</span></h4>
+          <p>For $ax^2 + bx + c = 0$ with <strong>real coefficients ($a, b, c \in \mathbb{R}$)</strong> and $D &lt; 0$, non-real roots always occur in <strong>complex conjugate pairs</strong>:</p>
+          <div class="formula-display">
+            $$\alpha = p + iq \iff \beta = p - iq \quad (i = \sqrt{-1},\ i^2 = -1)$$
+            <span class="formula-cond"><strong>Strict Conditions:</strong> Complex conjugate pairs require <strong>$a \neq 0$ and $a, b, c \in \mathbb{R}$</strong> (FAILS if any coefficient is non-real!). Similarly, irrational surd roots $p \pm \sqrt{q}$ ($\sqrt{q} \notin \mathbb{Q}$) occur in pairs ONLY when <strong>$a, b, c \in \mathbb{Q}$</strong>.</span>
+          </div>
+        </div>
+
+        <h3 style="margin: 18px 0 10px; font-size: 16.5px;">Cube Roots of Unity ($1^{1/3}$) <span class="badge badge-jee">[JEE Main &amp; Advanced]</span> <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=13077s" target="_blank" class="ts-link">[03:37:57]</a></h3>
+        <p>
+          Solving $x^3 - 1 = 0 \implies (x - 1)(x^2 + x + 1) = 0$ yields three roots: $1, \omega, \omega^2$.
+        </p>
+
+        <div class="formula-display">
+          $$\omega = \frac{-1 + i\sqrt{3}}{2} \qquad \text{and} \qquad \omega^2 = \frac{-1 - i\sqrt{3}}{2} = \overline{\omega}$$
+          $$\textbf{Fundamental Identities:} \quad 1 + \omega + \omega^2 = 0 \qquad \text{and} \qquad \omega^3 = 1$$
+          <span class="formula-cond"><strong>Properties:</strong> $\omega \in \mathbb{C} \setminus \mathbb{R}$, $|\omega| = |\omega^2| = 1$, $\frac{1}{\omega} = \omega^2$, and $\omega^k + \omega^{2k} = 2$ if $3 \mid k$, else $-1$.</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Power Pattern ($n \in \mathbb{Z}$)</th>
+                <th>Simplified Value</th>
+                <th>Quick Recognition Equations</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$\omega^{3n}$</td>
+                <td>$1$</td>
+                <td>Roots of $x^2 + x + 1 = 0$ are $\omega, \omega^2$</td>
+              </tr>
+              <tr>
+                <td>$\omega^{3n+1}$</td>
+                <td>$\omega$</td>
+                <td>Roots of $x^2 - x + 1 = 0$ are $-\omega, -\omega^2$</td>
+              </tr>
+              <tr>
+                <td>$\omega^{3n+2}$</td>
+                <td>$\omega^2$</td>
+                <td>Cube roots of $-1$ ($x^3 = -1$) are $-1, -\omega, -\omega^2$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MODULE 7: NEWTON'S FORMULA -->
+      <section class="module-section filterable" id="sec-mod7" data-tags="jee">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <h2 class="module-title">Module 7: Newton's Formula for Power Sums</h2>
+            <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+            <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=15115s" target="_blank" class="ts-link">[04:11:55]</a>
+          </div>
+          <label class="mastery-check"><input type="checkbox" class="track-item" data-id="mod-7"> Mastered</label>
+        </div>
+
+        <p>
+          Let $\alpha$ and $\beta$ be the roots of $ax^2 + bx + c = 0$ ($a \neq 0$). Define the $n^{\text{th}}$ power sum or difference:
+        </p>
+
+        <div class="formula-display">
+          $$S_n = \alpha^n + \beta^n \qquad \text{or} \qquad T_n = \alpha^n - \beta^n$$
+          <strong>Newton's Recurrence Theorem:</strong> Replace $x^2 \to S_{n+2}$, $x \to S_{n+1}$, and $1 \to S_n$ in the quadratic:
+          $$a S_{n+2} + b S_{n+1} + c S_n = 0 \qquad \text{and} \qquad a T_{n+2} + b T_{n+1} + c T_n = 0$$
+          <span class="formula-cond"><strong>Conditions:</strong> $a \neq 0$, $a,b,c \in \mathbb{C}$, $n \in \mathbb{Z}$; for $n &lt; 0$ (or $n = 0$ with $0^0$), also require $c \neq 0$ so $\alpha, \beta \neq 0$.</span>
+        </div>
+
+        <p>
+          <strong>Derivation Logic:</strong> Since $a\alpha^2 + b\alpha + c = 0$ and $a\beta^2 + b\beta + c = 0$, multiplying the first by $\alpha^n$ and the second by $\beta^n$ gives $a\alpha^{n+2} + b\alpha^{n+1} + c\alpha^n = 0$ and $a\beta^{n+2} + b\beta^{n+1} + c\beta^n = 0$. Adding yields the $S_n$ recurrence; subtracting yields the $T_n$ recurrence.
+        </p>
+      </section>
+
+      <!-- MODULE 8: CONDITION FOR COMMON ROOTS -->
+      <section class="module-section filterable" id="sec-mod8" data-tags="jee">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <h2 class="module-title">Module 8: Condition for Common Roots</h2>
+            <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+            <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=16915s" target="_blank" class="ts-link">[04:41:55]</a>
+          </div>
+          <label class="mastery-check"><input type="checkbox" class="track-item" data-id="mod-8"> Mastered</label>
+        </div>
+
+        <p>Consider two quadratic equations $a_1 x^2 + b_1 x + c_1 = 0$ and $a_2 x^2 + b_2 x + c_2 = 0$ ($a_1, a_2 \neq 0$):</p>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h4>Case I: Both Roots Common <span class="badge badge-jee">[JEE Main &amp; Advanced]</span></h4>
+            <p>The two equations are scalar multiples of each other:</p>
+            <div class="formula-display">
+              $$\frac{a_1}{a_2} = \frac{b_1}{b_2} = \frac{c_1}{c_2}$$
+              <span class="formula-cond"><strong>Conditions:</strong> $a_1, a_2 \neq 0$; ratio form assumes $b_2, c_2 \neq 0$ (if $b_2 = 0$ or $c_2 = 0$, corresponding $b_1 = 0$ or $c_1 = 0$, i.e., $(a_1,b_1,c_1) = \lambda(a_2,b_2,c_2)$).</span>
+            </div>
+            <p><strong>Auto-Trigger:</strong> If $a_i, b_i, c_i \in \mathbb{R}$ and one equation has <strong>non-real roots ($D &lt; 0$)</strong>, having "a common root" automatically forces <strong>both roots to be common</strong> (since complex roots come in conjugate pairs).</p>
+          </div>
+
+          <div class="concept-box">
+            <h4>Case II: Exactly One Common Root ($\alpha$) <span class="badge badge-jee">[JEE Main &amp; Advanced]</span></h4>
+            <p><strong>2-Step Elimination Algorithm (Recommended over memorizing determinants):</strong></p>
+            <div class="formula-display">
+              $$\alpha = -\frac{c_1 a_2 - c_2 a_1}{b_1 a_2 - b_2 a_1} \qquad \text{and} \qquad (c_1 a_2 - c_2 a_1)^2 = (b_1 c_2 - b_2 c_1)(a_1 b_2 - a_2 b_1)$$
+              <span class="formula-cond"><strong>Steps &amp; Guard:</strong> Equalize $x^2$ coefficients ($a_2 E_1 - a_1 E_2 = 0$) to find $\alpha$, then plug $x = \alpha$ back into either equation. Requires $a_1 b_2 - a_2 b_1 \neq 0$; always verify the second root is not also common!</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 9: GRAPHS & SIGN OF QUADRATIC EXPRESSION -->
+      <section class="module-section filterable" id="sec-mod9" data-tags="jee">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <h2 class="module-title">Module 9: Graphs, Vertex, Range &amp; Sign of Quadratic</h2>
+            <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+            <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=18621s" target="_blank" class="ts-link">[05:10:21]</a>
+          </div>
+          <label class="mastery-check"><input type="checkbox" class="track-item" data-id="mod-9"> Mastered</label>
+        </div>
+
+        <p>For the parabola $y = f(x) = ax^2 + bx + c$ ($a \neq 0$):</p>
+        <div class="formula-display">
+          $$\text{Vertex: } V = \left(-\frac{b}{2a},\ -\frac{D}{4a}\right) \qquad \text{y-intercept: } (0, c) \qquad \text{x-intercepts: } (\alpha, 0), (\beta, 0) \text{ if } D \ge 0$$
+          $$\text{Range: } y \in \left[-\frac{D}{4a}, \infty\right) \text{ if } a > 0 \qquad \text{and} \qquad y \in \left(-\infty, -\frac{D}{4a}\right] \text{ if } a < 0$$
+          <span class="formula-cond"><strong>Conditions:</strong> $a, b, c \in \mathbb{R}$, $a \neq 0$, unrestricted domain $x \in \mathbb{R}$.</span>
+        </div>
+
+        <!-- 6 Parabolic Cases Visual SVG Grid -->
+        <div class="graph-grid">
+          <div class="graph-card">
+            <svg viewBox="0 0 220 120">
+              <line x1="10" y1="75" x2="210" y2="75" stroke="#94a3b8" stroke-width="1.5"/>
+              <path d="M 45 15 Q 110 135 175 15" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+              <circle cx="71" cy="75" r="3.5" fill="#dc2626"/>
+              <circle cx="149" cy="75" r="3.5" fill="#dc2626"/>
+            </svg>
+            <div class="graph-caption">1. $a > 0,\ D > 0$</div>
+            <div class="graph-sub">Opens up; 2 distinct real roots</div>
+          </div>
+
+          <div class="graph-card">
+            <svg viewBox="0 0 220 120">
+              <line x1="10" y1="85" x2="210" y2="85" stroke="#94a3b8" stroke-width="1.5"/>
+              <path d="M 45 15 Q 110 155 175 15" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+              <circle cx="110" cy="85" r="3.5" fill="#dc2626"/>
+            </svg>
+            <div class="graph-caption">2. $a > 0,\ D = 0$</div>
+            <div class="graph-sub">Opens up; touches x-axis ($\alpha=\beta$)</div>
+          </div>
+
+          <div class="graph-card graph-card-blue">
+            <svg viewBox="0 0 220 120">
+              <line x1="10" y1="95" x2="210" y2="95" stroke="#94a3b8" stroke-width="1.5"/>
+              <path d="M 45 15 Q 110 125 175 15" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+            </svg>
+            <div class="graph-caption">3. $a > 0,\ D < 0$</div>
+            <div class="graph-sub">$ax^2+bx+c > 0 \ \forall x \in \mathbb{R}$</div>
+          </div>
+
+          <div class="graph-card">
+            <svg viewBox="0 0 220 120">
+              <line x1="10" y1="45" x2="210" y2="45" stroke="#94a3b8" stroke-width="1.5"/>
+              <path d="M 45 105 Q 110 -15 175 105" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+              <circle cx="71" cy="45" r="3.5" fill="#dc2626"/>
+              <circle cx="149" cy="45" r="3.5" fill="#dc2626"/>
+            </svg>
+            <div class="graph-caption">4. $a < 0,\ D > 0$</div>
+            <div class="graph-sub">Opens down; 2 distinct real roots</div>
+          </div>
+
+          <div class="graph-card">
+            <svg viewBox="0 0 220 120">
+              <line x1="10" y1="35" x2="210" y2="35" stroke="#94a3b8" stroke-width="1.5"/>
+              <path d="M 45 105 Q 110 -35 175 105" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+              <circle cx="110" cy="35" r="3.5" fill="#dc2626"/>
+            </svg>
+            <div class="graph-caption">5. $a < 0,\ D = 0$</div>
+            <div class="graph-sub">Opens down; touches x-axis ($\alpha=\beta$)</div>
+          </div>
+
+          <div class="graph-card graph-card-purple">
+            <svg viewBox="0 0 220 120">
+              <line x1="10" y1="25" x2="210" y2="25" stroke="#94a3b8" stroke-width="1.5"/>
+              <path d="M 45 105 Q 110 -5 175 105" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+            </svg>
+            <div class="graph-caption">6. $a < 0,\ D < 0$</div>
+            <div class="graph-sub">$ax^2+bx+c < 0 \ \forall x \in \mathbb{R}$</div>
+          </div>
+        </div>
+
+        <div class="formula-display">
+          <strong>Sign Definiteness Conditions:</strong>
+          $$ax^2 + bx + c > 0 \ \forall x \in \mathbb{R} \iff (a > 0 \ \text{and} \ D < 0) \ \text{OR} \ (a = b = 0,\ c > 0)$$
+          $$ax^2 + bx + c < 0 \ \forall x \in \mathbb{R} \iff (a < 0 \ \text{and} \ D < 0) \ \text{OR} \ (a = b = 0,\ c < 0)$$
+          <span class="formula-cond"><strong>Conditions &amp; Boundary Guard:</strong> $a, b, c \in \mathbb{R}$. Use $D \le 0$ for non-strict ($\ge 0$ or $\le 0$). Never forget to test $a = 0$ (which requires $b = 0$ and $c &gt; 0$ or $c &lt; 0$)!</span>
+        </div>
+      </section>
+
+      <!-- MODULE 10: LOCATION OF ROOTS -->
+      <section class="module-section filterable" id="sec-mod10" data-tags="jee">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <h2 class="module-title">Module 10: Location of Roots (6 Standard Cases)</h2>
+            <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+            <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=20701s" target="_blank" class="ts-link">[05:45:01]</a>
+          </div>
+          <label class="mastery-check"><input type="checkbox" class="track-item" data-id="mod-10"> Mastered</label>
+        </div>
+
+        <p>
+          Let $f(x) = ax^2 + bx + c = 0$ ($a \neq 0$) have real roots $\alpha \le \beta$, and let $k, d, e$ ($d &lt; e$) be fixed real numbers. Always take the <strong>intersection (AND)</strong> of all conditions within a case:
+        </p>
+
+        <div class="formula-display">
+          <strong>Universal Multiplier Rule:</strong> Always multiply $f(k)$ by leading coefficient $a$: check <strong>$a \cdot f(k) &gt; 0$</strong> (outside roots) or <strong>$a \cdot f(k) &lt; 0$</strong> (between roots).
+          <span class="formula-cond"><strong>Conditions:</strong> $a, b, c, k, d, e \in \mathbb{R}$ with $a \neq 0$ and $d &lt; e$. Test $a = 0$ parameter boundary separately!</span>
+        </div>
+
+        <!-- Location of Roots Visual Cheat Grid (4 Core Configurations) -->
+        <div class="graph-grid">
+          <div class="graph-card">
+            <svg viewBox="0 0 240 140" role="img" aria-label="Location of roots: k outside both roots">
+              <line x1="12" y1="84" x2="228" y2="84" stroke="#94a3b8" stroke-width="1.5"/>
+              <path d="M 50 18 Q 140 202 230 18" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+              <line x1="68" y1="51" x2="68" y2="84" stroke="#047857" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <line x1="140" y1="84" x2="140" y2="110" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3 3"/>
+              <circle cx="68" cy="51" r="3.5" fill="#047857"/>
+              <circle cx="92" cy="84" r="3.5" fill="#dc2626"/>
+              <circle cx="188" cy="84" r="3.5" fill="#dc2626"/>
+              <circle cx="140" cy="110" r="3" fill="#2563eb"/>
+              <text x="41" y="53" font-size="11" font-weight="600" fill="#047857">f(k)</text>
+              <text x="65" y="97" font-size="11" font-weight="700" fill="#047857">k</text>
+              <text x="89" y="97" font-size="11" font-weight="600" fill="#dc2626">α</text>
+              <text x="125" y="77" font-size="10.5" font-weight="600" fill="#475569">-b/2a</text>
+              <text x="184" y="97" font-size="11" font-weight="600" fill="#dc2626">β</text>
+              <text x="120" y="132" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">D ≥ 0, a·f(k) &gt; 0, -b/2a &gt; k</text>
+            </svg>
+            <div class="graph-caption">1. $k$ Outside Roots ($k &lt; \alpha \le \beta$)</div>
+            <div class="graph-sub">Flip vertex sign to $-\frac{b}{2a} &lt; k$ for $\alpha \le \beta &lt; k$</div>
+          </div>
+
+          <div class="graph-card">
+            <svg viewBox="0 0 240 140" role="img" aria-label="Location of roots: k between roots">
+              <line x1="12" y1="66" x2="228" y2="66" stroke="#94a3b8" stroke-width="1.5"/>
+              <path d="M 40 16 Q 120 200 200 16" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+              <line x1="96" y1="66" x2="96" y2="100" stroke="#be123c" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <circle cx="66" cy="66" r="3.5" fill="#dc2626"/>
+              <circle cx="96" cy="100" r="3.5" fill="#be123c"/>
+              <circle cx="174" cy="66" r="3.5" fill="#dc2626"/>
+              <text x="58" y="80" font-size="11" font-weight="600" fill="#dc2626">α</text>
+              <text x="92" y="59" font-size="11" font-weight="700" fill="#be123c">k</text>
+              <text x="174" y="80" font-size="11" font-weight="600" fill="#dc2626">β</text>
+              <text x="68" y="112" font-size="11" font-weight="600" fill="#be123c">f(k)</text>
+              <text x="120" y="132" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">a·f(k) &lt; 0  (auto D &gt; 0)</text>
+            </svg>
+            <div class="graph-caption">2. $k$ Between Roots ($\alpha &lt; k &lt; \beta$)</div>
+            <div class="graph-sub">Single condition; no $D$ or vertex check needed</div>
+          </div>
+
+          <div class="graph-card">
+            <svg viewBox="0 0 240 140" role="img" aria-label="Location of roots: both roots inside (k1, k2)">
+              <line x1="12" y1="82" x2="228" y2="82" stroke="#94a3b8" stroke-width="1.5"/>
+              <path d="M 40 16 Q 120 198 200 16" fill="none" stroke="#7c3aed" stroke-width="2.4"/>
+              <line x1="56" y1="52" x2="56" y2="82" stroke="#047857" stroke-width="1.4" stroke-dasharray="3 3"/>
+              <line x1="184" y1="52" x2="184" y2="82" stroke="#047857" stroke-width="1.4" stroke-dasharray="3 3"/>
+              <line x1="120" y1="82" x2="120" y2="107" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3 3"/>
+              <circle cx="56" cy="52" r="3.3" fill="#047857"/>
+              <circle cx="184" cy="52" r="3.3" fill="#047857"/>
+              <circle cx="78" cy="82" r="3.5" fill="#dc2626"/>
+              <circle cx="162" cy="82" r="3.5" fill="#dc2626"/>
+              <text x="48" y="96" font-size="10.5" font-weight="700" fill="#047857">k₁</text>
+              <text x="74" y="96" font-size="11" font-weight="600" fill="#dc2626">α</text>
+              <text x="106" y="75" font-size="10" font-weight="600" fill="#475569">-b/2a</text>
+              <text x="158" y="96" font-size="11" font-weight="600" fill="#dc2626">β</text>
+              <text x="180" y="96" font-size="10.5" font-weight="700" fill="#047857">k₂</text>
+              <text x="120" y="132" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">D ≥ 0, k₁ &lt; -b/2a &lt; k₂, af(k₁),af(k₂) &gt; 0</text>
+            </svg>
+            <div class="graph-caption">3. Both Roots in $(k_1, k_2)$</div>
+            <div class="graph-sub">4 simultaneous AND conditions required</div>
+          </div>
+
+          <div class="graph-card">
+            <svg viewBox="0 0 240 140" role="img" aria-label="Location of roots: exactly one root in (k1, k2)">
+              <line x1="12" y1="74" x2="228" y2="74" stroke="#94a3b8" stroke-width="1.5"/>
+              <path d="M 36 18 Q 126 198 216 18" fill="none" stroke="#7c3aed" stroke-width="2.4"/>
+              <line x1="54" y1="50" x2="54" y2="74" stroke="#047857" stroke-width="1.4" stroke-dasharray="3 3"/>
+              <line x1="108" y1="74" x2="108" y2="104" stroke="#be123c" stroke-width="1.4" stroke-dasharray="3 3"/>
+              <circle cx="54" cy="50" r="3.3" fill="#047857"/>
+              <circle cx="108" cy="104" r="3.3" fill="#be123c"/>
+              <circle cx="71" cy="74" r="3.5" fill="#dc2626"/>
+              <circle cx="181" cy="74" r="3.5" fill="#dc2626"/>
+              <text x="46" y="88" font-size="10.5" font-weight="700" fill="#047857">k₁</text>
+              <text x="68" y="88" font-size="11" font-weight="600" fill="#dc2626">α</text>
+              <text x="103" y="67" font-size="10.5" font-weight="700" fill="#be123c">k₂</text>
+              <text x="178" y="88" font-size="11" font-weight="600" fill="#dc2626">β</text>
+              <text x="120" y="132" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">f(k₁)·f(k₂) &lt; 0 (+ check f=0)</text>
+            </svg>
+            <div class="graph-caption">4. Exactly One Root in $(k_1, k_2)$</div>
+            <div class="graph-sub">Opposite signs at endpoints; verify boundary $= 0$</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Case</th>
+                <th>Geometric Condition on Roots</th>
+                <th>Necessary &amp; Sufficient Algebraic Conditions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Case 1</strong></td>
+                <td>Both roots greater than $k$<br>($k &lt; \alpha \le \beta$)</td>
+                <td>(i) $D \ge 0$ &nbsp;&nbsp;(ii) $-\frac{b}{2a} > k$ &nbsp;&nbsp;(iii) $a \cdot f(k) > 0$</td>
+              </tr>
+              <tr>
+                <td><strong>Case 2</strong></td>
+                <td>Both roots less than $k$<br>($\alpha \le \beta &lt; k$)</td>
+                <td>(i) $D \ge 0$ &nbsp;&nbsp;(ii) $-\frac{b}{2a} < k$ &nbsp;&nbsp;(iii) $a \cdot f(k) > 0$</td>
+              </tr>
+              <tr>
+                <td><strong>Case 3</strong></td>
+                <td>$d$ lies between the roots<br>($\alpha &lt; d &lt; \beta$)</td>
+                <td>(i) $a \cdot f(d) < 0$ &nbsp;<em>(Automatically ensures $D > 0$)</em></td>
+              </tr>
+              <tr>
+                <td><strong>Case 4</strong></td>
+                <td>Exactly one root lies in $(d, e)$</td>
+                <td>(i) $f(d) \cdot f(e) < 0$ &nbsp;<em>(Check boundary $f(d)=0$ or $f(e)=0$ separately)</em></td>
+              </tr>
+              <tr>
+                <td><strong>Case 5</strong></td>
+                <td>Both roots lie inside $(d, e)$<br>($d &lt; \alpha \le \beta &lt; e$)</td>
+                <td>(i) $D \ge 0$ &nbsp;&nbsp;(ii) $d < -\frac{b}{2a} < e$ &nbsp;&nbsp;(iii) $a \cdot f(d) > 0$ &nbsp;&nbsp;(iv) $a \cdot f(e) > 0$</td>
+              </tr>
+              <tr>
+                <td><strong>Case 6</strong></td>
+                <td>One root $&lt; d$ and other root $&gt; e$<br>($\alpha &lt; d &lt; e &lt; \beta$)</td>
+                <td>(i) $a \cdot f(d) < 0$ &nbsp;&nbsp;(ii) $a \cdot f(e) < 0$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MODULE 11: EXAM TRAPS & SHORTCUT TRICKS -->
+      <section class="module-section filterable" id="sec-traps" data-tags="core jee">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <h2 class="module-title">Module 11: High-Yield Exam Traps, Comparisons &amp; Shortcut Tricks</h2>
+            <span class="badge badge-core">[CBSE + JEE Core]</span>
+            <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+          </div>
+          <label class="mastery-check"><input type="checkbox" class="track-item" data-id="mod-11"> Mastered</label>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Regime</th>
+                <th>Exact Condition</th>
+                <th>Geometric / Graph Picture</th>
+                <th>Key Exam Trap / Guard</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Exactly 2 Distinct Real Roots</strong></td>
+                <td>$a \neq 0,\ a,b,c \in \mathbb{R},\ D &gt; 0$</td>
+                <td>Parabola crosses x-axis at 2 distinct points ($\alpha \neq \beta$)</td>
+                <td>Never forget $a \neq 0$; if $a$ has a parameter, $a=0$ gives $\le 1$ root.</td>
+              </tr>
+              <tr>
+                <td><strong>Equal Real Roots</strong></td>
+                <td>$a \neq 0,\ a,b,c \in \mathbb{R},\ D = 0$</td>
+                <td>Parabola is tangent to x-axis at vertex $(-\frac{b}{2a}, 0)$</td>
+                <td>Counts as 1 distinct value ($\alpha = \beta$) with multiplicity 2.</td>
+              </tr>
+              <tr>
+                <td><strong>Non-Real Complex Roots</strong></td>
+                <td>$a \neq 0,\ a,b,c \in \mathbb{R},\ D &lt; 0$</td>
+                <td>Parabola never meets x-axis (strictly $&gt;0$ or $&lt;0 \ \forall x \in \mathbb{R}$)</td>
+                <td>Conjugate pair $p \pm iq$ FAILS if $a,b,c \notin \mathbb{R}$!</td>
+              </tr>
+              <tr>
+                <td><strong>Identity ($a=b=c=0$)</strong></td>
+                <td>$a = 0,\ b = 0,\ c = 0$ (or $&gt;2$ distinct roots)</td>
+                <td>Coincides with entire x-axis ($y \equiv 0$)</td>
+                <td>Must take intersection of $a=0,\ b=0,\ c=0$ simultaneously.</td>
+              </tr>
+              <tr>
+                <td><strong>Exactly 1 Common Root</strong></td>
+                <td>$(c_1a_2-c_2a_1)^2 = (b_1c_2-b_2c_1)(a_1b_2-a_2b_1)$, $a_1b_2-a_2b_1 \neq 0$</td>
+                <td>Two parabolas share 1 x-intercept $\alpha$ (non-proportional)</td>
+                <td>Plug $\alpha$ back &amp; verify the 2nd roots differ; watch $D &lt; 0$ auto-trigger.</td>
+              </tr>
+              <tr>
+                <td><strong>Both Roots Common</strong></td>
+                <td>$\frac{a_1}{a_2} = \frac{b_1}{b_2} = \frac{c_1}{c_2}$ ($a_i \neq 0$)</td>
+                <td>Two equations have identical root sets ($\alpha, \beta$ same)</td>
+                <td>Triggered automatically if $a_i,b_i,c_i \in \mathbb{R}$, $D &lt; 0$ &amp; 1 root is shared.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-trap">
+          <div class="callout-title">TRAP 1: Cancelling Variable Factors Without Equating to Zero [00:51:41]</div>
+          <p>
+            When cancelling a common factor like $\sqrt{x-3}$ from both sides of an equation, <strong>never discard it silently</strong>. Setting $\sqrt{x-3} = 0 \implies x = 3$ gives $0 = 0$, which is a valid root! Losing this root is one of the commonest mistakes in JEE Main integer questions.
+          </p>
+        </div>
+
+        <div class="callout callout-trap">
+          <div class="callout-title">TRAP 2: Extraneous Roots After Squaring Both Sides (SBS) [00:55:53]</div>
+          <p>
+            Squaring both sides raises the degree of the equation and introduces <strong>fake/extraneous roots</strong> (e.g., $\sqrt{A} = B \implies A = B^2$ ignores the sign condition $B \ge 0$). Always substitute obtained values back into the <strong>pre-squared equation</strong> (see Q5 &amp; Q11).
+          </p>
+        </div>
+
+        <div class="callout callout-trick">
+          <div class="callout-title">TRICK 3: Instant Rejection via $x + \frac{1}{x}$ &amp; $e^x$ Range Bounds [01:09:43]</div>
+          <ul>
+            <li>For real $x \neq 0$, $t = x + \frac{1}{x}$ can <strong>never</strong> lie in $(-2, 2)$. If your quadratic in $t$ gives $t = 1$ or $t = -1/3$, declare <strong>0 real solutions</strong> immediately without taking LCM.</li>
+            <li>For $y = e^x$, always enforce $y > 0$. Thus $y + \frac{1}{y} \ge 2$ strictly (reject any negative root $y + \frac{1}{y} = -10$).</li>
+          </ul>
+        </div>
+
+        <div class="callout callout-trap">
+          <div class="callout-title">TRAP 4: Conjugate Root Theorem Fails for Non-Real Coefficients [03:32:45]</div>
+          <p>
+            $p + iq$ and $p - iq$ occur in pairs <strong>only when $a, b, c \in \mathbb{R}$</strong>. In $x^2 - 3ix - 2 = 0$, the roots are $2i$ and $i$ (not conjugates!). Also watch out for disguised $\omega$: $\frac{1 + i\sqrt{3}}{2} = -\omega^2$ and $\frac{1 - i\sqrt{3}}{2} = -\omega$.
+          </p>
+        </div>
+
+        <div class="callout callout-trick">
+          <div class="callout-title">TRICK 5: Leading Coefficient $a$ in Location of Roots &amp; Counting $\sum_{k=0}^{100}$ [03:53:15]</div>
+          <ul>
+            <li>In $\sum_{k=0}^{100} \alpha^{3k}$, there are <strong>$101$ terms</strong> (not $100$), so summing $1$ gives $101$.</li>
+            <li>In Location of Roots, whenever the leading coefficient $a$ contains a parameter (e.g., $(k-5)x^2 + \dots = 0$), always write <strong>$a \cdot f(k) > 0$</strong> (or $&lt; 0$), never just $f(k) > 0$.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- MODULE 12: ALL LECTURE QUESTIONS, EXAMPLES & PYQs -->
+      <section class="module-section" id="sec-pyqs">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <h2 class="module-title">Module 12: Complete Compendium of All 27 Lecture Questions, PYQs &amp; HW</h2>
+            <span class="badge badge-exam">27 Solved Problems</span>
+          </div>
+        </div>
+
+        <!-- Q1 -->
+        <div class="question-card q-card filterable" id="q-1" data-qid="q-1" data-tags="core pyq" data-q="true">
+          <div class="q-top-bar">
+            <div class="q-tags">
+              <span class="q-number">Q01</span>
+              <span class="badge badge-core">[CBSE + JEE Core]</span>
+              <span class="badge badge-exam">Class Illustration</span>
+              <span class="badge badge-trick">Concept: Quadratic Identity ($a=b=c=0$)</span>
+            </div>
+            <div class="q-actions">
+              <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=1378s" target="_blank" class="ts-link">[00:22:58]</a>
+              <button type="button" class="flag-btn" data-qid="q-1" aria-pressed="false" title="Flag for re-attempt">🚩 Flag</button>
+              <label class="mastery-check"><input type="checkbox" class="track-item" data-id="q-1"> Solved</label>
+            </div>
+          </div>
+          <div class="q-statement">
+            Find the value of $\lambda$ for which $(\lambda^2 - 3\lambda + 2)x^2 + (\lambda^2 - 5\lambda + 6)x + (\lambda^2 - 4) = 0$ is an identity in $x$.
+          </div>
+          <div class="q-options">
+            <div class="q-opt">(A) $1$</div>
+            <div class="q-opt">(B) $2$</div>
+            <div class="q-opt">(C) $3$</div>
+            <div class="q-opt">(D) $-2$</div>
+          </div>
+          <details class="solution-details">
+            <summary>View Step-by-Step Solution</summary>
+            <div class="solution-body">
+              For a quadratic $Ax^2 + Bx + C = 0$ to be an identity in $x$, all three coefficients must vanish simultaneously ($A = 0 \text{ AND } B = 0 \text{ AND } C = 0$):
+              <ol>
+                <li>$\lambda^2 - 3\lambda + 2 = 0 \implies (\lambda - 1)(\lambda - 2) = 0 \implies \lambda \in \{1, 2\}$</li>
+                <li>$\lambda^2 - 5\lambda + 6 = 0 \implies (\lambda - 2)(\lambda - 3) = 0 \implies \lambda \in \{2, 3\}$</li>
+                <li>$\lambda^2 - 4 = 0 \implies (\lambda - 2)(\lambda + 2) = 0 \implies \lambda \in \{2, -2\}$</li>
+              </ol>
+              Taking the intersection of all three sets: $\{1, 2\} \cap \{2, 3\} \cap \{2, -2\} = \{2\}$.
+              <br><div class="final-ans-box final-ans">Final Answer: (B) $\lambda = 2$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q2 -->
+        <div class="question-card q-card filterable" id="q-2" data-qid="q-2" data-tags="jee pyq" data-q="true">
+          <div class="q-top-bar">
+            <div class="q-tags">
+              <span class="q-number">Q02</span>
+              <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+              <span class="badge badge-exam">JEE Main PYQ</span>
+              <span class="badge badge-trick">Concept: Multivariate Identity + Vector Dot/Cross</span>
+            </div>
+            <div class="q-actions">
+              <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=1556s" target="_blank" class="ts-link">[00:25:56]</a>
+              <button type="button" class="flag-btn" data-qid="q-2" aria-pressed="false" title="Flag for re-attempt">🚩 Flag</button>
+              <label class="mastery-check"><input type="checkbox" class="track-item" data-id="q-2"> Solved</label>
+            </div>
+          </div>
+          <div class="q-statement">
+            A vector $\vec{a}$ has magnitude $|\vec{a}| = 9$. Let a vector $\vec{b}$ be such that for every $(x, y) \in \mathbb{R}^2 \setminus \{(0,0)\}$, the vector $(x\vec{a} + y\vec{b})$ is perpendicular to $(6y\vec{a} - 18x\vec{b})$. Find $|\vec{a} \times \vec{b}|$.
+          </div>
+          <details class="solution-details">
+            <summary>View Step-by-Step Solution</summary>
+            <div class="solution-body">
+              Since $(x\vec{a} + y\vec{b}) \perp (6y\vec{a} - 18x\vec{b})$, their dot product is zero for all $x, y$:
+              $$(x\vec{a} + y\vec{b}) \cdot (6y\vec{a} - 18x\vec{b}) = 0$$
+              Expanding using $\vec{a}\cdot\vec{b} = \vec{b}\cdot\vec{a}$:
+              $$6xy(\vec{a}\cdot\vec{a}) - 18x^2(\vec{a}\cdot\vec{b}) + 6y^2(\vec{a}\cdot\vec{b}) - 18xy(\vec{b}\cdot\vec{b}) = 0$$
+              $$6xy\left(|\vec{a}|^2 - 3|\vec{b}|^2\right) + 6(\vec{a}\cdot\vec{b})(y^2 - 3x^2) = 0$$
+              Because this holds as an identity $\forall x, y \in \mathbb{R}$, the coefficients of $xy$ and $(y^2 - 3x^2)$ must both vanish:
+              <ol>
+                <li>$|\vec{a}|^2 - 3|\vec{b}|^2 = 0 \implies 9^2 = 3|\vec{b}|^2 \implies |\vec{b}|^2 = 27 \implies |\vec{b}| = 3\sqrt{3}$</li>
+                <li>$\vec{a}\cdot\vec{b} = 0 \implies \vec{a} \perp \vec{b} \implies \theta = 90^\circ$</li>
+              </ol>
+              Therefore, $|\vec{a} \times \vec{b}| = |\vec{a}||\vec{b}|\sin 90^\circ = 9 \times 3\sqrt{3} \times 1 = 27\sqrt{3}$.
+              <br><div class="final-ans-box final-ans">Final Answer: $27\sqrt{3}$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q3 -->
+        <div class="question-card q-card filterable" id="q-3" data-qid="q-3" data-tags="core pyq" data-q="true">
+          <div class="q-top-bar">
+            <div class="q-tags">
+              <span class="q-number">Q03</span>
+              <span class="badge badge-core">[CBSE + JEE Core]</span>
+              <span class="badge badge-exam">Classic JEE Trap</span>
+              <span class="badge badge-trick">Concept: Sum of Squares = 0 ($\implies$ Intersection)</span>
+            </div>
+            <div class="q-actions">
+              <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=1943s" target="_blank" class="ts-link">[00:32:23]</a>
+              <button type="button" class="flag-btn" data-qid="q-3" aria-pressed="false" title="Flag for re-attempt">🚩 Flag</button>
+              <label class="mastery-check"><input type="checkbox" class="track-item" data-id="q-3"> Solved</label>
+            </div>
+          </div>
+          <div class="q-statement">
+            Find the number of real solutions of the equation $(x - 1)^2 + (x - 2)^2 + (x - 3)^2 = 0$.
+          </div>
+          <details class="solution-details">
+            <summary>View Step-by-Step Solution</summary>
+            <div class="solution-body">
+              For $x \in \mathbb{R}$, each square is non-negative: $(x-1)^2 \ge 0$, $(x-2)^2 \ge 0$, $(x-3)^2 \ge 0$.<br>
+              Their sum equals $0$ if and only if each term vanishes <strong>simultaneously</strong>:
+              $$(x - 1 = 0) \quad \text{AND} \quad (x - 2 = 0) \quad \text{AND} \quad (x - 3 = 0)$$
+              This requires $x = 1$, $x = 2$, and $x = 3$ at the same time, which is impossible (empty intersection).
+              <br><div class="final-ans-box final-ans">Final Answer: $0$ real solutions (No solution)</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q4 -->
+        <div class="question-card q-card filterable" id="q-4" data-qid="q-4" data-tags="jee pyq" data-q="true">
+          <div class="q-top-bar">
+            <div class="q-tags">
+              <span class="q-number">Q04</span>
+              <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+              <span class="badge badge-exam">JEE Main 2022</span>
+              <span class="badge badge-trick">Concept: Completing Two Perfect Squares</span>
+            </div>
+            <div class="q-actions">
+              <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=2163s" target="_blank" class="ts-link">[00:36:03]</a>
+              <button type="button" class="flag-btn" data-qid="q-4" aria-pressed="false" title="Flag for re-attempt">🚩 Flag</button>
+              <label class="mastery-check"><input type="checkbox" class="track-item" data-id="q-4"> Solved</label>
+            </div>
+          </div>
+          <div class="q-statement">
+            For some $p, q, r \in \mathbb{R}$ (not all having the same sign), one of the roots of the equation $(p^2 + q^2)x^2 - 2q(p + r)x + (q^2 + r^2) = 0$ is also a root of the equation $x^2 + 2x - 8 = 0$. Find the value of $\frac{q^2 + r^2}{p^2}$.
+          </div>
+          <details class="solution-details">
+            <summary>View Step-by-Step Solution</summary>
+            <div class="solution-body">
+              <strong>Step 1:</strong> Factor the second equation: $x^2 + 2x - 8 = 0 \implies (x + 4)(x - 2) = 0 \implies x \in \{2, -4\}$.<br>
+              <strong>Step 2:</strong> Expand and regroup the first equation into perfect squares:
+              $$(p^2 x^2 - 2pqx + q^2) + (q^2 x^2 - 2qrx + r^2) = 0 \implies (px - q)^2 + (qx - r)^2 = 0$$
+              Since $p, q, r, x \in \mathbb{R}$, both squares must vanish simultaneously:
+              $$px - q = 0 \quad \text{AND} \quad qx - r = 0 \implies x = \frac{q}{p} = \frac{r}{q}$$
+              <strong>Step 3:</strong> Check the two candidates for the common root $x$:
+              <ul>
+                <li>If $x = 2 \implies \frac{q}{p} = 2$ and $\frac{r}{q} = 2 \implies p, q, r$ all share the same sign (rejected by problem condition).</li>
+                <li>If $x = -4 \implies \frac{q}{p} = -4$ and $\frac{r}{q} = -4 \implies q = -4p$ and $r = -4q = 16p$ (alternating signs — valid!).</li>
+              </ul>
+              <strong>Step 4:</strong> Compute the target ratio:
+              $$\frac{q^2 + r^2}{p^2} = \left(\frac{q}{p}\right)^2 + \left(\frac{r}{p}\right)^2 = (-4)^2 + (16)^2 = 16 + 256 = 272$$
+              <br><div class="final-ans-box final-ans">Final Answer: $272$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q5 -->
+        <div class="question-card q-card filterable" id="q-5" data-qid="q-5" data-tags="jee pyq" data-q="true">
+          <div class="q-top-bar">
+            <div class="q-tags">
+              <span class="q-number">Q05</span>
+              <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+              <span class="badge badge-exam">JEE Main PYQ</span>
+              <span class="badge badge-trick">Concept: Common Radical Cancellation + SBS Check</span>
+            </div>
+            <div class="q-actions">
+              <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=2996s" target="_blank" class="ts-link">[00:49:56]</a>
+              <button type="button" class="flag-btn" data-qid="q-5" aria-pressed="false" title="Flag for re-attempt">🚩 Flag</button>
+              <label class="mastery-check"><input type="checkbox" class="track-item" data-id="q-5"> Solved</label>
+            </div>
+          </div>
+          <div class="q-statement">
+            Find the number of real roots of the equation:
+            $$\sqrt{x^2 - 4x + 3} + \sqrt{x^2 - 9} = \sqrt{4x^2 - 14x + 6}$$
+          </div>
+          <div class="q-options">
+            <div class="q-opt">(A) $0$</div>
+            <div class="q-opt">(B) $1$</div>
+            <div class="q-opt">(C) $2$</div>
+            <div class="q-opt">(D) $3$</div>
+          </div>
+          <details class="solution-details">
+            <summary>View Step-by-Step Solution</summary>
+            <div class="solution-body">
+              <strong>Step 1:</strong> Factor each quadratic inside the radicals:
+              $$\sqrt{(x-3)(x-1)} + \sqrt{(x-3)(x+3)} = \sqrt{(x-3)(4x-2)}$$
+              <strong>Step 2:</strong> Notice $\sqrt{x-3}$ is a common factor across all three terms. Setting $\sqrt{x-3} = 0 \implies \mathbf{x = 3}$ gives $0 + 0 = 0$ (valid root #1).<br>
+              <strong>Step 3:</strong> For $x &gt; 3$, cancel $\sqrt{x-3}$ and square both sides (SBS):
+              $$\sqrt{x-1} + \sqrt{x+3} = \sqrt{4x-2}$$
+              $$(x - 1) + (x + 3) + 2\sqrt{(x-1)(x+3)} = 4x - 2 \implies 2\sqrt{x^2 + 2x - 3} = 2x - 4$$
+              $$\sqrt{x^2 + 2x - 3} = x - 2$$
+              Squaring again: $x^2 + 2x - 3 = x^2 - 4x + 4 \implies 6x = 7 \implies x = \frac{7}{6}$.<br>
+              <strong>Step 4 (Extraneous Check):</strong> At $x = \frac{7}{6}$, the RHS $x - 2 = -\frac{5}{6} &lt; 0$, whereas $\sqrt{x^2+2x-3} \ge 0$ (also $x = 7/6 &lt; 3$ lies outside the real domain of $\sqrt{x-3}$). Hence $x = 7/6$ is rejected.
+              <br><div class="final-ans-box final-ans">Final Answer: (B) $1$ real solution ($x = 3$)</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q6 -->
+        <div class="question-card q-card filterable" id="q-6" data-qid="q-6" data-tags="jee pyq" data-q="true">
+          <div class="q-top-bar">
+            <div class="q-tags">
+              <span class="q-number">Q06</span>
+              <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+              <span class="badge badge-exam">JEE Main 2023</span>
+              <span class="badge badge-trick">Concept: Conjugate Irrational Substitution ($t + 1/t$)</span>
+            </div>
+            <div class="q-actions">
+              <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=3566s" target="_blank" class="ts-link">[00:59:26]</a>
+              <button type="button" class="flag-btn" data-qid="q-6" aria-pressed="false" title="Flag for re-attempt">🚩 Flag</button>
+              <label class="mastery-check"><input type="checkbox" class="track-item" data-id="q-6"> Solved</label>
+            </div>
+          </div>
+          <div class="q-statement">
+            Let $S = \left\{ x \in \mathbb{R} : (\sqrt{3} + \sqrt{2})^{x^2 - 4} + (\sqrt{3} - \sqrt{2})^{x^2 - 4} = 10 \right\}$. Then $n(S)$ is equal to:
+          </div>
+          <div class="q-options">
+            <div class="q-opt">(A) $2$</div>
+            <div class="q-opt">(B) $4$</div>
+            <div class="q-opt">(C) $0$</div>
+            <div class="q-opt">(D) $6$</div>
+          </div>
+          <details class="solution-details">
+            <summary>View Step-by-Step Solution</summary>
+            <div class="solution-body">
+              Since $(\sqrt{3}+\sqrt{2})(\sqrt{3}-\sqrt{2}) = 1$, let $t = (\sqrt{3}+\sqrt{2})^{x^2-4} &gt; 0$. Then $(\sqrt{3}-\sqrt{2})^{x^2-4} = \frac{1}{t}$.
+              $$t + \frac{1}{t} = 10 \implies t^2 - 10t + 1 = 0 \implies t = \frac{10 \pm \sqrt{96}}{2} = 5 \pm 2\sqrt{6}$$
+              Recognize the perfect squares:
+              $$5 + 2\sqrt{6} = (\sqrt{3} + \sqrt{2})^2 \quad \text{and} \quad 5 - 2\sqrt{6} = (\sqrt{3} - \sqrt{2})^2 = (\sqrt{3} + \sqrt{2})^{-2}$$
+              Equating exponents of $(\sqrt{3}+\sqrt{2})$:
+              <ul>
+                <li>$x^2 - 4 = 2 \implies x^2 = 6 \implies x = \pm\sqrt{6}$</li>
+                <li>$x^2 - 4 = -2 \implies x^2 = 2 \implies x = \pm\sqrt{2}$</li>
+              </ul>
+              All four values are real, so $n(S) = 4$.
+              <br><div class="final-ans-box final-ans">Final Answer: (B) $4$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q7 -->
+        <div class="question-card q-card filterable" id="q-7" data-qid="q-7" data-tags="core pyq" data-q="true">
+          <div class="q-top-bar">
+            <div class="q-tags">
+              <span class="q-number">Q07</span>
+              <span class="badge badge-core">[CBSE + JEE Core]</span>
+              <span class="badge badge-exam">JEE Main PYQ</span>
+              <span class="badge badge-trick">Concept: Range Trap of $x + 1/x \notin (-2, 2)$</span>
+            </div>
+            <div class="q-actions">
+              <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=3991s" target="_blank" class="ts-link">[01:06:31]</a>
+              <button type="button" class="flag-btn" data-qid="q-7" aria-pressed="false" title="Flag for re-attempt">🚩 Flag</button>
+              <label class="mastery-check"><input type="checkbox" class="track-item" data-id="q-7"> Solved</label>
+            </div>
+          </div>
+          <div class="q-statement">
+            Find the number of real solutions of the equation $3\left(x^2 + \frac{1}{x^2}\right) - 2\left(x + \frac{1}{x}\right) + 5 = 0$.
+          </div>
+          <div class="q-options">
+            <div class="q-opt">(A) $4$</div>
+            <div class="q-opt">(B) $0$</div>
+            <div class="q-opt">(C) $2$</div>
+            <div class="q-opt">(D) $1$</div>
+          </div>
+          <details class="solution-details">
+            <summary>View Step-by-Step Solution</summary>
+            <div class="solution-body">
+              Substitute $t = x + \frac{1}{x} \implies x^2 + \frac{1}{x^2} = t^2 - 2$:
+              $$3(t^2 - 2) - 2t + 5 = 0 \implies 3t^2 - 2t - 1 = 0 \implies (3t + 1)(t - 1) = 0$$
+              Thus $t = -\frac{1}{3}$ or $t = 1$.<br>
+              However, for any $x \in \mathbb{R} \setminus \{0\}$, $t = x + \frac{1}{x} \in (-\infty, -2] \cup [2, \infty)$. Since both $-\frac{1}{3}$ and $1$ lie strictly inside $(-2, 2)$, neither produces any real $x$.
+              <br><div class="final-ans-box final-ans">Final Answer: (B) $0$ real solutions</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q8 -->
+        <div class="question-card q-card filterable" id="q-8" data-qid="q-8" data-tags="jee pyq" data-q="true">
+          <div class="q-top-bar">
+            <div class="q-tags">
+              <span class="q-number">Q08</span>
+              <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+              <span class="badge badge-exam">Classic Symmetric Quartic</span>
+              <span class="badge badge-trick">Concept: Divide by $x^2$ Symmetry</span>
+            </div>
+            <div class="q-actions">
+              <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=4403s" target="_blank" class="ts-link">[01:13:23]</a>
+              <button type="button" class="flag-btn" data-qid="q-8" aria-pressed="false" title="Flag for re-attempt">🚩 Flag</button>
+              <label class="mastery-check"><input type="checkbox" class="track-item" data-id="q-8"> Solved</label>
+            </div>
+          </div>
+          <div class="q-statement">
+            Solve the symmetric quartic equation: $12x^4 - 56x^3 + 89x^2 - 56x + 12 = 0$.
+          </div>
+          <details class="solution-details">
+            <summary>View Step-by-Step Solution</summary>
+            <div class="solution-body">
+              Notice $x = 0$ is not a root. Divide the entire equation by $x^2$:
+              $$12\left(x^2 + \frac{1}{x^2}\right) - 56\left(x + \frac{1}{x}\right) + 89 = 0$$
+              Let $t = x + \frac{1}{x} \implies x^2 + \frac{1}{x^2} = t^2 - 2$:
+              $$12(t^2 - 2) - 56t + 89 = 0 \implies 12t^2 - 56t + 65 = 0$$
+              Factoring $(6t - 13)(2t - 5) = 0 \implies t = \frac{13}{6}$ or $t = \frac{5}{2}$ (both $\ge 2$, valid!).
+              <ul>
+                <li>$x + \frac{1}{x} = \frac{13}{6} \implies 6x^2 - 13x + 6 = 0 \implies (3x-2)(2x-3) = 0 \implies x \in \left\{\frac{2}{3}, \frac{3}{2}\right\}$</li>
+                <li>$x + \frac{1}{x} = \frac{5}{2} \implies 2x^2 - 5x + 2 = 0 \implies (2x-1)(x-2) = 0 \implies x \in \left\{\frac{1}{2}, 2\right\}$</li>
+              </ul>
+              <br><div class="final-ans-box final-ans">Final Answer: $x \in \left\{\frac{1}{2}, \frac{2}{3}, \frac{3}{2}, 2\right\}$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q9 -->
+        <div class="question-card q-card filterable" id="q-9" data-qid="q-9" data-tags="jee pyq" data-q="true">
+          <div class="q-top-bar">
+            <div class="q-tags">
+              <span class="q-number">Q09</span>
+              <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+              <span class="badge badge-exam">JEE Main 2022</span>
+              <span class="badge badge-trick">Concept: Exponential Symmetric Quartic ($y = e^x > 0$)</span>
+            </div>
+            <div class="q-actions">
+              <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=4643s" target="_blank" class="ts-link">[01:17:23]</a>
+              <button type="button" class="flag-btn" data-qid="q-9" aria-pressed="false" title="Flag for re-attempt">🚩 Flag</button>
+              <label class="mastery-check"><input type="checkbox" class="track-item" data-id="q-9"> Solved</label>
+            </div>
+          </div>
+          <div class="q-statement">
+            Find the number of real roots of the equation $e^{4x} + 4e^{3x} - 58e^{2x} + 4e^x + 1 = 0$.
+          </div>
+          <details class="solution-details">
+            <summary>View Step-by-Step Solution</summary>
+            <div class="solution-body">
+              Put $y = e^x &gt; 0$: $y^4 + 4y^3 - 58y^2 + 4y + 1 = 0$. Dividing by $y^2$:
+              $$\left(y^2 + \frac{1}{y^2}\right) + 4\left(y + \frac{1}{y}\right) - 58 = 0$$
+              Let $t = y + \frac{1}{y}$. Since $y &gt; 0$, we must have $t \ge 2$.
+              $$(t^2 - 2) + 4t - 58 = 0 \implies t^2 + 4t - 60 = 0 \implies (t + 10)(t - 6) = 0$$
+              Reject $t = -10$ (since $t \ge 2$). Take $t = 6 \implies y + \frac{1}{y} = 6 \implies y^2 - 6y + 1 = 0$.<br>
+              Solving gives $y = \frac{6 \pm \sqrt{32}}{2} = 3 \pm 2\sqrt{2}$. Both $3 + 2\sqrt{2} &gt; 0$ and $3 - 2\sqrt{2} &gt; 0$ are positive, giving $x = \ln(3 \pm 2\sqrt{2})$.
+              <br><div class="final-ans-box final-ans">Final Answer: $2$ real roots</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q10 -->
+        <div class="question-card q-card filterable" id="q-10" data-qid="q-10" data-tags="jee pyq" data-q="true">
+          <div class="q-top-bar">
+            <div class="q-tags">
+              <span class="q-number">Q10</span>
+              <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+              <span class="badge badge-exam">JEE Main 2023 (HW)</span>
+              <span class="badge badge-trick">Concept: Skew-Symmetric Quartic + Log Sign Test</span>
+            </div>
+            <div class="q-actions">
+              <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=5041s" target="_blank" class="ts-link">[01:24:01]</a>
+              <button type="button" class="flag-btn" data-qid="q-10" aria-pressed="false" title="Flag for re-attempt">🚩 Flag</button>
+              <label class="mastery-check"><input type="checkbox" class="track-item" data-id="q-10"> Solved</label>
+            </div>
+          </div>
+          <div class="q-statement">
+            Find the number of real roots (and their signs) of the equation $e^{4x} + 8e^{3x} + 13e^{2x} - 8e^x + 1 = 0$.
+          </div>
+          <details class="solution-details">
+            <summary>View Step-by-Step Solution</summary>
+            <div class="solution-body">
+              Put $y = e^x &gt; 0$ and divide by $y^2$:
+              $$\left(y^2 + \frac{1}{y^2}\right) + 8\left(y - \frac{1}{y}\right) + 13 = 0$$
+              Let $z = y - \frac{1}{y} \implies y^2 + \frac{1}{y^2} = z^2 + 2$:
+              $$(z^2 + 2) + 8z + 13 = 0 \implies z^2 + 8z + 15 = 0 \implies z = -5 \text{ or } z = -3$$
+              <ul>
+                <li>$y - \frac{1}{y} = -5 \implies y^2 + 5y - 1 = 0 \implies y = \frac{-5 + \sqrt{29}}{2}$ (rejecting negative root since $y &gt; 0$).</li>
+                <li>$y - \frac{1}{y} = -3 \implies y^2 + 3y - 1 = 0 \implies y = \frac{-3 + \sqrt{13}}{2}$ (rejecting negative root).</li>
+              </ul>
+              Notice both positive $y$ values satisfy $0 &lt; y &lt; 1$ (since $\sqrt{29} &lt; 7$ and $\sqrt{13} &lt; 5$). Taking $\ln$ gives $x = \ln y &lt; 0$.
+              <br><div class="final-ans-box final-ans">Final Answer: $2$ real roots (both negative)</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q11 -->
+        <div class="question-card q-card filterable" id="q-11" data-qid="q-11" data-tags="core pyq" data-q="true">
+          <div class="q-top-bar">
+            <div class="q-tags">
+              <span class="q-number">Q11</span>
+              <span class="badge badge-core">[CBSE + JEE Core]</span>
+              <span class="badge badge-exam">Classic Illustration</span>
+              <span class="badge badge-trick">Concept: Infinite Nested Radical</span>
+            </div>
+            <div class="q-actions">
+              <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=5661s" target="_blank" class="ts-link">[01:34:21]</a>
+              <button type="button" class="flag-btn" data-qid="q-11" aria-pressed="false" title="Flag for re-attempt">🚩 Flag</button>
+              <label class="mastery-check"><input type="checkbox" class="track-item" data-id="q-11"> Solved</label>
+            </div>
+          </div>
+          <div class="q-statement">
+            Evaluate the infinite nested radical: $y = \sqrt{6 + \sqrt{6 + \sqrt{6 + \cdots \infty}}}$.
+          </div>
+          <details class="solution-details">
+            <summary>View Step-by-Step Solution</summary>
+            <div class="solution-body">
+              Since the radical repeats infinitely, $y = \sqrt{6 + y}$ with $y &gt; 0$. Squaring both sides:
+              $$y^2 = 6 + y \implies y^2 - y - 6 = 0 \implies (y - 3)(y + 2) = 0 \implies y = 3 \text{ or } y = -2$$
+              Since principal square root $y &gt; 0$, reject $y = -2$.
+              <br><div class="final-ans-box final-ans">Final Answer: $y = 3$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q12 -->
+        <div class="question-card q-card filterable" id="q-12" data-qid="q-12" data-tags="jee pyq" data-q="true">
+          <div class="q-top-bar">
+            <div class="q-tags">
+              <span class="q-number">Q12</span>
+              <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+              <span class="badge badge-exam">JEE Main 2021</span>
+              <span class="badge badge-trick">Concept: Infinite Continued Fraction</span>
+            </div>
+            <div class="q-actions">
+              <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=5865s" target="_blank" class="ts-link">[01:37:45]</a>
+              <button type="button" class="flag-btn" data-qid="q-12" aria-pressed="false" title="Flag for re-attempt">🚩 Flag</button>
+              <label class="mastery-check"><input type="checkbox" class="track-item" data-id="q-12"> Solved</label>
+            </div>
+          </div>
+          <div class="q-statement">
+            The value of $3 + \cfrac{1}{4 + \cfrac{1}{3 + \cfrac{1}{4 + \cfrac{1}{3 + \cdots \infty}}}}$ is equal to:
+          </div>
+          <div class="q-options">
+            <div class="q-opt">(A) $1.5 + \sqrt{3}$</div>
+            <div class="q-opt">(B) $2 + \sqrt{3}$</div>
+            <div class="q-opt">(C) $3 + 2\sqrt{3}$</div>
+            <div class="q-opt">(D) $4 + \sqrt{3}$</div>
+          </div>
+          <details class="solution-details">
+            <summary>View Step-by-Step Solution</summary>
+            <div class="solution-body">
+              Let the entire expression be $y &gt; 3$. Notice the repeating block $3 + \frac{1}{4 + \dots}$ reappears after $4 +$:
+              $$y = 3 + \frac{1}{4 + \frac{1}{y}} = 3 + \frac{y}{4y + 1}$$
+              $$y - 3 = \frac{y}{4y + 1} \implies (y - 3)(4y + 1) = y \implies 4y^2 - 12y - 3 = 0$$
+              Using the quadratic formula:
+              $$y = \frac{12 \pm \sqrt{144 + 48}}{8} = \frac{12 \pm \sqrt{192}}{8} = \frac{12 \pm 8\sqrt{3}}{8} = \frac{3}{2} \pm \sqrt{3}$$
+              Since $y &gt; 3$, take the positive sign: $y = 1.5 + \sqrt{3}$.
+              <br><div class="final-ans-box final-ans">Final Answer: (A) $1.5 + \sqrt{3}$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q13 -->
+        <div class="question-card q-card filterable" id="q-13" data-qid="q-13" data-tags="jee pyq" data-q="true">
+          <div class="q-top-bar">
+            <div class="q-tags">
+              <span class="q-number">Q13</span>
+              <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+              <span class="badge badge-exam">JEE Main 2021 (HW)</span>
+              <span class="badge badge-trick">Concept: Infinite Continued Fraction</span>
+            </div>
+            <div class="q-actions">
+              <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=6217s" target="_blank" class="ts-link">[01:43:37]</a>
+              <button type="button" class="flag-btn" data-qid="q-13" aria-pressed="false" title="Flag for re-attempt">🚩 Flag</button>
+              <label class="mastery-check"><input type="checkbox" class="track-item" data-id="q-13"> Solved</label>
+            </div>
+          </div>
+          <div class="q-statement">
+            Find the value of $4 + \cfrac{1}{5 + \cfrac{1}{4 + \cfrac{1}{5 + \cfrac{1}{4 + \cdots \infty}}}}$.
+          </div>
+          <details class="solution-details">
+            <summary>View Step-by-Step Solution</summary>
+            <div class="solution-body">
+              Let $y &gt; 4$. Then:
+              $$y = 4 + \frac{1}{5 + \frac{1}{y}} = 4 + \frac{y}{5y + 1} \implies (y - 4)(5y + 1) = y \implies 5y^2 - 20y - 4 = 0$$
+              $$y = \frac{20 \pm \sqrt{400 + 80}}{10} = \frac{20 \pm 4\sqrt{30}}{10} = 2 + \frac{2\sqrt{30}}{5}$$
+              <br><div class="final-ans-box final-ans">Final Answer: $2 + \frac{2\sqrt{30}}{5}$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q14 -->
+        <div class="question-card q-card filterable" id="q-14" data-qid="q-14" data-tags="jee pyq" data-q="true">
+          <div class="q-top-bar">
+            <div class="q-tags">
+              <span class="q-number">Q14</span>
+              <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+              <span class="badge badge-exam">JEE Main 2022</span>
+              <span class="badge badge-trick">Concept: Vieta's Sum/Product Ratio + AP</span>
+            </div>
+            <div class="q-actions">
+              <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=6455s" target="_blank" class="ts-link">[01:47:35]</a>
+              <button type="button" class="flag-btn" data-qid="q-14" aria-pressed="false" title="Flag for re-attempt">🚩 Flag</button>
+              <label class="mastery-check"><input type="checkbox" class="track-item" data-id="q-14"> Solved</label>
+            </div>
+          </div>
+          <div class="q-statement">
+            Let $a, b$ be two non-zero real numbers. If $p$ and $r$ are the roots of the equation $x^2 - 8ax + 2a = 0$ and $q$ and $s$ are the roots of the equation $x^2 + 12bx + 6b = 0$, such that $\frac{1}{p}, \frac{1}{q}, \frac{1}{r}, \frac{1}{s}$ are in A.P., then find $a^{-1} - b^{-1}$.
+          </div>
+          <details class="solution-details">
+            <summary>View Step-by-Step Solution</summary>
+            <div class="solution-body">
+              <strong>Step 1:</strong> Write Vieta's relations and divide sum by product to form reciprocals:
+              <ul>
+                <li>$p + r = 8a,\ pr = 2a \implies \frac{1}{p} + \frac{1}{r} = \frac{p+r}{pr} = \frac{8a}{2a} = 4$</li>
+                <li>$q + s = -12b,\ qs = 6b \implies \frac{1}{q} + \frac{1}{s} = \frac{q+s}{qs} = \frac{-12b}{6b} = -2$</li>
+              </ul>
+              <strong>Step 2:</strong> Apply the A.P. property ($2T_2 = T_1 + T_3$ and $2T_3 = T_2 + T_4$):
+              <ul>
+                <li>$\frac{2}{q} = \frac{1}{p} + \frac{1}{r} = 4 \implies \frac{1}{q} = 2 \implies q = \frac{1}{2}$</li>
+                <li>$\frac{2}{r} = \frac{1}{q} + \frac{1}{s} = -2 \implies \frac{1}{r} = -1 \implies r = -1$</li>
+              </ul>
+              <strong>Step 3:</strong> Back-substitute to find $p$ and $s$:
+              $$\frac{1}{p} + (-1) = 4 \implies \frac{1}{p} = 5 \implies p = \frac{1}{5}; \qquad 2 + \frac{1}{s} = -2 \implies \frac{1}{s} = -4 \implies s = -\frac{1}{4}$$
+              <strong>Step 4:</strong> Find $a$ and $b$:
+              $$2a = pr = \frac{1}{5}(-1) = -\frac{1}{5} \implies a = -\frac{1}{10} \implies a^{-1} = -10$$
+              $$6b = qs = \frac{1}{2}\left(-\frac{1}{4}\right) = -\frac{1}{8} \implies b = -\frac{1}{48} \implies b^{-1} = -48$$
+              Thus $a^{-1} - b^{-1} = -10 - (-48) = 38$.
+              <br><div class="final-ans-box final-ans">Final Answer: $38$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q15 -->
+        <div class="question-card q-card filterable" id="q-15" data-qid="q-15" data-tags="jee pyq" data-q="true">
+          <div class="q-top-bar">
+            <div class="q-tags">
+              <span class="q-number">Q15</span>
+              <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+              <span class="badge badge-exam">JEE Main PYQ</span>
+              <span class="badge badge-trick">Concept: Repeated Squaring + Real Sign Filter</span>
+            </div>
+            <div class="q-actions">
+              <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=7056s" target="_blank" class="ts-link">[01:57:36]</a>
+              <button type="button" class="flag-btn" data-qid="q-15" aria-pressed="false" title="Flag for re-attempt">🚩 Flag</button>
+              <label class="mastery-check"><input type="checkbox" class="track-item" data-id="q-15"> Solved</label>
+            </div>
+          </div>
+          <div class="q-statement">
+            Let $p$ and $q$ be two real numbers such that $p + q = 3$ and $p^4 + q^4 = 369$. Then find the value of $\left(\frac{1}{p} + \frac{1}{q}\right)^{-2}$.
+          </div>
+          <details class="solution-details">
+            <summary>View Step-by-Step Solution</summary>
+            <div class="solution-body">
+              Let $x = pq$. Squaring $p + q = 3$:
+              $$p^2 + q^2 + 2x = 9 \implies p^2 + q^2 = 9 - 2x$$
+              Since $p, q \in \mathbb{R}$, we must have $p^2 + q^2 \ge 0 \implies 9 - 2x \ge 0 \implies x \le 4.5$.<br>
+              Squaring again:
+              $$p^4 + q^4 + 2x^2 = (9 - 2x)^2 \implies 369 + 2x^2 = 81 - 36x + 4x^2$$
+              $$2x^2 - 36x - 288 = 0 \implies x^2 - 18x - 144 = 0 \implies (x - 24)(x + 6) = 0$$
+              Since $x \le 4.5$, reject $x = 24$ and accept $pq = x = -6$.
+              $$\left(\frac{1}{p} + \frac{1}{q}\right)^{-2} = \left(\frac{p + q}{pq}\right)^{-2} = \left(\frac{3}{-6}\right)^{-2} = \left(-\frac{1}{2}\right)^{-2} = 4$$
+              <br><div class="final-ans-box final-ans">Final Answer: $4$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q16 -->
+        <div class="question-card q-card filterable" id="q-16" data-qid="q-16" data-tags="jee pyq" data-q="true">
+          <div class="q-top-bar">
+            <div class="q-tags">
+              <span class="q-number">Q16</span>
+              <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+              <span class="badge badge-exam">JEE Main 2023</span>
+              <span class="badge badge-trick">Concept: $\alpha^4 + \beta^4$ Identity (Non-Real Roots)</span>
+            </div>
+            <div class="q-actions">
+              <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=7535s" target="_blank" class="ts-link">[02:05:35]</a>
+              <button type="button" class="flag-btn" data-qid="q-16" aria-pressed="false" title="Flag for re-attempt">🚩 Flag</button>
+              <label class="mastery-check"><input type="checkbox" class="track-item" data-id="q-16"> Solved</label>
+            </div>
+          </div>
+          <div class="q-statement">
+            Let $\alpha, \beta$ be the roots of the equation $x^2 + (60)^{1/4}x + a = 0$ such that $\alpha^4 + \beta^4 = -30$. Then the product of all possible values of $a$ is:
+          </div>
+          <details class="solution-details">
+            <summary>View Step-by-Step Solution</summary>
+            <div class="solution-body">
+              Here $\alpha + \beta = -(60)^{1/4}$ and $\alpha\beta = a$.<br>
+              First square: $\alpha^2 + \beta^2 = (\alpha+\beta)^2 - 2\alpha\beta = \sqrt{60} - 2a$.<br>
+              Second square:
+              $$\alpha^4 + \beta^4 + 2(\alpha\beta)^2 = (\sqrt{60} - 2a)^2 \implies -30 + 2a^2 = 60 - 4\sqrt{60}a + 4a^2$$
+              $$2a^2 - 4\sqrt{60}a + 90 = 0 \implies a^2 - 2\sqrt{60}a + 45 = 0$$
+              Product of all possible values of $a$: $a_1 a_2 = \frac{45}{1} = 45$.
+              <br><div class="final-ans-box final-ans">Final Answer: $45$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q17 -->
+        <div class="question-card q-card filterable" id="q-17" data-qid="q-17" data-tags="core pyq" data-q="true">
+          <div class="q-top-bar">
+            <div class="q-tags">
+              <span class="q-number">Q17</span>
+              <span class="badge badge-core">[CBSE + JEE Core]</span>
+              <span class="badge badge-exam">Classic JEE Main</span>
+              <span class="badge badge-trick">Concept: Completing the Square for Minimum</span>
+            </div>
+            <div class="q-actions">
+              <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=7730s" target="_blank" class="ts-link">[02:08:50]</a>
+              <button type="button" class="flag-btn" data-qid="q-17" aria-pressed="false" title="Flag for re-attempt">🚩 Flag</button>
+              <label class="mastery-check"><input type="checkbox" class="track-item" data-id="q-17"> Solved</label>
+            </div>
+          </div>
+          <div class="q-statement">
+            Find the minimum value of the sum of squares of the roots of the equation $x^2 + (3 - a)x + 1 = 2a$.
+          </div>
+          <div class="q-options">
+            <div class="q-opt">(A) $4$</div>
+            <div class="q-opt">(B) $5$</div>
+            <div class="q-opt">(C) $6$</div>
+            <div class="q-opt">(D) $7$</div>
+          </div>
+          <details class="solution-details">
+            <summary>View Step-by-Step Solution</summary>
+            <div class="solution-body">
+              Rewrite in standard form: $x^2 + (3 - a)x + (1 - 2a) = 0$.<br>
+              Here $\alpha + \beta = a - 3$ and $\alpha\beta = 1 - 2a$.
+              $$\alpha^2 + \beta^2 = (\alpha + \beta)^2 - 2\alpha\beta = (a - 3)^2 - 2(1 - 2a) = a^2 - 6a + 9 - 2 + 4a = a^2 - 2a + 7$$
+              Completing the square:
+              $$\alpha^2 + \beta^2 = (a - 1)^2 + 6 \ge 6 \quad (\text{attained at } a = 1)$$
+              <br><div class="final-ans-box final-ans">Final Answer: (C) $6$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q18 -->
+        <div class="question-card q-card filterable" id="q-18" data-qid="q-18" data-tags="core pyq" data-q="true">
+          <div class="q-top-bar">
+            <div class="q-tags">
+              <span class="q-number">Q18</span>
+              <span class="badge badge-core">[CBSE + JEE Core]</span>
+              <span class="badge badge-exam">AIEEE PYQ</span>
+              <span class="badge badge-trick">Concept: Consecutive Roots $\implies |\alpha-\beta| = 1$</span>
+            </div>
+            <div class="q-actions">
+              <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=8387s" target="_blank" class="ts-link">[02:19:47]</a>
+              <button type="button" class="flag-btn" data-qid="q-18" aria-pressed="false" title="Flag for re-attempt">🚩 Flag</button>
+              <label class="mastery-check"><input type="checkbox" class="track-item" data-id="q-18"> Solved</label>
+            </div>
+          </div>
+          <div class="q-statement">
+            If the roots of the equation $x^2 - bx + c = 0$ are two consecutive integers, then find the value of $b^2 - 4c$.
+          </div>
+          <details class="solution-details">
+            <summary>View Step-by-Step Solution</summary>
+            <div class="solution-body">
+              Two consecutive integers differ by $1$: $|\alpha - \beta| = 1$.<br>
+              Using $|\alpha - \beta| = \frac{\sqrt{D}}{|a|}$ with $a = 1$:
+              $$\sqrt{b^2 - 4c} = 1 \implies b^2 - 4c = 1$$
+              <br><div class="final-ans-box final-ans">Final Answer: $1$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q19 -->
+        <div class="question-card q-card filterable" id="q-19" data-qid="q-19" data-tags="jee pyq" data-q="true">
+          <div class="q-top-bar">
+            <div class="q-tags">
+              <span class="q-number">Q19</span>
+              <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+              <span class="badge badge-exam">JEE PYQ</span>
+              <span class="badge badge-trick">Concept: Shift Invariance of Root Difference</span>
+            </div>
+            <div class="q-actions">
+              <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=8520s" target="_blank" class="ts-link">[02:22:00]</a>
+              <button type="button" class="flag-btn" data-qid="q-19" aria-pressed="false" title="Flag for re-attempt">🚩 Flag</button>
+              <label class="mastery-check"><input type="checkbox" class="track-item" data-id="q-19"> Solved</label>
+            </div>
+          </div>
+          <div class="q-statement">
+            If $\alpha, \beta$ are the roots of $ax^2 + bx + c = 0$ (discriminant $D_1$) and $\alpha + h, \beta + h$ are the roots of $px^2 + qx + r = 0$ (discriminant $D_2$), find the ratio $D_1 : D_2$.
+          </div>
+          <div class="q-options">
+            <div class="q-opt">(A) $a^2 : p^2$</div>
+            <div class="q-opt">(B) $p^2 : a^2$</div>
+            <div class="q-opt">(C) $a : p$</div>
+            <div class="q-opt">(D) $b^2 : q^2$</div>
+          </div>
+          <details class="solution-details">
+            <summary>View Step-by-Step Solution</summary>
+            <div class="solution-body">
+              The difference between roots is invariant under translation:
+              $$|(\alpha + h) - (\beta + h)| = |\alpha - \beta| \implies \frac{\sqrt{D_2}}{|p|} = \frac{\sqrt{D_1}}{|a|}$$
+              Squaring both sides gives $\frac{D_1}{D_2} = \frac{a^2}{p^2}$.
+              <br><div class="final-ans-box final-ans">Final Answer: (A) $a^2 : p^2$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q20 -->
+        <div class="question-card q-card filterable" id="q-20" data-qid="q-20" data-tags="jee pyq" data-q="true">
+          <div class="q-top-bar">
+            <div class="q-tags">
+              <span class="q-number">Q20</span>
+              <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+              <span class="badge badge-exam">JEE Main PYQ</span>
+              <span class="badge badge-trick">Concept: Vieta's Cubic Identities ($a^4+b^4+c^4$)</span>
+            </div>
+            <div class="q-actions">
+              <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=9721s" target="_blank" class="ts-link">[02:42:01]</a>
+              <button type="button" class="flag-btn" data-qid="q-20" aria-pressed="false" title="Flag for re-attempt">🚩 Flag</button>
+              <label class="mastery-check"><input type="checkbox" class="track-item" data-id="q-20"> Solved</label>
+            </div>
+          </div>
+          <div class="q-statement">
+            If $a + b + c = 1$, $ab + bc + ca = 2$, and $abc = 3$, find the value of $a^4 + b^4 + c^4$.
+          </div>
+          <details class="solution-details">
+            <summary>View Step-by-Step Solution</summary>
+            <div class="solution-body">
+              <strong>Step 1:</strong> Square $a + b + c = 1$:
+              $$a^2 + b^2 + c^2 = (a + b + c)^2 - 2(ab + bc + ca) = 1^2 - 2(2) = -3$$
+              <strong>Step 2:</strong> Square $ab + bc + ca = 2$:
+              $$a^2b^2 + b^2c^2 + c^2a^2 = (ab + bc + ca)^2 - 2abc(a + b + c) = 2^2 - 2(3)(1) = -2$$
+              <strong>Step 3:</strong> Square $a^2 + b^2 + c^2 = -3$:
+              $$a^4 + b^4 + c^4 + 2(a^2b^2 + b^2c^2 + c^2a^2) = (-3)^2 = 9$$
+              $$a^4 + b^4 + c^4 + 2(-2) = 9 \implies a^4 + b^4 + c^4 = 13$$
+              <br><div class="final-ans-box final-ans">Final Answer: $13$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q21 -->
+        <div class="question-card q-card filterable" id="q-21" data-qid="q-21" data-tags="jee pyq" data-q="true">
+          <div class="q-top-bar">
+            <div class="q-tags">
+              <span class="q-number">Q21</span>
+              <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+              <span class="badge badge-exam">JEE Main PYQ</span>
+              <span class="badge badge-trick">Concept: Vieta's Product in $t = e^x \implies \sum x_i$</span>
+            </div>
+            <div class="q-actions">
+              <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=10397s" target="_blank" class="ts-link">[02:53:17]</a>
+              <button type="button" class="flag-btn" data-qid="q-21" aria-pressed="false" title="Flag for re-attempt">🚩 Flag</button>
+              <label class="mastery-check"><input type="checkbox" class="track-item" data-id="q-21"> Solved</label>
+            </div>
+          </div>
+          <div class="q-statement">
+            If the sum of all the roots of the equation $e^{2x} - 11e^x - 45e^{-x} + \frac{81}{2} = 0$ is $\ln p$, then find the value of $p$.
+          </div>
+          <details class="solution-details">
+            <summary>View Step-by-Step Solution</summary>
+            <div class="solution-body">
+              Let $t = e^x$. Multiply through by $t$:
+              $$t^3 - 11t^2 + \frac{81}{2}t - 45 = 0$$
+              If the roots in $x$ are $x_1, x_2, x_3$, then the roots in $t$ are $t_1 = e^{x_1},\ t_2 = e^{x_2},\ t_3 = e^{x_3}$.<br>
+              By Vieta's product formula for a cubic:
+              $$t_1 t_2 t_3 = -\frac{(-45)}{1} = 45 \implies e^{x_1 + x_2 + x_3} = 45 \implies x_1 + x_2 + x_3 = \ln 45$$
+              Comparing with $\ln p$, we get $p = 45$.
+              <br><div class="final-ans-box final-ans">Final Answer: $p = 45$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q22 -->
+        <div class="question-card q-card filterable" id="q-22" data-qid="q-22" data-tags="jee pyq" data-q="true">
+          <div class="q-top-bar">
+            <div class="q-tags">
+              <span class="q-number">Q22</span>
+              <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+              <span class="badge badge-exam">JEE Main PYQ (HW)</span>
+              <span class="badge badge-trick">Concept: Quartic Factorization into Quadratics</span>
+            </div>
+            <div class="q-actions">
+              <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=10640s" target="_blank" class="ts-link">[02:57:20]</a>
+              <button type="button" class="flag-btn" data-qid="q-22" aria-pressed="false" title="Flag for re-attempt">🚩 Flag</button>
+              <label class="mastery-check"><input type="checkbox" class="track-item" data-id="q-22"> Solved</label>
+            </div>
+          </div>
+          <div class="q-statement">
+            Find the sum of cubes of all the roots of the equation $x^4 - 3x^3 - 2x^2 + 3x + 1 = 0$.
+          </div>
+          <details class="solution-details">
+            <summary>View Step-by-Step Solution</summary>
+            <div class="solution-body">
+              Group terms: $(x^4 - 2x^2 + 1) - 3x(x^2 - 1) = 0 \implies (x^2 - 1)^2 - 3x(x^2 - 1) = 0$.<br>
+              Factor out $(x^2 - 1)$:
+              $$(x^2 - 1)(x^2 - 3x - 1) = 0$$
+              <ul>
+                <li>From $x^2 - 1 = 0 \implies \alpha = 1,\ \beta = -1 \implies \alpha^3 + \beta^3 = 1^3 + (-1)^3 = 0$.</li>
+                <li>From $x^2 - 3x - 1 = 0 \implies \gamma + \delta = 3,\ \gamma\delta = -1$:
+                $$\gamma^3 + \delta^3 = (\gamma + \delta)^3 - 3\gamma\delta(\gamma + \delta) = 3^3 - 3(-1)(3) = 27 + 9 = 36$$</li>
+              </ul>
+              Total sum of cubes $= 0 + 36 = 36$.
+              <br><div class="final-ans-box final-ans">Final Answer: $36$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q23 -->
+        <div class="question-card q-card filterable" id="q-23" data-qid="q-23" data-tags="jee pyq" data-q="true">
+          <div class="q-top-bar">
+            <div class="q-tags">
+              <span class="q-number">Q23</span>
+              <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+              <span class="badge badge-exam">JEE Main 2022</span>
+              <span class="badge badge-trick">Concept: Cube Roots of Unity ($\omega$) + Geometric Series</span>
+            </div>
+            <div class="q-actions">
+              <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=13905s" target="_blank" class="ts-link">[03:51:45]</a>
+              <button type="button" class="flag-btn" data-qid="q-23" aria-pressed="false" title="Flag for re-attempt">🚩 Flag</button>
+              <label class="mastery-check"><input type="checkbox" class="track-item" data-id="q-23"> Solved</label>
+            </div>
+          </div>
+          <div class="q-statement">
+            Let $\alpha = \frac{-1 + i\sqrt{3}}{2}$. If $a = (1 + \alpha)\sum_{k=0}^{100} \alpha^{2k}$ and $b = \sum_{k=0}^{100} \alpha^{3k}$, then $a$ and $b$ are the roots of the quadratic equation:
+          </div>
+          <div class="q-options">
+            <div class="q-opt">(A) $x^2 - 102x + 101 = 0$</div>
+            <div class="q-opt">(B) $x^2 + 101x + 100 = 0$</div>
+            <div class="q-opt">(C) $x^2 - 101x + 100 = 0$</div>
+            <div class="q-opt">(D) $x^2 + 102x + 101 = 0$</div>
+          </div>
+          <details class="solution-details">
+            <summary>View Step-by-Step Solution</summary>
+            <div class="solution-body">
+              Here $\alpha = \omega$, where $\omega^3 = 1$ and $1 + \omega + \omega^2 = 0$.
+              <ul>
+                <li>For $b$: Since $\omega^{3k} = (\omega^3)^k = 1^k = 1$ for every $k \in \{0, 1, \dots, 100\}$, there are $101$ terms equal to $1 \implies \mathbf{b = 101}$.</li>
+                <li>For $a$: $\sum_{k=0}^{100} \omega^{2k}$ is a G.P. of $101$ terms with ratio $\omega^2$:
+                $$a = (1 + \omega)\left(\frac{(\omega^2)^{101} - 1}{\omega^2 - 1}\right) = (1 + \omega)\frac{\omega^{202} - 1}{(\omega - 1)(\omega + 1)} = \frac{\omega - 1}{\omega - 1} = 1 \quad (\text{since } 202 = 3(67) + 1)$$</li>
+              </ul>
+              Forming the quadratic with roots $a = 1$ and $b = 101$:
+              $$x^2 - (1 + 101)x + (1)(101) = 0 \implies x^2 - 102x + 101 = 0$$
+              <br><div class="final-ans-box final-ans">Final Answer: (A) $x^2 - 102x + 101 = 0$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q24 -->
+        <div class="question-card q-card filterable" id="q-24" data-qid="q-24" data-tags="jee pyq" data-q="true">
+          <div class="q-top-bar">
+            <div class="q-tags">
+              <span class="q-number">Q24</span>
+              <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+              <span class="badge badge-exam">JEE Main 2023</span>
+              <span class="badge badge-trick">Concept: Two-Step Newton's Formula Recurrence</span>
+            </div>
+            <div class="q-actions">
+              <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=16143s" target="_blank" class="ts-link">[04:29:03]</a>
+              <button type="button" class="flag-btn" data-qid="q-24" aria-pressed="false" title="Flag for re-attempt">🚩 Flag</button>
+              <label class="mastery-check"><input type="checkbox" class="track-item" data-id="q-24"> Solved</label>
+            </div>
+          </div>
+          <div class="q-statement">
+            If $a$ and $b$ are the roots of the equation $x^2 - 7x - 1 = 0$, then find the value of $\frac{a^{21} + b^{21} + a^{17} + b^{17}}{a^{19} + b^{19}}$.
+          </div>
+          <details class="solution-details">
+            <summary>View Step-by-Step Solution</summary>
+            <div class="solution-body">
+              Let $S_n = a^n + b^n$. By Newton's Formula on $x^2 - 7x - 1 = 0$:
+              $$S_{n+2} - 7S_{n+1} - S_n = 0 \implies S_{n+2} - S_n = 7S_{n+1}$$
+              Apply this identity for $n = 19$, $n = 17$, and $n = 18$:
+              <ol>
+                <li>$n = 19 \implies S_{21} - S_{19} = 7S_{20}$</li>
+                <li>$n = 17 \implies S_{19} - S_{17} = 7S_{18}$</li>
+              </ol>
+              Subtracting (2) from (1):
+              $$(S_{21} - S_{19}) - (S_{19} - S_{17}) = 7(S_{20} - S_{18}) \implies S_{21} + S_{17} - 2S_{19} = 7(S_{20} - S_{18})$$
+              For $n = 18$, $S_{20} - S_{18} = 7S_{19}$. Substituting this in:
+              $$S_{21} + S_{17} = 2S_{19} + 7(7S_{19}) = 51S_{19} \implies \frac{S_{21} + S_{17}}{S_{19}} = 51$$
+              <br><div class="final-ans-box final-ans">Final Answer: $51$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q25 -->
+        <div class="question-card q-card filterable" id="q-25" data-qid="q-25" data-tags="jee pyq" data-q="true">
+          <div class="q-top-bar">
+            <div class="q-tags">
+              <span class="q-number">Q25</span>
+              <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+              <span class="badge badge-exam">JEE Main 2023</span>
+              <span class="badge badge-trick">Concept: Single Common Root Elimination</span>
+            </div>
+            <div class="q-actions">
+              <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=17665s" target="_blank" class="ts-link">[04:54:25]</a>
+              <button type="button" class="flag-btn" data-qid="q-25" aria-pressed="false" title="Flag for re-attempt">🚩 Flag</button>
+              <label class="mastery-check"><input type="checkbox" class="track-item" data-id="q-25"> Solved</label>
+            </div>
+          </div>
+          <div class="q-statement">
+            The value of real number $a &gt; 0$ for which $x^2 - 5ax + 1 = 0$ and $x^2 - ax - 5 = 0$ have a common real root is $\frac{3}{\sqrt{2\beta}}$. Find the value of $\beta$.
+          </div>
+          <details class="solution-details">
+            <summary>View Step-by-Step Solution</summary>
+            <div class="solution-body">
+              <strong>Step 1 (Eliminate $x^2$):</strong> Subtract the two equations:
+              $$(x^2 - 5ax + 1) - (x^2 - ax - 5) = 0 \implies -4ax + 6 = 0 \implies x = \frac{3}{2a}$$
+              <strong>Step 2 (Substitute common root into second equation):</strong>
+              $$\left(\frac{3}{2a}\right)^2 - a\left(\frac{3}{2a}\right) - 5 = 0 \implies \frac{9}{4a^2} - \frac{3}{2} - 5 = 0 \implies \frac{9}{4a^2} = \frac{13}{2}$$
+              $$a^2 = \frac{9}{26} \implies a = \frac{3}{\sqrt{26}} = \frac{3}{\sqrt{2 \times 13}} \quad (\text{since } a > 0)$$
+              Comparing with $\frac{3}{\sqrt{2\beta}}$, we obtain $\beta = 13$.
+              <br><div class="final-ans-box final-ans">Final Answer: $\beta = 13$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q26 -->
+        <div class="question-card q-card filterable" id="q-26" data-qid="q-26" data-tags="jee pyq" data-q="true">
+          <div class="q-top-bar">
+            <div class="q-tags">
+              <span class="q-number">Q26</span>
+              <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+              <span class="badge badge-exam">JEE Main 2022</span>
+              <span class="badge badge-trick">Concept: Sign Definiteness ($D < 0$) + Dice Probability</span>
+            </div>
+            <div class="q-actions">
+              <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=19002s" target="_blank" class="ts-link">[05:16:42]</a>
+              <button type="button" class="flag-btn" data-qid="q-26" aria-pressed="false" title="Flag for re-attempt">🚩 Flag</button>
+              <label class="mastery-check"><input type="checkbox" class="track-item" data-id="q-26"> Solved</label>
+            </div>
+          </div>
+          <div class="q-statement">
+            The numbers appeared on two throws of a fair six-faced die are $\alpha$ and $\beta$. Find the probability that $x^2 + \alpha x + \beta &gt; 0$ for all $x \in \mathbb{R}$.
+          </div>
+          <div class="q-options">
+            <div class="q-opt">(A) $17/36$</div>
+            <div class="q-opt">(B) $1/2$</div>
+            <div class="q-opt">(C) $19/36$</div>
+            <div class="q-opt">(D) $5/12$</div>
+          </div>
+          <details class="solution-details">
+            <summary>View Step-by-Step Solution</summary>
+            <div class="solution-body">
+              Total sample space outcomes for two dice throws $= 6 \times 6 = 36$.<br>
+              For $x^2 + \alpha x + \beta &gt; 0 \ \forall x \in \mathbb{R}$, since $a = 1 &gt; 0$, we require $D &lt; 0$:
+              $$\alpha^2 - 4\beta < 0 \implies \alpha^2 < 4\beta \quad \text{where } \alpha, \beta \in \{1, 2, 3, 4, 5, 6\}$$
+              Count valid $\alpha$ for each $\beta$:
+              <ul>
+                <li>$\beta = 1 \implies \alpha^2 &lt; 4 \implies \alpha \in \{1\}$ (1 pair)</li>
+                <li>$\beta = 2 \implies \alpha^2 &lt; 8 \implies \alpha \in \{1, 2\}$ (2 pairs)</li>
+                <li>$\beta = 3 \implies \alpha^2 &lt; 12 \implies \alpha \in \{1, 2, 3\}$ (3 pairs)</li>
+                <li>$\beta = 4 \implies \alpha^2 &lt; 16 \implies \alpha \in \{1, 2, 3\}$ (3 pairs)</li>
+                <li>$\beta = 5 \implies \alpha^2 &lt; 20 \implies \alpha \in \{1, 2, 3, 4\}$ (4 pairs)</li>
+                <li>$\beta = 6 \implies \alpha^2 &lt; 24 \implies \alpha \in \{1, 2, 3, 4\}$ (4 pairs)</li>
+              </ul>
+              Total favorable pairs $= 1 + 2 + 3 + 3 + 4 + 4 = 17$. Probability $= \frac{17}{36}$.
+              <br><div class="final-ans-box final-ans">Final Answer: (A) $\frac{17}{36}$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q27 -->
+        <div class="question-card q-card filterable" id="q-27" data-qid="q-27" data-tags="jee pyq" data-q="true">
+          <div class="q-top-bar">
+            <div class="q-tags">
+              <span class="q-number">Q27</span>
+              <span class="badge badge-jee">[JEE Main &amp; Advanced]</span>
+              <span class="badge badge-exam">Location of Roots Illustration</span>
+              <span class="badge badge-trick">Concept: Case 6 ($a\cdot f(1) < 0$ AND $a\cdot f(2) < 0$)</span>
+            </div>
+            <div class="q-actions">
+              <a href="https://www.youtube.com/watch?v=oF4E7Voy4Xk&t=21480s" target="_blank" class="ts-link">[05:58:00]</a>
+              <button type="button" class="flag-btn" data-qid="q-27" aria-pressed="false" title="Flag for re-attempt">🚩 Flag</button>
+              <label class="mastery-check"><input type="checkbox" class="track-item" data-id="q-27"> Solved</label>
+            </div>
+          </div>
+          <div class="q-statement">
+            Find the set of all values of $k$ for which one root of the equation $(k - 5)x^2 + 2kx + (k - 4) = 0$ is smaller than $1$ and the other root exceeds $2$.
+          </div>
+          <details class="solution-details">
+            <summary>View Step-by-Step Solution</summary>
+            <div class="solution-body">
+              Here $a = k - 5 \neq 0$, and the interval $(1, 2)$ lies strictly between the two roots ($\alpha &lt; 1 &lt; 2 &lt; \beta$). Applying Case 6:
+              <ol>
+                <li>$a \cdot f(1) &lt; 0$:
+                $$(k - 5)\left[(k - 5) + 2k + (k - 4)\right] < 0 \implies (k - 5)(4k - 9) < 0 \implies k \in \left(\frac{9}{4}, 5\right)$$</li>
+                <li>$a \cdot f(2) &lt; 0$:
+                $$(k - 5)\left[4(k - 5) + 4k + (k - 4)\right] < 0 \implies (k - 5)(9k - 24) < 0 \implies k \in \left(\frac{8}{3}, 5\right)$$</li>
+              </ol>
+              Taking the intersection of $\left(\frac{9}{4}, 5\right)$ and $\left(\frac{8}{3}, 5\right)$ (since $\frac{8}{3} = 2.67 &gt; 2.25 = \frac{9}{4}$):
+              $$k \in \left(\frac{8}{3}, 5\right)$$
+              <br><div class="final-ans-box final-ans">Final Answer: $k \in \left(\frac{8}{3}, 5\right)$</div>
+            </div>
+          </details>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function splitBaseAtBreakPoints(katexHtml) {
+      if (!katexHtml || katexHtml.dataset.mathSplitDone === '1') return;
+      katexHtml.dataset.mathSplitDone = '1';
+
+      const bases = Array.from(katexHtml.children).filter(el => el.classList && el.classList.contains('base'));
+      const relPattern = /^(=|⟹|⇒|⟺|→|≤|≥|<|>|≈|≠|implies)$/i;
+
+      bases.forEach(base => {
+        const children = Array.from(base.children);
+        const strut = children.find(c => c.classList && c.classList.contains('strut'));
+        const tokens = children.filter(c => c !== strut);
+        if (tokens.length < 4) return;
+
+        const groups = [];
+        let current = [];
+        let depth = 0;
+
+        tokens.forEach((tok, idx) => {
+          if (tok.classList.contains('mopen')) depth++;
+          else if (tok.classList.contains('mclose')) depth = Math.max(0, depth - 1);
+
+          const txt = (tok.textContent || '').trim();
+          const isRel = tok.classList.contains('mrel');
+          const isStrongRel = isRel && relPattern.test(txt);
+          const visCount = current.filter(n => !n.classList.contains('mspace')).length;
+
+          if (depth === 0 && isStrongRel && visCount >= 2 && idx < tokens.length - 1) {
+            groups.push(current);
+            current = [tok];
+          } else {
+            current.push(tok);
+            const isComma = tok.classList.contains('mpunct') && txt === ',';
+            const nextTok = tokens[idx + 1];
+            if (depth === 0 && isComma && nextTok && current.filter(n => !n.classList.contains('mspace')).length >= 3) {
+              groups.push(current);
+              current = [];
+            }
+          }
+        });
+        if (current.length) groups.push(current);
+        if (groups.length <= 1) return;
+
+        const frag = document.createDocumentFragment();
+        groups.forEach(grp => {
+          if (!grp.some(n => !n.classList.contains('mspace'))) {
+            const lastBase = frag.lastChild;
+            if (lastBase) grp.forEach(n => lastBase.appendChild(n));
+            return;
+          }
+          const newBase = document.createElement('span');
+          newBase.className = 'base';
+          if (strut) newBase.appendChild(strut.cloneNode(true));
+          grp.forEach(n => newBase.appendChild(n));
+          frag.appendChild(newBase);
+        });
+        katexHtml.replaceChild(frag, base);
+      });
+    }
+
+    function fitAllMath() {
+      document.querySelectorAll('.katex-display').forEach(disp => {
+        const katexEl = disp.querySelector(':scope > .katex');
+        if (!katexEl) return;
+        katexEl.style.fontSize = '';
+
+        const container = disp.closest(
+          '.formula-display, .concept-box, .callout, .solution-body, .q-statement, .question-card, .q-card, .module-section, td, th, body'
+        ) || disp.parentElement;
+        if (!container || container.offsetParent === null) return;
+
+        const cs = window.getComputedStyle(container);
+        const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+        const avail = Math.max(180, container.clientWidth - padX - 4);
+
+        if (katexEl.scrollWidth > avail) {
+          const katexHtml = katexEl.querySelector(':scope > .katex-html');
+          if (katexHtml) splitBaseAtBreakPoints(katexHtml);
+        }
+        if (katexEl.scrollWidth > avail) {
+          const scale = Math.max(0.60, Math.min(1, (avail / katexEl.scrollWidth) * 0.96));
+          katexEl.style.fontSize = scale.toFixed(3) + 'em';
+        }
+      });
+
+      document.querySelectorAll('.concept-box .katex, .question-card .katex, .q-card .katex, .callout .katex, .solution-body .katex').forEach(katexEl => {
+        if (katexEl.closest('.katex-display') || katexEl.closest('table')) return;
+        katexEl.style.fontSize = '';
+        const container = katexEl.closest('.concept-box, .callout, .solution-body, .q-opt, .question-card, .q-card');
+        if (!container || container.offsetParent === null) return;
+        const cs = window.getComputedStyle(container);
+        const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+        const avail = Math.max(160, container.clientWidth - padX - 4);
+        if (katexEl.scrollWidth > avail) {
+          const katexHtml = katexEl.querySelector(':scope > .katex-html');
+          if (katexHtml) {
+            splitBaseAtBreakPoints(katexHtml);
+            katexEl.classList.add('katex-inline-wrap');
+          }
+          if (katexEl.scrollWidth > avail) {
+            const scale = Math.max(0.68, Math.min(1, (avail / katexEl.scrollWidth) * 0.96));
+            katexEl.style.fontSize = scale.toFixed(3) + 'em';
+          }
+        }
+      });
+    }
+
+    window.__renderQuadMath = function () {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false},
+            {left: '\\(', right: '\\)', display: false},
+            {left: '\\[', right: '\\]', display: true}
+          ],
+          throwOnError: false
+        });
+      }
+      requestAnimationFrame(fitAllMath);
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const STORAGE_KEY = 'jee_quadratic_notes_progress_v1';
+      const FLAGS_KEY = 'jee_quadratic_notes_progress_v1_flags';
+      const THEME_KEY = 'jee_notes_theme_v1';
+
+      const topbar = document.querySelector('.topbar');
+      const sidebar = document.getElementById('sidebar');
+      const toggleSidebarBtn = document.getElementById('toggleSidebar');
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearch');
+      const filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
+      const toggleAllSolBtn = document.getElementById('toggleAllSolutions');
+      const resetProgressBtn = document.getElementById('resetProgress');
+      const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+      const recallModeBtn = document.getElementById('recallModeBtn');
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const checkboxes = document.querySelectorAll('.track-item');
+      const flagBtns = document.querySelectorAll('.flag-btn[data-qid]');
+      const progressText = document.getElementById('progressText');
+      const progressFill = document.getElementById('progressFill');
+      const filterables = document.querySelectorAll('.filterable');
+      const pyqSection = document.getElementById('sec-pyqs');
+      const noResults = document.getElementById('noResults');
+      const sections = document.querySelectorAll('section[id]');
+      const tocLinks = document.querySelectorAll('.toc-link');
+
+      let activeFilter = 'all';
+      let allExpanded = false;
+      let recallSuspendedForPrint = false;
+
+      function syncTopbarHeight() {
+        if (!topbar) return;
+        const h = topbar.offsetHeight;
+        document.documentElement.style.setProperty('--topbar-h', `${h}px`);
+        document.documentElement.style.setProperty('--topbar-height', `${h}px`);
+      }
+      syncTopbarHeight();
+      if (typeof ResizeObserver === 'function' && topbar) {
+        new ResizeObserver(syncTopbarHeight).observe(topbar);
+      }
+
+      // 1. Sidebar Toggle & Mobile Drawer (<= 960px)
+      const isMobileViewport = () => window.innerWidth <= 960;
+
+      toggleSidebarBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isMobileViewport()) {
+          sidebar.classList.toggle('mobile-open');
+        } else {
+          sidebar.classList.toggle('collapsed');
+          setTimeout(fitAllMath, 240);
+        }
+      });
+
+      sidebar.querySelectorAll('.toc-link').forEach(link => {
+        link.addEventListener('click', () => {
+          if (isMobileViewport()) {
+            sidebar.classList.remove('mobile-open');
+          }
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (isMobileViewport() && sidebar.classList.contains('mobile-open')) {
+          if (!sidebar.contains(e.target) && !toggleSidebarBtn.contains(e.target)) {
+            sidebar.classList.remove('mobile-open');
+          }
+        }
+      });
+
+      // 2. Sepia / Light Theme Persistence
+      function applyTheme(theme) {
+        const isSepia = theme === 'sepia';
+        document.body.classList.toggle('theme-sepia', isSepia);
+        if (themeToggleBtn) {
+          themeToggleBtn.classList.toggle('active', isSepia);
+          themeToggleBtn.setAttribute('aria-pressed', String(isSepia));
+          themeToggleBtn.textContent = isSepia ? '☀️ Light' : '🌗 Sepia';
+        }
+      }
+
+      let savedTheme = 'light';
+      try {
+        savedTheme = localStorage.getItem(THEME_KEY) || 'light';
+      } catch (e) {}
+      applyTheme(savedTheme);
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+          const nextTheme = document.body.classList.contains('theme-sepia') ? 'light' : 'sepia';
+          applyTheme(nextTheme);
+          try {
+            localStorage.setItem(THEME_KEY, nextTheme);
+          } catch (e) {}
+        });
+      }
+
+      // 3. Recall Blur Mode
+      function setRecallMode(enabled) {
+        document.body.classList.toggle('recall-mode', enabled);
+        if (recallModeBtn) {
+          recallModeBtn.classList.toggle('active', enabled);
+          recallModeBtn.setAttribute('aria-pressed', String(enabled));
+          recallModeBtn.textContent = enabled ? '👁️ Recall On' : '🙈 Recall Mode';
+        }
+      }
+
+      if (recallModeBtn) {
+        recallModeBtn.addEventListener('click', () => {
+          const next = !document.body.classList.contains('recall-mode');
+          setRecallMode(next);
+          if (!next) {
+            document.querySelectorAll('.revealed').forEach(el => el.classList.remove('revealed'));
+          }
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        if (!document.body.classList.contains('recall-mode')) return;
+        const target = e.target.closest('.final-ans-box, .final-ans, .recall-blur');
+        if (target) {
+          target.classList.toggle('revealed');
+        }
+      });
+
+      // 4. LocalStorage Progress Tracker
+      let savedState = {};
+      try {
+        savedState = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch (e) {
+        savedState = {};
+      }
+
+      function updateProgressUI() {
+        const total = checkboxes.length;
+        let checked = 0;
+        checkboxes.forEach(cb => {
+          const id = cb.dataset.id;
+          cb.checked = !!savedState[id];
+          if (cb.checked) checked++;
+          const qCard = cb.closest('.question-card, .q-card');
+          if (qCard) {
+            qCard.classList.toggle('solved', cb.checked);
+          }
+        });
+        const pct = total > 0 ? Math.round((checked / total) * 100) : 0;
+        progressText.textContent = `${checked}/${total} (${pct}%)`;
+        progressFill.style.width = `${pct}%`;
+      }
+
+      checkboxes.forEach(cb => {
+        cb.addEventListener('change', () => {
+          savedState[cb.dataset.id] = cb.checked;
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
+          } catch (e) {}
+          updateProgressUI();
+        });
+      });
+
+      resetProgressBtn.addEventListener('click', () => {
+        savedState = {};
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        updateProgressUI();
+      });
+
+      updateProgressUI();
+
+      // 5. Per-Question Re-attempt Flags Persistence
+      let flaggedState = {};
+      try {
+        flaggedState = JSON.parse(localStorage.getItem(FLAGS_KEY)) || {};
+      } catch (e) {
+        flaggedState = {};
+      }
+
+      function updateFlagsUI() {
+        flagBtns.forEach(btn => {
+          const qid = btn.dataset.qid;
+          const isFlagged = !!flaggedState[qid];
+          btn.classList.toggle('flagged', isFlagged);
+          btn.setAttribute('aria-pressed', String(isFlagged));
+          btn.textContent = isFlagged ? '🚩 Flagged' : '🚩 Flag';
+          const qCard = btn.closest('.question-card, .q-card');
+          if (qCard) {
+            qCard.classList.toggle('flagged', isFlagged);
+          }
+        });
+      }
+
+      flagBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = btn.dataset.qid;
+          if (flaggedState[qid]) {
+            delete flaggedState[qid];
+          } else {
+            flaggedState[qid] = true;
+          }
+          try {
+            localStorage.setItem(FLAGS_KEY, JSON.stringify(flaggedState));
+          } catch (e) {}
+          updateFlagsUI();
+          if (activeFilter === 'flagged') {
+            applyFilters();
+          }
+        });
+      });
+
+      updateFlagsUI();
+
+      // 6. ScrollSpy for Sidebar TOC
+      function updateScrollSpy() {
+        let currentId = '';
+        const offset = (topbar ? topbar.offsetHeight : 64) + 45;
+        sections.forEach(sec => {
+          if (!sec.classList.contains('hidden-by-filter') && window.scrollY >= sec.offsetTop - offset) {
+            currentId = sec.getAttribute('id');
+          }
+        });
+        tocLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+        });
+      }
+
+      window.addEventListener('scroll', updateScrollSpy, { passive: true });
+
+      // 7. Live Search, Syllabus Filtering & Cram Mode
+      function applyFilters() {
+        const query = searchInput.value.trim().toLowerCase();
+        clearSearchBtn.style.display = query.length > 0 ? 'block' : 'none';
+        document.body.classList.toggle('cram-mode', activeFilter === 'cram');
+
+        let visibleCount = 0;
+        let visibleQuestions = 0;
+
+        filterables.forEach(el => {
+          const tags = (el.dataset.tags || '').split(' ');
+          const isQuestion = el.dataset.q === 'true';
+
+          let matchesCategory = false;
+          if (activeFilter === 'all') {
+            matchesCategory = true;
+          } else if (activeFilter === 'cram') {
+            matchesCategory = !isQuestion;
+          } else if (activeFilter === 'pyq') {
+            matchesCategory = isQuestion;
+          } else if (activeFilter === 'flagged') {
+            const qid = el.dataset.qid || el.id || (el.querySelector('.flag-btn')?.dataset.qid);
+            matchesCategory = isQuestion && !!(qid && flaggedState[qid]);
+          } else {
+            matchesCategory = tags.includes(activeFilter);
+          }
+
+          const textContent = el.textContent.toLowerCase();
+          const matchesQuery = query === '' || textContent.includes(query);
+
+          if (matchesCategory && matchesQuery) {
+            el.classList.remove('hidden-by-filter');
+            visibleCount++;
+            if (isQuestion) visibleQuestions++;
+          } else {
+            el.classList.add('hidden-by-filter');
+          }
+        });
+
+        if (pyqSection) {
+          pyqSection.classList.toggle('hidden-by-filter', activeFilter === 'cram' || visibleQuestions === 0);
+        }
+        noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+        updateScrollSpy();
+        requestAnimationFrame(fitAllMath);
+      }
+
+      function resetAllFilters() {
+        searchInput.value = '';
+        activeFilter = 'all';
+        filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+        applyFilters();
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.dataset.filter;
+          applyFilters();
+        });
+      });
+
+      if (resetFiltersBtn) {
+        resetFiltersBtn.addEventListener('click', resetAllFilters);
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          searchInput.value = '';
+          applyFilters();
+        }
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        applyFilters();
+        searchInput.focus();
+      });
+
+      // Global '/' Shortcut to Focus Search & 'Escape' to Close Mobile Drawer
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isMobileViewport() && sidebar.classList.contains('mobile-open')) {
+          sidebar.classList.remove('mobile-open');
+          return;
+        }
+        if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          const activeEl = document.activeElement;
+          const tag = activeEl ? activeEl.tagName : '';
+          if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT' && !(activeEl && activeEl.isContentEditable)) {
+            e.preventDefault();
+            searchInput.focus();
+            searchInput.select();
+          }
+        }
+      });
+
+      // 8. Expand / Collapse All Solutions
+      toggleAllSolBtn.addEventListener('click', () => {
+        allExpanded = !allExpanded;
+        document.querySelectorAll('details.solution-details').forEach(det => {
+          det.open = allExpanded;
+        });
+        toggleAllSolBtn.textContent = allExpanded ? '⊟ Collapse All Solutions' : '⊞ Expand All Solutions';
+        requestAnimationFrame(fitAllMath);
+      });
+
+      // Re-fit formulas when opening individual solutions or resizing
+      document.addEventListener('toggle', e => {
+        if (e.target && e.target.tagName === 'DETAILS' && e.target.open) {
+          requestAnimationFrame(fitAllMath);
+        }
+      }, true);
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        if (!isMobileViewport()) {
+          sidebar.classList.remove('mobile-open');
+        }
+        syncTopbarHeight();
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(fitAllMath, 120);
+      });
+
+      window.addEventListener('beforeprint', () => {
+        document.querySelectorAll('details.solution-details').forEach(det => {
+          det.open = true;
+        });
+        if (document.body.classList.contains('recall-mode')) {
+          recallSuspendedForPrint = true;
+          document.body.classList.remove('recall-mode');
+        }
+        fitAllMath();
+      });
+
+      window.addEventListener('afterprint', () => {
+        if (recallSuspendedForPrint) {
+          document.body.classList.add('recall-mode');
+          recallSuspendedForPrint = false;
+        }
+      });
+
+      window.__renderQuadMath();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(fitAllMath);
+      }
+      window.addEventListener('load', () => {
+        syncTopbarHeight();
+        window.__renderQuadMath();
+        fitAllMath();
+      });
+    });
+
+    function expandAllAndPrint() {
+      document.querySelectorAll('details.solution-details').forEach(det => {
+        det.open = true;
+      });
+      fitAllMath();
+      window.print();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,2276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Structure of Atom — Complete Revision Notes (CBSE Class 12 & JEE Main/Adv)</title>
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '\\[', right: '\\]', display: true}
+      ],
+      throwOnError: false
+    });"></script>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --core-bg: #ecfdf5;
+      --core-text: #047857;
+      --core-border: #a7f3d0;
+      --jee-bg: #fff7ed;
+      --jee-text: #c2410c;
+      --jee-border: #fed7aa;
+      --trap-bg: #fef2f2;
+      --trap-text: #b91c1c;
+      --trap-border: #fecaca;
+      --ans-bg: #f0fdf4;
+      --ans-border: #86efac;
+      --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 0.75rem 1.25rem;
+    }
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 0.4rem 0.6rem;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-main);
+      font-size: 0.85rem;
+    }
+    .menu-btn:hover { background: var(--border); }
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* Controls & Search */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      flex: 1;
+      justify-content: flex-end;
+    }
+    .search-box {
+      position: relative;
+      min-width: 220px;
+      max-width: 320px;
+      flex: 1;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 0.45rem 0.75rem 0.45rem 2rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      background: var(--bg-page);
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .search-box input:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+    .search-icon {
+      position: absolute;
+      left: 0.65rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .filter-btn {
+      padding: 0.4rem 0.7rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { background: var(--bg-subtle); color: var(--text-main); }
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .print-btn {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--text-main);
+      background: var(--text-main);
+      color: #fff;
+      cursor: pointer;
+    }
+    .print-btn:hover { opacity: 0.9; }
+
+    /* Progress Bar Strip */
+    .progress-strip {
+      max-width: 1440px;
+      margin: 0.5rem auto 0;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
+    .progress-track {
+      flex: 1;
+      height: 7px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #059669, #1d4ed8);
+      transition: width 0.25s ease;
+    }
+    .reset-btn {
+      background: none;
+      border: none;
+      color: var(--trap-text);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Layout Container */
+    .layout {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 1.5rem;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+    .layout.sidebar-collapsed {
+      grid-template-columns: 1fr;
+    }
+    .layout.sidebar-collapsed .sidebar {
+      display: none;
+    }
+
+    /* Collapsible Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 6.2rem;
+      height: calc(100vh - 7.2rem);
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .sidebar-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .toc-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.82rem;
+      padding: 0.4rem 0.55rem;
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+    .toc-list a:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .toc-time {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* Main Content */
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      min-width: 0;
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+      border-top: 4px solid var(--primary);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+      align-items: center;
+    }
+    .hero-card h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.5rem;
+    }
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1rem;
+    }
+    .yt-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      padding: 0.22rem 0.55rem;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .yt-link:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .badge-core {
+      background: var(--core-bg);
+      color: var(--core-text);
+      border: 1px solid var(--core-border);
+    }
+    .badge-jee {
+      background: var(--jee-bg);
+      color: var(--jee-text);
+      border: 1px solid var(--jee-border);
+    }
+    .badge-pyq {
+      background: #f3e8ff;
+      color: #6b21a8;
+      border: 1px solid #d8b4fe;
+    }
+    .badge-concept {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+    }
+
+    /* Section Cards */
+    .module-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .module-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .module-title-wrap h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .mastery-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+    }
+    .mastery-check input {
+      width: 15px;
+      height: 15px;
+      accent-color: #059669;
+      cursor: pointer;
+    }
+    .mastery-check.checked {
+      background: var(--core-bg);
+      color: var(--core-text);
+      border-color: var(--core-border);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+    th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--text-main);
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid var(--border-strong);
+    }
+    td {
+      padding: 0.65rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8fafc; }
+
+    /* Concept Grids & Formula Boxes */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .concept-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+    }
+    .concept-box h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .formula-block {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-left: 3.5px solid var(--primary);
+      border-radius: 6px;
+      padding: 0.65rem 0.9rem;
+      margin: 0.65rem 0;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      overflow-x: auto;
+    }
+    ul.clean-list, ol.clean-list {
+      padding-left: 1.35rem;
+      margin: 0.5rem 0;
+    }
+    ul.clean-list li, ol.clean-list li {
+      margin-bottom: 0.4rem;
+      font-size: 0.92rem;
+    }
+
+    /* Callout Boxes: Exam Traps & Shortcuts */
+    .trap-box {
+      background: var(--trap-bg);
+      border: 1px solid var(--trap-border);
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      margin: 1rem 0;
+    }
+    .trap-title {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--trap-text);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .shortcut-box {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      margin: 1rem 0;
+    }
+    .shortcut-title {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.4rem;
+    }
+
+    /* Question & PYQ Cards */
+    .q-card {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 1.15rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s;
+    }
+    .q-card:hover { border-color: var(--primary); }
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+    .q-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .q-num {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--primary);
+    }
+    .q-statement {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-main);
+      margin-bottom: 0.75rem;
+    }
+    .q-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.45rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.88rem;
+    }
+    .q-opt {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    /* Collapsible Details Solution */
+    details.sol-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-page);
+      overflow: hidden;
+    }
+    details.sol-box summary {
+      padding: 0.55rem 0.9rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      user-select: none;
+      background: #f8fafc;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.sol-box summary::-webkit-details-marker { display: none; }
+    details.sol-box summary::after {
+      content: "▼ Show Step-by-Step Solution";
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+    details.sol-box[open] summary::after {
+      content: "▲ Hide Solution";
+    }
+    .sol-body {
+      padding: 0.95rem 1.1rem;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 0.9rem;
+    }
+    .final-ans {
+      margin-top: 0.75rem;
+      padding: 0.55rem 0.85rem;
+      background: var(--ans-bg);
+      border: 1px solid var(--ans-border);
+      border-radius: 6px;
+      font-weight: 700;
+      color: #065f46;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .hidden-by-filter { display: none !important; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar {
+        position: static;
+        height: auto;
+        max-height: 300px;
+      }
+    }
+
+    /* Print / Save as PDF Stylesheet */
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .topbar, .sidebar, .mastery-check, .controls, .progress-strip { display: none !important; }
+      .layout { display: block; padding: 0; }
+      .module-card, .hero-card, .q-card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+        margin-bottom: 1rem;
+      }
+      details.sol-box { display: block; }
+      details.sol-box summary { display: none; }
+      details.sol-box > .sol-body { display: block !important; }
+      a.yt-link { color: #000; border: 1px solid #999; background: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <button class="menu-btn" id="toggleSidebarBtn" title="Toggle Table of Contents">☰ TOC</button>
+        <div>
+          <div class="brand-title">STRUCTURE OF ATOM — One-Shot Revision</div>
+          <div class="brand-sub">JEE Wallah Lecture (05:35:05) • CBSE Class 12 &amp; JEE Main/Adv</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search formulas, tricks, PYQs, terms..." />
+        </div>
+        <div class="filter-group" id="filterGroup">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="core">CBSE + JEE Core</button>
+          <button class="filter-btn" data-filter="jee">JEE Advanced / Main</button>
+          <button class="filter-btn" data-filter="pyq">Questions &amp; PYQs Only</button>
+        </div>
+        <button class="print-btn" onclick="window.print()">🖨️ Print / PDF</button>
+      </div>
+    </div>
+
+    <div class="progress-strip">
+      <span id="progressText">Revision Mastery: 0 / 32 Completed (0%)</span>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <button class="reset-btn" id="resetProgressBtn">Reset Progress</button>
+    </div>
+  </header>
+
+  <div class="layout" id="mainLayout">
+    <!-- Collapsible Sidebar TOC -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-title">Lecture Navigation</div>
+      <ul class="toc-list">
+        <li><a href="#roadmap"><span>1. Syllabus &amp; Roadmap</span><span class="toc-time">[00:03:16]</span></a></li>
+        <li><a href="#mod-1"><span>2. Cathode &amp; Anode Rays</span><span class="toc-time">[00:11:56]</span></a></li>
+        <li><a href="#mod-2"><span>3. Properties of Charge</span><span class="toc-time">[00:25:07]</span></a></li>
+        <li><a href="#mod-3"><span>4. Thomson &amp; Rutherford</span><span class="toc-time">[00:32:27]</span></a></li>
+        <li><a href="#mod-4"><span>5. EM Waves &amp; Planck's Theory</span><span class="toc-time">[00:47:27]</span></a></li>
+        <li><a href="#mod-5"><span>6. Photoelectric Effect</span><span class="toc-time">[01:15:52]</span></a></li>
+        <li><a href="#mod-6"><span>7. Bohr's Atomic Model</span><span class="toc-time">[02:05:44]</span></a></li>
+        <li><a href="#mod-7"><span>8. Hydrogen Spectrum</span><span class="toc-time">[03:01:07]</span></a></li>
+        <li><a href="#mod-8"><span>9. de Broglie Wavelength</span><span class="toc-time">[03:43:51]</span></a></li>
+        <li><a href="#mod-9"><span>10. Heisenberg Uncertainty</span><span class="toc-time">[04:01:55]</span></a></li>
+        <li><a href="#mod-10"><span>11. Shapes &amp; Quantum Nos.</span><span class="toc-time">[04:41:03]</span></a></li>
+        <li><a href="#mod-11"><span>12. Filling Rules &amp; Config.</span><span class="toc-time">[04:59:50]</span></a></li>
+        <li><a href="#mod-12"><span>13. Schrödinger &amp; Radial Curves</span><span class="toc-time">[05:17:09]</span></a></li>
+        <li><a href="#pyq-bank"><span>14. Complete PYQ &amp; Example Bank (22 Qs)</span><span class="toc-time">[All]</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Revision Content -->
+    <main class="main-content">
+
+      <!-- Hero Summary -->
+      <section class="hero-card">
+        <div class="hero-meta">
+          <span class="badge badge-core">CBSE Class 12 Boards</span>
+          <span class="badge badge-jee">JEE Main &amp; Advanced</span>
+          <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw" target="_blank" rel="noopener">▶ Watch Full Lecture on YouTube</a>
+        </div>
+        <h1>Structure of Atom — Master Revision &amp; PYQ Compendium</h1>
+        <p class="hero-desc">
+          Complete, zero-omission lecture notes covering subatomic discovery, electromagnetic radiation, Planck's quantum theory, photoelectric effect, Bohr's model &amp; energy ladders, hydrogen emission spectrum, de Broglie matter waves, Heisenberg's uncertainty principle, quantum numbers, electronic configuration, and Schrödinger radial probability curves — paired with all <strong>22 worked examples &amp; JEE PYQs</strong>.
+        </p>
+      </section>
+
+      <!-- SECTION 1: SYLLABUS & WEIGHTAGE ROADMAP -->
+      <section class="module-card searchable" id="roadmap" data-tags="core jee">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <div>
+              <span class="badge badge-core">CBSE + JEE Core</span>
+              <span class="badge badge-jee">High Yield Roadmap</span>
+            </div>
+            <h2>1. Syllabus &amp; Weightage Roadmap</h2>
+          </div>
+          <label class="mastery-check"><input type="checkbox" data-id="m-roadmap"> Mastered</label>
+        </div>
+
+        <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:0.75rem;">
+          <strong>Exam Weightage Insight <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=196s" target="_blank">[00:03:16]</a>:</strong> Expect <strong>1–2 guaranteed questions</strong> (4–8 marks) in JEE Main &amp; Advanced (plus overlap with Modern Physics). The top 4 high-yield pillars are <strong>Bohr's Model</strong>, <strong>Hydrogen Emission Spectrum</strong>, <strong>de Broglie &amp; Heisenberg</strong>, and <strong>Quantum Numbers &amp; Radial Nodes</strong>.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Module</th>
+                <th>Topics Covered</th>
+                <th>Syllabus Tag</th>
+                <th>Priority (Board vs. JEE)</th>
+                <th>Timestamp Jump</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Discovery of Subatomic Particles</strong></td>
+                <td>Cathode ray discharge tube, perforated cathode, Anode (canal) rays, $e/m$ invariance vs. dependence on gas</td>
+                <td><span class="badge badge-core">CBSE + JEE Core</span></td>
+                <td>Board: Medium | JEE: Low–Med</td>
+                <td><a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=716s" target="_blank">[00:11:56]</a></td>
+              </tr>
+              <tr>
+                <td><strong>2. Electrostatics &amp; Charge Properties</strong></td>
+                <td>Quantization $q=ne$, Coulomb force, Electrostatic PE, Acceleration through $V$ volts</td>
+                <td><span class="badge badge-jee">JEE Main &amp; Adv</span></td>
+                <td>Board: Low | JEE: High (Foundational)</td>
+                <td><a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=1507s" target="_blank">[00:25:07]</a></td>
+              </tr>
+              <tr>
+                <td><strong>3. Thomson &amp; Rutherford Models</strong></td>
+                <td>Plum-pudding model, $\alpha$-scattering, nuclear size $R = R_0 A^{1/3}$ ($10^{-15}\text{ m} = 1\text{ fm} = 10^{-3}\text{ pm}$)</td>
+                <td><span class="badge badge-core">CBSE + JEE Core</span></td>
+                <td>Board: High | JEE: Medium</td>
+                <td><a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=1947s" target="_blank">[00:32:27]</a></td>
+              </tr>
+              <tr>
+                <td><strong>4. EM Waves &amp; Planck's Quantum Theory</strong></td>
+                <td>Wave parameters ($\lambda, \nu, \bar{\nu}$), EM spectrum, Blackbody radiation, $E = h\nu = hc/\lambda$</td>
+                <td><span class="badge badge-core">CBSE + JEE Core</span></td>
+                <td>Board: High | JEE: High</td>
+                <td><a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=2847s" target="_blank">[00:47:27]</a></td>
+              </tr>
+              <tr>
+                <td><strong>5. Photoelectric Effect</strong></td>
+                <td>Work function $W_0 = h\nu_0$, no time lag, intensity vs. frequency graphs, $E(\text{eV}) = 1240/\lambda(\text{nm})$</td>
+                <td><span class="badge badge-core">CBSE + JEE Core</span></td>
+                <td>Board: High | JEE: Very High</td>
+                <td><a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=4552s" target="_blank">[01:15:52]</a></td>
+              </tr>
+              <tr>
+                <td><strong>6. Bohr's Atomic Model</strong></td>
+                <td>Postulates, $r_n, v_n, E_n$, $KE/PE/TE$ ratios, Time period, frequency, centripetal acceleration, 7-level energy ladder</td>
+                <td><span class="badge badge-core">CBSE + JEE Core</span></td>
+                <td>Board: Very High | JEE: Very High</td>
+                <td><a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=7544s" target="_blank">[02:05:44]</a></td>
+              </tr>
+              <tr>
+                <td><strong>7. Hydrogen Emission Spectrum</strong></td>
+                <td>Line vs. Band spectra, Rydberg formula, Lyman–Humphrey series, First/Last/Longest/Shortest line, Unique lines</td>
+                <td><span class="badge badge-core">CBSE + JEE Core</span></td>
+                <td>Board: Very High | JEE: Very High</td>
+                <td><a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=10867s" target="_blank">[03:01:07]</a></td>
+              </tr>
+              <tr>
+                <td><strong>8. de Broglie Matter Waves</strong></td>
+                <td>$\lambda = h/mv = 2\pi r/n = h/\sqrt{2mKE} = h/\sqrt{2mqV}$, shortcuts for $e^-, p^+, \alpha$</td>
+                <td><span class="badge badge-core">CBSE + JEE Core</span></td>
+                <td>Board: High | JEE: Very High</td>
+                <td><a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=13431s" target="_blank">[03:43:51]</a></td>
+              </tr>
+              <tr>
+                <td><strong>9. Heisenberg's Uncertainty Principle</strong></td>
+                <td>$\Delta x \cdot \Delta p \ge h/4\pi$, $\Delta x \cdot \Delta v \ge h/4\pi m$, $\Delta E \cdot \Delta t \ge h/4\pi$</td>
+                <td><span class="badge badge-core">CBSE + JEE Core</span></td>
+                <td>Board: High | JEE: High</td>
+                <td><a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=14515s" target="_blank">[04:01:55]</a></td>
+              </tr>
+              <tr>
+                <td><strong>10. Orbital Shapes &amp; Quantum Numbers</strong></td>
+                <td>$s, p, d$ lobes (axial vs. non-axial $d$), $n, l, m_l, m_s$, orbital/spin angular momentum, $\mu = \sqrt{n(n+2)}\text{ BM}$</td>
+                <td><span class="badge badge-core">CBSE + JEE Core</span></td>
+                <td>Board: Very High | JEE: Very High</td>
+                <td><a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=16863s" target="_blank">[04:41:03]</a></td>
+              </tr>
+              <tr>
+                <td><strong>11. Electronic Configuration Rules</strong></td>
+                <td>Pauli exclusion, Aufbau $(n+l)$ rule, Hund's rule, Exchange energy stability ($\text{Cr } 3d^5 4s^1$, $\text{Cu } 3d^{10} 4s^1$)</td>
+                <td><span class="badge badge-core">CBSE + JEE Core</span></td>
+                <td>Board: Very High | JEE: High</td>
+                <td><a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=17990s" target="_blank">[04:59:50]</a></td>
+              </tr>
+              <tr>
+                <td><strong>12. Schrödinger Equation &amp; Radial Curves</strong></td>
+                <td>$\psi$ vs. $\psi^2$ vs. $4\pi r^2 dr \psi^2$, radial nodes $(n-l-1)$, angular nodes $(l)$, polynomial degree extraction</td>
+                <td><span class="badge badge-jee">JEE Main &amp; Adv</span></td>
+                <td>Board: Low | JEE: Very High</td>
+                <td><a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=19029s" target="_blank">[05:17:09]</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MODULE 1: CATHODE & ANODE RAYS -->
+      <section class="module-card searchable" id="mod-1" data-tags="core">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <div>
+              <span class="badge badge-core">CBSE + JEE Core</span>
+              <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=716s" target="_blank">[00:11:56]</a>
+            </div>
+            <h2>2. Discovery of Subatomic Particles: Cathode &amp; Anode Rays</h2>
+          </div>
+          <label class="mastery-check"><input type="checkbox" data-id="m-1"> Mastered</label>
+        </div>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h3>Cathode Ray Discharge Tube <span class="badge badge-core">Core</span></h3>
+            <ul class="clean-list">
+              <li><strong>Operating Conditions:</strong> Very low pressure ($\approx 10^{-4}\text{ mmHg}$) and very high voltage ($\approx 10,000\text{ V}$).</li>
+              <li><strong>Origin Mechanism:</strong> High potential ejects primary electrons ($e_M^-$) from the cathode metal. These collide with and ionize gas molecules ($G \to G^+ + e_G^-$). Both $e_M^-$ and $e_G^-$ accelerate toward the anode as <strong>Cathode Rays</strong>, producing a fluorescent glow behind the anode.</li>
+              <li><strong>Key Properties:</strong> Travel in straight lines (cast sharp shadows); deflected toward the positive plate in an electric field (negatively charged); deflected by magnetic fields; rotate a light paddle wheel (possess mass &amp; momentum); ionize gases; generate <strong>X-rays</strong> upon striking heavy metals ($\text{Cu, Mo, W}$).</li>
+            </ul>
+          </div>
+
+          <div class="concept-box">
+            <h3>Anode Rays (Canal Rays) <span class="badge badge-core">Core</span></h3>
+            <ul class="clean-list">
+              <li><strong>Origin Mechanism:</strong> Formed in the discharge space between electrodes when gas molecules lose electrons ($A \to A^+ + e^-$, $B \to B^+ + e^-$). They do <em>not</em> originate from the anode metal.</li>
+              <li><strong>Detection:</strong> Using a <strong>perforated cathode</strong>, these positively charged gaseous cations pass through the holes and create a glow behind the cathode.</li>
+              <li><strong>Specific Charge ($e/m$):</strong>
+                <div class="formula-block">
+                  $$\left(\frac{e}{m}\right)_{\text{Cathode Rays}} = \text{Constant (Independent of gas &amp; electrode)}$$
+                  $$\left(\frac{e}{m}\right)_{\text{Anode Rays}} = \text{Variable (Depends on nature of gas)}$$
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="trap-box">
+          <div class="trap-title">⚠️ Exam Trap: Why is $e/m$ constant for Cathode Rays but variable for Anode Rays?</div>
+          <p style="font-size:0.9rem;">
+            Regardless of whether gas $A$ or gas $B$ is inside the tube, cathode rays are always a beam of identical <strong>electrons</strong> ($e/m = 1.7588 \times 10^{11}\text{ C kg}^{-1}$). Conversely, anode rays are beams of residual <strong>gaseous cations</strong> ($A^+, B^+, C^{2+}$) whose masses differ with the gas taken. Maximum $e/m$ for anode rays occurs when $\text{H}_2$ gas is used (protons, $\text{H}^+$).
+          </p>
+        </div>
+      </section>
+
+      <!-- MODULE 2: PROPERTIES OF CHARGE -->
+      <section class="module-card searchable" id="mod-2" data-tags="jee">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <div>
+              <span class="badge badge-jee">JEE Main &amp; Advanced</span>
+              <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=1507s" target="_blank">[00:25:07]</a>
+            </div>
+            <h2>3. Essential Electrostatics &amp; Properties of Charge</h2>
+          </div>
+          <label class="mastery-check"><input type="checkbox" data-id="m-2"> Mastered</label>
+        </div>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h3>1. Quantization &amp; Polarity</h3>
+            <div class="formula-block">$$q = \pm n e \quad (n \in \mathbb{Z}^+, \; e = 1.6 \times 10^{-19}\text{ C})$$</div>
+            <p style="font-size:0.88rem;">Charge exists in two types: Negative ($-1.6 \times 10^{-19}\text{ C}$, excess $e^-$) and Positive ($+1.6 \times 10^{-19}\text{ C}$, deficit of $e^-$).</p>
+          </div>
+
+          <div class="concept-box">
+            <h3>2. Coulombic Force &amp; Potential Energy</h3>
+            <div class="formula-block">
+              $$F = \frac{k q_1 q_2}{r^2}, \quad U = \frac{k q_1 q_2}{r}$$
+              $$k = \frac{1}{4\pi\varepsilon_0} = 9 \times 10^9\text{ N m}^2\text{ C}^{-2}$$
+            </div>
+            <p style="font-size:0.88rem;"><strong>Sign Convention:</strong> $U &gt; 0$ for repulsive systems (same sign); $U &lt; 0$ for attractive systems (opposite sign, e.g., electron-nucleus).</p>
+          </div>
+
+          <div class="concept-box">
+            <h3>3. Acceleration Through Potential $V$</h3>
+            <div class="formula-block">
+              $$KE = \frac{1}{2}mv^2 = qV \implies v = \sqrt{\frac{2qV}{m}}$$
+            </div>
+            <p style="font-size:0.88rem;">Negative charges accelerate toward <strong>higher potential</strong>; positive charges accelerate toward <strong>lower potential</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 3: THOMSON & RUTHERFORD MODELS -->
+      <section class="module-card searchable" id="mod-3" data-tags="core jee">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <div>
+              <span class="badge badge-core">CBSE + JEE Core</span>
+              <span class="badge badge-jee">JEE Main &amp; Adv</span>
+              <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=1947s" target="_blank">[00:32:27]</a>
+            </div>
+            <h2>4. Thomson &amp; Rutherford Atomic Models &amp; Nuclear Size</h2>
+          </div>
+          <label class="mastery-check"><input type="checkbox" data-id="m-3"> Mastered</label>
+        </div>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h3>Thomson's Plum-Pudding Model <span class="badge badge-core">Core</span></h3>
+            <ul class="clean-list">
+              <li>Atom is a uniform sphere of <strong>diffused positive charge</strong> with negatively charged electrons embedded inside like seeds in a watermelon.</li>
+              <li>Explains overall electrical neutrality of the atom, but fails to explain Rutherford's large-angle $\alpha$-scattering.</li>
+            </ul>
+          </div>
+
+          <div class="concept-box">
+            <h3>Rutherford's Nuclear Model <span class="badge badge-core">Core</span></h3>
+            <ul class="clean-list">
+              <li><strong>Observations ($\alpha$-gold foil):</strong> Most $\alpha$-particles pass undeflected (atom is mostly empty space); a tiny fraction deflect by large angles or rebound $180^\circ$ (dense, positively charged <strong>Nucleus</strong> at center).</li>
+              <li><strong>Dynamic Stability Postulate:</strong> Electrons revolve around the nucleus; outward <strong>centrifugal force</strong> balances inward electrostatic attraction.</li>
+              <li><strong>Drawbacks:</strong> Violates Maxwell's electromagnetic theory (accelerating charge must radiate energy and spiral into the nucleus); cannot explain discrete line spectra of hydrogen.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="formula-block">
+          $$\text{Nuclear Radius: } R = R_0 A^{1/3} \quad \left(R_0 \approx 1.1 \times 10^{-13}\text{ cm to } 1.44 \times 10^{-13}\text{ cm} \approx 1.3\text{ fm}\right)$$
+          $$\text{Order of Nuclear Size} \sim 10^{-15}\text{ m} = 10^{-13}\text{ cm} = 1\text{ fermi (fm)} = 10^{-3}\text{ pm} \quad \big|\quad \text{Order of Atomic Size} \sim 10^{-10}\text{ m} = 10^{-8}\text{ cm} = 1\text{ \AA}$$
+        </div>
+
+        <div class="trap-box">
+          <div class="trap-title">⚠️ Exam Trap: Centrifugal Force Origin &amp; Nuclear Order</div>
+          <p style="font-size:0.9rem;">
+            1. Students often assume balancing centrifugal force ($mv^2/r = kZe^2/r^2$) originated in Bohr's model — it was actually introduced in <strong>Rutherford's model</strong> <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=2277s" target="_blank">[00:37:57]</a>.<br/>
+            2. Removing $1e^-$ from $\text{H}$ leaves a bare proton ($\text{H}^+$), i.e., a <strong>nucleus</strong> of radius $\sim 10^{-3}\text{ pm}$ (not $100\text{ pm}$). Also, free $\text{H}^+$ does not exist independently in solution; it exists in combined form ($\text{H}_3\text{O}^+$).
+          </p>
+        </div>
+      </section>
+
+      <!-- MODULE 4: EM RADIATIONS & PLANCK'S QUANTUM THEORY -->
+      <section class="module-card searchable" id="mod-4" data-tags="core jee">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <div>
+              <span class="badge badge-core">CBSE + JEE Core</span>
+              <span class="badge badge-jee">JEE Main &amp; Adv</span>
+              <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=2847s" target="_blank">[00:47:27]</a>
+            </div>
+            <h2>5. Electromagnetic Radiations, Blackbody &amp; Planck's Quantum Theory</h2>
+          </div>
+          <label class="mastery-check"><input type="checkbox" data-id="m-4"> Mastered</label>
+        </div>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h3>Wave Nature of EM Radiations <span class="badge badge-core">Core</span></h3>
+            <ul class="clean-list">
+              <li>Oscillating electric ($\vec{E}$) and magnetic ($\vec{B}$) fields are mutually perpendicular to each other and to the direction of propagation.</li>
+              <li>All EM waves travel in vacuum at speed $c = 3 \times 10^8\text{ m s}^{-1}$:
+                <div class="formula-block">
+                  $$c = \nu \lambda \implies \nu_1 \lambda_1 = \nu_2 \lambda_2$$
+                  $$\text{Wave number: } \bar{\nu} = \frac{1}{\lambda} \quad (\text{units: m}^{-1}\text{ or cm}^{-1})$$
+                </div>
+              </li>
+              <li><strong>Decreasing $\lambda$ / Increasing $\nu$ &amp; Energy:</strong><br/>
+                $\text{Radio} &gt; \text{Microwave} &gt; \text{IR} &gt; \text{Visible (VIBGYOR)} &gt; \text{UV} &gt; \text{X-rays} &gt; \gamma\text{-rays}$
+              </li>
+              <li><strong>Visible Spectrum Order:</strong> $\lambda_{\text{Red}} &gt; \lambda_{\text{Yellow}} &gt; \lambda_{\text{Blue}} &gt; \lambda_{\text{Violet}}$; conversely $\nu_{\text{Violet}} &gt; \nu_{\text{Blue}} &gt; \nu_{\text{Yellow}} &gt; \nu_{\text{Red}}$.</li>
+            </ul>
+          </div>
+
+          <div class="concept-box">
+            <h3>Blackbody &amp; Planck's Quantum Theory <span class="badge badge-core">Core</span></h3>
+            <ul class="clean-list">
+              <li><strong>Blackbody Radiation:</strong> An ideal absorber and emitter of all frequencies. As temperature increases ($T_2 &gt; T_1$), the peak intensity shifts toward <strong>shorter wavelengths</strong> ($\lambda_{\max} \propto 1/T$, Wien's displacement): Red $\to$ Yellow $\to$ White $\to$ Blue.</li>
+              <li><strong>Planck's Postulate:</strong> Energy is absorbed or emitted discontinuously in discrete packets called <strong>quanta</strong> (or <strong>photons</strong> for light).
+                <div class="formula-block">
+                  $$E_{\text{photon}} = h\nu = \frac{hc}{\lambda} = hc\bar{\nu}$$
+                  $$E_{\text{total}} = n \cdot \frac{hc}{\lambda} \quad (h = 6.626 \times 10^{-34}\text{ J s})$$
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 5: PHOTOELECTRIC EFFECT -->
+      <section class="module-card searchable" id="mod-5" data-tags="core jee">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <div>
+              <span class="badge badge-core">CBSE + JEE Core</span>
+              <span class="badge badge-jee">High Yield JEE</span>
+              <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=4552s" target="_blank">[01:15:52]</a>
+            </div>
+            <h2>6. Photoelectric Effect</h2>
+          </div>
+          <label class="mastery-check"><input type="checkbox" data-id="m-5"> Mastered</label>
+        </div>
+
+        <ul class="clean-list">
+          <li><strong>Definition:</strong> Instantaneous ejection of electrons (photoelectrons) from low-ionization-energy metals ($\text{Cs, Rb, K}$) when light of frequency $\nu \ge \nu_0$ strikes the surface.</li>
+          <li><strong>Four Key Experimental Laws:</strong>
+            <ol class="clean-list">
+              <li><strong>No Time Lag:</strong> Electrons eject immediately upon impact if $\nu \ge \nu_0$; if $\nu &lt; \nu_0$, no ejection occurs regardless of intensity or exposure duration.</li>
+              <li><strong>Threshold Condition:</strong> Each metal has a characteristic minimum threshold frequency ($\nu_0$), maximum threshold wavelength ($\lambda_0 = c/\nu_0$), and work function ($W_0 = h\nu_0 = hc/\lambda_0$).</li>
+              <li><strong>Intensity / Brightness Effect:</strong> Number of photoelectrons ejected per second (<strong>photoelectric current</strong>) $\propto$ Intensity (number of incident photons). <em>Intensity does NOT affect $KE_{\max}$ of photoelectrons.</em></li>
+              <li><strong>Frequency Effect:</strong> $KE_{\max}$ increases linearly with incident frequency $\nu$ for $\nu &gt; \nu_0$. <em>Frequency does NOT affect photocurrent (at constant photon flux).</em></li>
+            </ol>
+          </li>
+        </ul>
+
+        <div class="formula-block">
+          $$\text{Einstein's Photoelectric Equation: } h\nu = W_0 + KE_{\max} \implies \frac{hc}{\lambda} = \frac{hc}{\lambda_0} + \frac{1}{2}mv_{\max}^2 = h\nu_0 + \frac{p^2}{2m}$$
+        </div>
+
+        <div class="shortcut-box">
+          <div class="shortcut-title">⚡ Super-Fast Calculation Shortcut [01:48:02]</div>
+          <p style="font-size:0.9rem;">
+            Convert photon wavelength directly from nanometers ($\text{nm}$) to energy in electron-volts ($\text{eV}$) without multiplying $h$, $c$, and dividing by $1.6 \times 10^{-19}$:
+            $$E\,(\text{eV}) \approx \frac{1240}{\lambda\,(\text{nm})} \quad \text{or} \quad E\,(\text{eV}) \approx \frac{12400}{\lambda\,(\text{\AA})}$$
+            <em>Note:</em> $1\text{ eV} = 1.6 \times 10^{-19}\text{ J}$ and $1\text{ eV/atom} = 96.485\text{ kJ mol}^{-1}$.
+          </p>
+        </div>
+      </section>
+
+      <!-- MODULE 6: BOHR'S ATOMIC MODEL -->
+      <section class="module-card searchable" id="mod-6" data-tags="core jee">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <div>
+              <span class="badge badge-core">CBSE + JEE Core</span>
+              <span class="badge badge-jee">Highest Yield Pillar</span>
+              <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=7544s" target="_blank">[02:05:44]</a>
+            </div>
+            <h2>7. Bohr's Atomic Model &amp; Energy Level Ladder</h2>
+          </div>
+          <label class="mastery-check"><input type="checkbox" data-id="m-6"> Mastered</label>
+        </div>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h3>Bohr's Three Postulates <span class="badge badge-core">Core</span></h3>
+            <ol class="clean-list">
+              <li><strong>Stationary Orbits:</strong> Electrons revolve only in certain permitted circular orbits without radiating energy.</li>
+              <li><strong>Angular Momentum Quantization:</strong> Only those orbits are permitted where orbital angular momentum is an integral multiple of $h/2\pi$:
+                $$L = mvr = \frac{nh}{2\pi} \quad (n = 1, 2, 3, \dots)$$
+              </li>
+              <li><strong>Frequency / Transition Rule:</strong> Energy is absorbed ($n_1 \to n_2$, $n_2 &gt; n_1$) or emitted ($n_2 \to n_1$) as a single photon of energy:
+                $$\Delta E = E_{n_2} - E_{n_1} = h\nu = \frac{hc}{\lambda}$$
+              </li>
+            </ol>
+          </div>
+
+          <div class="concept-box">
+            <h3>Master Bohr Formulas (1-Electron Species) <span class="badge badge-core">Core</span></h3>
+            <div class="formula-block">
+              $$r_n = \frac{n^2 h^2}{4\pi^2 m k Z e^2} = 0.529\,\frac{n^2}{Z}\text{ \AA} = a_0\,\frac{n^2}{Z} \quad \left(r_n \propto \frac{n^2}{Z}\right)$$
+              $$v_n = \frac{2\pi k Z e^2}{nh} = 2.18 \times 10^6\,\frac{Z}{n}\text{ m s}^{-1} \quad \left(v_n \propto \frac{Z}{n}\right)$$
+              $$E_n = -\frac{2\pi^2 m k^2 Z^2 e^4}{n^2 h^2} = -13.6\,\frac{Z^2}{n^2}\text{ eV/atom} = -2.18 \times 10^{-18}\,\frac{Z^2}{n^2}\text{ J/atom}$$
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h3>Energy Relationships <span class="badge badge-jee">JEE Main/Adv</span></h3>
+            <div class="formula-block">
+              $$KE_n = +\frac{1}{2}\frac{kZe^2}{r_n}, \quad PE_n = -\frac{kZe^2}{r_n}, \quad TE_n = -\frac{1}{2}\frac{kZe^2}{r_n}$$
+              $$KE_n = -TE_n \quad \big|\quad PE_n = 2\,TE_n \quad \big|\quad PE_n = -2\,KE_n$$
+            </div>
+            <p style="font-size:0.86rem;">Alternative KE form <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=10042s" target="_blank">[02:47:22]</a>: $KE_n = \dfrac{n^2 h^2}{8\pi^2 m r_n^2}$.</p>
+          </div>
+
+          <div class="concept-box">
+            <h3>Kinematic Scaling Laws <span class="badge badge-jee">JEE Main/Adv</span></h3>
+            <div class="formula-block">
+              $$\text{Time Period: } T_n = \frac{2\pi r_n}{v_n} \propto \frac{n^3}{Z^2}$$
+              $$\text{Revolution Frequency: } f_n = \frac{1}{T_n} \propto \frac{Z^2}{n^3}$$
+              $$\text{Centripetal Accel. / Force: } a_n = \frac{v_n^2}{r_n} \propto \frac{Z^3}{n^4}, \quad F_c \propto \frac{Z^3}{n^4}$$
+            </div>
+          </div>
+        </div>
+
+        <div class="shortcut-box">
+          <div class="shortcut-title">⚡ Memorize the 7-Level Hydrogenic Energy Ladder [02:53:00]</div>
+          <p style="font-size:0.88rem; margin-bottom:0.5rem;">Avoid dividing $13.6$ by $n^2$ in the exam hall. Memorize these 7 values and multiply by $Z^2$:</p>
+          <div class="table-wrap" style="margin:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Shell ($n$)</th>
+                  <th>State Name</th>
+                  <th>$E_n$ ($\text{eV}$) for $\text{H}$ ($Z=1$)</th>
+                  <th>General $E_n$ ($\text{eV}$)</th>
+                  <th>Gap from $n=1$ ($\Delta E_{n\to 1}$ for $\text{H}$)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>$n = 1$</td><td>Ground State</td><td>$-13.6\text{ eV}$</td><td>$-13.6\,Z^2$</td><td>$0\text{ eV}$</td></tr>
+                <tr><td>$n = 2$</td><td>1st Excited State</td><td>$-3.4\text{ eV}$</td><td>$-3.4\,Z^2$</td><td>$10.2\text{ eV}$</td></tr>
+                <tr><td>$n = 3$</td><td>2nd Excited State</td><td>$-1.51\text{ eV}$</td><td>$-1.51\,Z^2$</td><td>$12.09\text{ eV}$</td></tr>
+                <tr><td>$n = 4$</td><td>3rd Excited State</td><td>$-0.85\text{ eV}$</td><td>$-0.85\,Z^2$</td><td>$12.75\text{ eV}$</td></tr>
+                <tr><td>$n = 5$</td><td>4th Excited State</td><td>$-0.54\text{ eV}$</td><td>$-0.54\,Z^2$</td><td>$13.06\text{ eV}$</td></tr>
+                <tr><td>$n = 6$</td><td>5th Excited State</td><td>$-0.38\text{ eV}$</td><td>$-0.38\,Z^2$</td><td>$13.22\text{ eV}$</td></tr>
+                <tr><td>$n = 7$</td><td>6th Excited State</td><td>$-0.28\text{ eV}$</td><td>$-0.28\,Z^2$</td><td>$13.32\text{ eV}$</td></tr>
+                <tr><td>$n = \infty$</td><td>Ionized / Free $e^-$</td><td>$0\text{ eV}$</td><td>$0\text{ eV}$</td><td>$13.6\text{ eV}$ (Ionization Energy)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="trap-box">
+          <div class="trap-title">⚠️ Exam Traps: Single-Electron Restriction &amp; "Excited State" Terminology</div>
+          <p style="font-size:0.9rem;">
+            1. <strong>Single-Electron Systems Only:</strong> Bohr's formulas apply ONLY to 1-electron species ($\text{H}, \text{He}^+, \text{Li}^{2+}, \text{Be}^{3+}$). Never apply them to neutral $\text{He}, \text{Li}, \text{Be}$.<br/>
+            2. <strong>"k-th Excited State" means $n = k + 1$:</strong> 1st excited state is $n=2$; 5th excited state is $n=6$. Also, bound electron total energy is always <strong>negative</strong> ($E_n &lt; 0$).
+          </p>
+        </div>
+      </section>
+
+      <!-- MODULE 7: HYDROGEN EMISSION SPECTRUM -->
+      <section class="module-card searchable" id="mod-7" data-tags="core jee">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <div>
+              <span class="badge badge-core">CBSE + JEE Core</span>
+              <span class="badge badge-jee">High Yield JEE</span>
+              <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=10867s" target="_blank">[03:01:07]</a>
+            </div>
+            <h2>8. Atomic Spectra &amp; Hydrogen Emission Series</h2>
+          </div>
+          <label class="mastery-check"><input type="checkbox" data-id="m-7"> Mastered</label>
+        </div>
+
+        <ul class="clean-list">
+          <li><strong>Classification of Spectra:</strong>
+            <ul>
+              <li><em>Continuous Emission Spectrum:</em> White light / incandescent solids — all wavelengths merge seamlessly (VIBGYOR).</li>
+              <li><em>Discrete Line Spectrum:</em> Characteristic of <strong>atoms</strong> (e.g., atomic $\text{H}$) — sharp bright lines separated by dark spaces.</li>
+              <li><em>Discrete Band Spectrum:</em> Characteristic of <strong>molecules</strong> — closely spaced groups of lines forming colored bands.</li>
+              <li><em>Absorption Spectrum:</em> Continuous background interrupted by dark lines at wavelengths absorbed by the sample.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="formula-block">
+          $$\text{Rydberg Formula: } \bar{\nu} = \frac{1}{\lambda} = R_H Z^2 \left(\frac{1}{n_1^2} - \frac{1}{n_2^2}\right) \quad \left(R_H = 109,677\text{ cm}^{-1} \approx 1.097 \times 10^7\text{ m}^{-1}, \; \frac{1}{R_H} \approx 911.6\text{ \AA}\right)$$
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Spectral Series</th>
+                <th>Lower ($n_1$)</th>
+                <th>Upper ($n_2$)</th>
+                <th>EM Region</th>
+                <th>First / Longest Line ($\lambda_{\max}, E_{\min}$)</th>
+                <th>Last / Shortest Line ($\lambda_{\min}, E_{\max}$)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Lyman</strong></td>
+                <td>$1$</td>
+                <td>$2, 3, \dots, \infty$</td>
+                <td>Ultraviolet (UV)</td>
+                <td>$2 \to 1$ ($\lambda = \frac{4}{3R_H Z^2}$, $\Delta E = 10.2 Z^2\text{ eV}$)</td>
+                <td>$\infty \to 1$ ($\lambda = \frac{1}{R_H Z^2}$, $\Delta E = 13.6 Z^2\text{ eV}$)</td>
+              </tr>
+              <tr>
+                <td><strong>Balmer</strong></td>
+                <td>$2$</td>
+                <td>$3, 4, \dots, \infty$</td>
+                <td>Visible</td>
+                <td>$3 \to 2$ ($\lambda = \frac{36}{5R_H Z^2}$, $\Delta E = 1.89 Z^2\text{ eV}$)</td>
+                <td>$\infty \to 2$ ($\lambda = \frac{4}{R_H Z^2}$, $\Delta E = 3.4 Z^2\text{ eV}$)</td>
+              </tr>
+              <tr>
+                <td><strong>Paschen</strong></td>
+                <td>$3$</td>
+                <td>$4, 5, \dots, \infty$</td>
+                <td>Infrared (IR)</td>
+                <td>$4 \to 3$ ($\lambda = \frac{144}{7R_H Z^2}$)</td>
+                <td>$\infty \to 3$ ($\lambda = \frac{9}{R_H Z^2}$)</td>
+              </tr>
+              <tr>
+                <td><strong>Brackett</strong></td>
+                <td>$4$</td>
+                <td>$5, 6, \dots, \infty$</td>
+                <td>Infrared (IR)</td>
+                <td>$5 \to 4$ ($\lambda = \frac{400}{9R_H Z^2}$)</td>
+                <td>$\infty \to 4$ ($\lambda = \frac{16}{R_H Z^2}$)</td>
+              </tr>
+              <tr>
+                <td><strong>Pfund</strong></td>
+                <td>$5$</td>
+                <td>$6, 7, \dots, \infty$</td>
+                <td>Infrared (IR)</td>
+                <td>$6 \to 5$ ($\lambda = \frac{900}{11R_H Z^2}$)</td>
+                <td>$\infty \to 5$ ($\lambda = \frac{25}{R_H Z^2}$)</td>
+              </tr>
+              <tr>
+                <td><strong>Humphrey</strong></td>
+                <td>$6$</td>
+                <td>$7, 8, \dots, \infty$</td>
+                <td>Far Infrared (IR)</td>
+                <td>$7 \to 6$ ($\lambda = \frac{1764}{13R_H Z^2}$)</td>
+                <td>$\infty \to 6$ ($\lambda = \frac{36}{R_H Z^2}$)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="formula-block">
+          $$\text{Maximum Unique Spectral Lines (Sample of Atoms):}$$
+          $$\text{From } n \to 1 \text{ (Ground State): } N_{\text{lines}} = \frac{n(n-1)}{2} \quad \Big|\quad \text{From } n_2 \to n_1: N_{\text{lines}} = \frac{\Delta n(\Delta n + 1)}{2} \;\; (\Delta n = n_2 - n_1)$$
+        </div>
+
+        <div class="trap-box">
+          <div class="trap-title">⚠️ Exam Trap: "Longest Line" vs. "Shortest Line" [03:19:03]</div>
+          <p style="font-size:0.9rem;">
+            "Longest line" does <strong>NOT</strong> mean the largest jump ($\infty \to n_1$)! It means <strong>longest wavelength ($\lambda_{\max}$)</strong>, which corresponds to the <strong>minimum energy jump</strong> ($n_1 + 1 \to n_1$, i.e., the First Line). Conversely, "Shortest line" means <strong>shortest wavelength ($\lambda_{\min}$)</strong> = maximum energy jump ($\infty \to n_1$, i.e., the Series Limit / Last Line).
+          </p>
+        </div>
+      </section>
+
+      <!-- MODULE 8: DE BROGLIE WAVELENGTH -->
+      <section class="module-card searchable" id="mod-8" data-tags="core jee">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <div>
+              <span class="badge badge-core">CBSE + JEE Core</span>
+              <span class="badge badge-jee">JEE Main &amp; Adv</span>
+              <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=13431s" target="_blank">[03:43:51]</a>
+            </div>
+            <h2>9. Dual Behavior of Matter: de Broglie Wavelength</h2>
+          </div>
+          <label class="mastery-check"><input type="checkbox" data-id="m-8"> Mastered</label>
+        </div>
+
+        <p style="font-size:0.92rem; margin-bottom:0.6rem;">Every moving microscopic particle exhibits wave properties (matter waves, distinct from EM waves). Significant only for microscopic particles ($e^-, p^+, n, \alpha$, atoms).</p>
+
+        <div class="formula-block">
+          $$\text{1. General Momentum Form: } \lambda = \frac{h}{p} = \frac{h}{mv}$$
+          $$\text{2. Electron in } n^{\text{th}}\text{ Bohr Orbit: } 2\pi r_n = n\lambda \implies \lambda = \frac{2\pi r_n}{n} = \frac{2\pi a_0 n}{Z}$$
+          $$\text{3. Kinetic Energy Form: } \lambda = \frac{h}{\sqrt{2m \cdot KE}}$$
+          $$\text{4. Charged Particle Accelerated through } V\text{ Volts: } \lambda = \frac{h}{\sqrt{2mqV}}$$
+        </div>
+
+        <div class="shortcut-box">
+          <div class="shortcut-title">⚡ Voltage Acceleration Shortcuts (in Angstroms) [03:53:17]</div>
+          <div class="formula-block" style="margin-bottom:0;">
+            $$\lambda_{e^-} \approx \frac{12.3}{\sqrt{V}}\text{ \AA} \quad \Big|\quad \lambda_{p^+} \approx \frac{0.286}{\sqrt{V}}\text{ \AA} \quad \Big|\quad \lambda_{\alpha} \approx \frac{0.101}{\sqrt{V}}\text{ \AA}$$
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 9: HEISENBERG'S UNCERTAINTY PRINCIPLE -->
+      <section class="module-card searchable" id="mod-9" data-tags="core jee">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <div>
+              <span class="badge badge-core">CBSE + JEE Core</span>
+              <span class="badge badge-jee">JEE Main &amp; Adv</span>
+              <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=14515s" target="_blank">[04:01:55]</a>
+            </div>
+            <h2>10. Heisenberg's Uncertainty Principle</h2>
+          </div>
+          <label class="mastery-check"><input type="checkbox" data-id="m-9"> Mastered</label>
+        </div>
+
+        <p style="font-size:0.92rem; margin-bottom:0.6rem;">It is impossible to determine simultaneously the exact position and exact momentum (or velocity) of a fast-moving microscopic particle. This rules out well-defined circular Bohr trajectories in favor of probability orbitals.</p>
+
+        <div class="formula-block">
+          $$\Delta x \cdot \Delta p \ge \frac{h}{4\pi} \quad \Longleftrightarrow \quad \Delta x \cdot \Delta v \ge \frac{h}{4\pi m} \quad \Longleftrightarrow \quad \Delta E \cdot \Delta t \ge \frac{h}{4\pi}$$
+        </div>
+        <p style="font-size:0.86rem; color:var(--text-muted);">*In numerical problems asking for minimum uncertainty, replace $\ge$ with $=$ ($h/4\pi = 0.527 \times 10^{-34}\text{ J s}$). If $\%$ uncertainty in velocity is given, $\Delta v = \frac{\%}{100} \times v$.</p>
+      </section>
+
+      <!-- MODULE 10: ORBITAL SHAPES & QUANTUM NUMBERS -->
+      <section class="module-card searchable" id="mod-10" data-tags="core jee">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <div>
+              <span class="badge badge-core">CBSE + JEE Core</span>
+              <span class="badge badge-jee">High Yield Pillar</span>
+              <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=16863s" target="_blank">[04:41:03]</a>
+            </div>
+            <h2>11. Atomic Orbitals, Shapes &amp; Quantum Numbers</h2>
+          </div>
+          <label class="mastery-check"><input type="checkbox" data-id="m-10"> Mastered</label>
+        </div>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h3>Shapes &amp; Directional Character <span class="badge badge-core">Core</span></h3>
+            <ul class="clean-list">
+              <li><strong>Orbital:</strong> 3D region around the nucleus where probability of finding an electron is $\ge 90\%$.</li>
+              <li><strong>$s$-orbital ($l=0$):</strong> Spherically symmetrical, <strong>non-directional</strong>.</li>
+              <li><strong>$p$-orbitals ($l=1$):</strong> Dumbbell-shaped ($p_x, p_y, p_z$); electron density lies <strong>along the respective axes</strong>; separated by nodal planes.</li>
+              <li><strong>$d$-orbitals ($l=2$):</strong> Double-dumbbell (cloverleaf) except $d_{z^2}$ (dumbbell + $xy$-plane collar/ring).
+                <ul>
+                  <li><em>Non-axial ($t_{2g}$):</em> $d_{xy}, d_{yz}, d_{xz}$ — electron density is <strong>zero along axes</strong> and maximum at $45^\circ$ between axes.</li>
+                  <li><em>Axial ($e_g$):</em> $d_{x^2-y^2}, d_{z^2}$ — electron density is <strong>maximum along axes</strong> and zero at $45^\circ$.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <div class="concept-box">
+            <h3>The Four Quantum Numbers <span class="badge badge-core">Core</span></h3>
+            <ul class="clean-list">
+              <li><strong>1. Principal ($n = 1, 2, 3, \dots$):</strong> Determines <strong>size</strong> and <strong>energy</strong> (solely determines energy in 1-$e^-$ species). Subshells in shell $n = n$; Orbitals $= n^2$; Max $e^- = 2n^2$.</li>
+              <li><strong>2. Azimuthal / Angular ($l = 0 \text{ to } n-1$):</strong> Determines <strong>3D shape</strong> &amp; subshell ($0\to s, 1\to p, 2\to d, 3\to f$). Orbitals in subshell $= 2l+1$; Max $e^- = 2(2l+1)$.</li>
+              <li><strong>3. Magnetic ($m_l = -l \text{ to } +l$, incl. $0$):</strong> Determines spatial <strong>orientation</strong> ($2l+1$ values).</li>
+              <li><strong>4. Spin ($m_s = +1/2 \text{ or } -1/2$):</strong> Intrinsic spin angular momentum orientation.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="formula-block">
+          $$\text{Orbital Angular Momentum: } L_{\text{orbital}} = \sqrt{l(l+1)}\,\frac{h}{2\pi} \quad \Big|\quad \text{Spin Angular Momentum: } L_{\text{spin}} = \sqrt{s(s+1)}\,\frac{h}{2\pi} \; \left(s = \frac{1}{2}\right)$$
+          $$\text{Spin-Only Magnetic Moment: } \mu = \sqrt{n(n+2)}\text{ BM} \quad (n = \text{number of unpaired electrons})$$
+        </div>
+
+        <div class="trap-box">
+          <div class="trap-title">⚠️ Exam Trap: Orbit Angular Momentum vs. Orbital Angular Momentum</div>
+          <p style="font-size:0.9rem;">
+            Do not confuse Bohr's <strong>Orbit</strong> angular momentum ($nh/2\pi$) with the quantum mechanical <strong>Orbital</strong> angular momentum ($\sqrt{l(l+1)}\,h/2\pi$). For any $s$-electron ($l=0$, e.g. $1s, 2s, 3s$), orbital angular momentum is strictly <strong>zero</strong>!
+          </p>
+        </div>
+      </section>
+
+      <!-- MODULE 11: ELECTRONIC CONFIGURATION & FILLING RULES -->
+      <section class="module-card searchable" id="mod-11" data-tags="core jee">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <div>
+              <span class="badge badge-core">CBSE + JEE Core</span>
+              <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=17990s" target="_blank">[04:59:50]</a>
+            </div>
+            <h2>12. Electron Filling Rules &amp; Stability of Half/Full Subshells</h2>
+          </div>
+          <label class="mastery-check"><input type="checkbox" data-id="m-11"> Mastered</label>
+        </div>
+
+        <ul class="clean-list">
+          <li><strong>1. Pauli's Exclusion Principle:</strong> No two electrons in an atom can have the exact same set of all four quantum numbers ($n, l, m_l, m_s$). Hence, an orbital holds at most $2$ electrons with opposite spins.</li>
+          <li><strong>2. Aufbau Principle &amp; $(n+l)$ Rule:</strong> Orbitals are filled in increasing order of energy:
+            <ul>
+              <li>Higher $(n+l) \implies$ higher energy (filled later).</li>
+              <li>If $(n+l)$ is identical for two subshells, the one with <strong>lower $n$</strong> has lower energy and fills first (e.g., $3p$ fills before $4s$, both have $n+l=4$).</li>
+              <li><strong>Filling Order:</strong> $1s &lt; 2s &lt; 2p &lt; 3s &lt; 3p &lt; 4s &lt; 3d &lt; 4p &lt; 5s &lt; 4d &lt; 5p &lt; 6s &lt; 4f &lt; 5d &lt; 6p &lt; 7s &lt; 5f &lt; 6d &lt; 7p$.</li>
+              <li><strong>Single-Electron Exception:</strong> In $\text{H}, \text{He}^+, \text{Li}^{2+}$, energy depends <em>only</em> on $n$: $1s &lt; 2s = 2p &lt; 3s = 3p = 3d &lt; 4s = 4p = 4d = 4f$.</li>
+            </ul>
+          </li>
+          <li><strong>3. Hund's Rule of Maximum Multiplicity:</strong> Pairing of electrons in degenerate orbitals ($p, d, f$) does not occur until every orbital of that subshell is singly occupied with parallel spins.</li>
+          <li><strong>4. Exceptional Configurations ($\text{Cr } Z=24, \text{ Cu } Z=29$):</strong> Half-filled ($p^3, d^5, f^7$) and completely filled ($p^6, d^{10}, f^{14}$) subshells gain extra stability due to <strong>symmetrical charge distribution</strong> and high <strong>exchange energy</strong> (number of exchanges $= \frac{x(x-1)}{2}$ for $x$ parallel-spin electrons: $d^5$ has $10$ exchanges vs. $6$ in $d^4$).
+            <ul>
+              <li>$\text{Cr } (24): [\text{Ar}]\,3d^5 4s^1$ (not $3d^4 4s^2$)</li>
+              <li>$\text{Cu } (29): [\text{Ar}]\,3d^{10} 4s^1$ (not $3d^9 4s^2$)</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- MODULE 12: SCHRODINGER WAVE EQUATION & RADIAL CURVES -->
+      <section class="module-card searchable" id="mod-12" data-tags="jee">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <div>
+              <span class="badge badge-jee">JEE Main &amp; Advanced</span>
+              <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=19029s" target="_blank">[05:17:09]</a>
+            </div>
+            <h2>13. Schrödinger Wave Equation, Nodes &amp; Radial Probability Curves</h2>
+          </div>
+          <label class="mastery-check"><input type="checkbox" data-id="m-12"> Mastered</label>
+        </div>
+
+        <div class="formula-block">
+          $$\text{Schrödinger Wave Equation: } \frac{\partial^2 \psi}{\partial x^2} + \frac{\partial^2 \psi}{\partial y^2} + \frac{\partial^2 \psi}{\partial z^2} + \frac{8\pi^2 m}{h^2}(E - V)\psi = 0$$
+        </div>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h3>Wave Function &amp; Probability Functions</h3>
+            <ul class="clean-list">
+              <li><strong>$\psi(r, \theta, \phi) = R(r) \cdot Y(\theta, \phi)$:</strong> Amplitude of electron wave; has no direct physical significance; can be positive, negative, or zero.</li>
+              <li><strong>$\psi^2$:</strong> <strong>Probability density</strong> (probability per unit volume at a point); always $\ge 0$.</li>
+              <li><strong>$4\pi r^2 dr\,\psi^2$:</strong> <strong>Radial probability distribution function</strong> (probability of finding $e^-$ in a thin spherical shell of thickness $dr$ at radius $r$). Always zero at $r = 0$ (nucleus) and $r \to \infty$.</li>
+            </ul>
+          </div>
+
+          <div class="concept-box">
+            <h3>Node Formulas &amp; Wave Function Identification</h3>
+            <div class="formula-block">
+              $$\text{Radial (Spherical) Nodes} = n - l - 1$$
+              $$\text{Angular Nodes (Nodal Planes)} = l$$
+              $$\text{Total Nodes} = n - 1$$
+            </div>
+            <p style="font-size:0.86rem;"><strong>Identifying Orbital from $\psi(r)$ <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=19589s" target="_blank">[05:26:29]</a>:</strong><br/>
+              In $\psi(r) = (\text{Const.}) \cdot [\text{Polynomial in } r] \cdot r^l \cdot e^{-Zr/na_0}$:<br/>
+              • Power of $r$ outside the polynomial bracket $= l$.<br/>
+              • Degree of the polynomial in $r$ inside the bracket $= n - l - 1$ (number of radial nodes).
+            </p>
+          </div>
+        </div>
+
+        <div class="shortcut-box">
+          <div class="shortcut-title">⚡ Graphical Identification Cheat-Sheet [05:21:56]</div>
+          <ul class="clean-list" style="margin-bottom:0;">
+            <li><strong>At $r = 0$ (Nucleus):</strong> For all $s$-orbitals ($l=0$), $\psi(0) \neq 0$ and $\psi^2(0)$ starts at a <strong>maximum</strong>. For $p, d, f$ orbitals ($l \ge 1$), $\psi(0) = 0$ and $\psi^2(0) = 0$ (starts at origin).</li>
+            <li><strong>Radial Probability ($4\pi r^2 dr\,\psi^2$ vs. $r$):</strong> Always starts at $(0,0)$ for ALL orbitals ($1s, 2s, 2p, 3s\dots$). Number of peaks $= n - l$; number of intermediate x-axis touches (radial nodes) $= n - l - 1$.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION 14: ALL LECTURE QUESTIONS, EXAMPLES & PYQS -->
+      <section class="module-card" id="pyq-bank">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <div>
+              <span class="badge badge-pyq">All 22 Lecture Questions &amp; PYQs</span>
+              <span class="badge badge-core">CBSE + JEE</span>
+            </div>
+            <h2>14. Complete Worked Examples &amp; JEE PYQ Bank (All 22 Problems)</h2>
+          </div>
+        </div>
+
+        <!-- Q1 -->
+        <div class="q-card searchable" data-tags="core jee pyq">
+          <div class="q-header">
+            <div class="q-tags">
+              <span class="q-num">Q1.</span>
+              <span class="badge badge-pyq">JEE Main 2023</span>
+              <span class="badge badge-core">CBSE + JEE Core</span>
+              <span class="badge badge-concept">Concept: Nuclear Size Order</span>
+            </div>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=2569s" target="_blank">[00:42:49]</a>
+          </div>
+          <div class="q-statement">
+            <strong>Statement I:</strong> Loss of electron from hydrogen atom results in nucleus of $\sim 1.5 \times 10^{-3}\text{ pm}$ size.<br/>
+            <strong>Statement II:</strong> Proton ($\text{H}^+$) always exists in combined form.
+          </div>
+          <div class="q-options">
+            <div class="q-opt">(1) Statement I is correct but Statement II is incorrect</div>
+            <div class="q-opt">(2) Both Statement I and Statement II are incorrect</div>
+            <div class="q-opt">(3) Statement I is incorrect but Statement II is correct</div>
+            <div class="q-opt">(4) Both Statement I and Statement II are correct</div>
+          </div>
+          <details class="sol-box">
+            <summary>Step-by-Step Solution</summary>
+            <div class="sol-body">
+              <ol class="clean-list">
+                <li><strong>Statement I:</strong> Hydrogen ($^1_1\text{H}$) has $1$ proton and $1$ electron. Removing the electron leaves a bare proton, i.e., a nucleus. The radius of a nucleus is of the order $10^{-15}\text{ m} = 10^{-3}\text{ pm}$. Hence, Statement I is correct.</li>
+                <li><strong>Statement II:</strong> Due to extraordinarily high charge-to-size ratio, a bare proton ($\text{H}^+$) cannot exist free in condensed phases and always exists in combined form (e.g., $\text{H}_3\text{O}^+$). Hence, Statement II is also correct.</li>
+              </ol>
+              <div class="final-ans">Final Answer: Option (4) — Both Statement I and Statement II are correct.</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q2 -->
+        <div class="q-card searchable" data-tags="jee pyq">
+          <div class="q-header">
+            <div class="q-tags">
+              <span class="q-num">Q2.</span>
+              <span class="badge badge-jee">Class Illustration</span>
+              <span class="badge badge-concept">Formula: $R = R_0 A^{1/3}$</span>
+            </div>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=2768s" target="_blank">[00:46:08]</a>
+          </div>
+          <div class="q-statement">
+            Calculate the nuclear radius of an atom having mass number $A = 125$, given $R_0 = 1.3 \times 10^{-15}\text{ m}$.
+          </div>
+          <details class="sol-box">
+            <summary>Step-by-Step Solution</summary>
+            <div class="sol-body">
+              <ol class="clean-list">
+                <li>Use the empirical nuclear radius relation: $R = R_0 A^{1/3}$.</li>
+                <li>Substitute $R_0 = 1.3 \times 10^{-15}\text{ m}$ and $A = 125$:
+                  $$R = 1.3 \times 10^{-15} \times (125)^{1/3} = 1.3 \times 10^{-15} \times 5 = 6.5 \times 10^{-15}\text{ m} = 6.5\text{ fm}$$
+                </li>
+              </ol>
+              <div class="final-ans">Final Answer: $6.5 \times 10^{-15}\text{ m}$ ($6.5\text{ fermi}$)</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q3 -->
+        <div class="q-card searchable" data-tags="core jee pyq">
+          <div class="q-header">
+            <div class="q-tags">
+              <span class="q-num">Q3.</span>
+              <span class="badge badge-pyq">JEE Main 2024</span>
+              <span class="badge badge-core">CBSE + JEE Core</span>
+              <span class="badge badge-concept">Concept: Wave Geometry &amp; $\nu = c/\lambda$</span>
+            </div>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=3490s" target="_blank">[00:58:10]</a>
+          </div>
+          <div class="q-statement">
+            In an electromagnetic wave diagram, the horizontal distance of one-quarter wave segment (from mean position to peak) is given as $1.5\text{ pm}$. If the frequency of this radiation is $x \times 10^{19}\text{ s}^{-1}$, find the integer value of $x$.
+          </div>
+          <details class="sol-box">
+            <summary>Step-by-Step Solution</summary>
+            <div class="sol-body">
+              <ol class="clean-list">
+                <li>One complete wavelength ($\lambda$) comprises four quarter-wave segments:
+                  $$\lambda = 4 \times 1.5\text{ pm} = 6.0\text{ pm} = 6 \times 10^{-12}\text{ m}$$
+                </li>
+                <li>Calculate frequency $\nu = \dfrac{c}{\lambda}$:
+                  $$\nu = \frac{3 \times 10^8\text{ m s}^{-1}}{6 \times 10^{-12}\text{ m}} = 0.5 \times 10^{20}\text{ s}^{-1} = 5 \times 10^{19}\text{ s}^{-1}$$
+                </li>
+              </ol>
+              <div class="final-ans">Final Answer: $x = 5$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q4 -->
+        <div class="q-card searchable" data-tags="core jee pyq">
+          <div class="q-header">
+            <div class="q-tags">
+              <span class="q-num">Q4.</span>
+              <span class="badge badge-pyq">JEE Main 2021</span>
+              <span class="badge badge-core">CBSE + JEE Core</span>
+              <span class="badge badge-concept">Formula: $N = \frac{P \cdot t}{hc/\lambda}$</span>
+            </div>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=4220s" target="_blank">[01:10:20]</a>
+          </div>
+          <div class="q-statement">
+            A $50\text{ watt}$ bulb emits monochromatic red light of wavelength $795\text{ nm}$. Calculate the number of photons emitted per second by the bulb. ($h = 6.63 \times 10^{-34}\text{ J s}$, $c = 3 \times 10^8\text{ m s}^{-1}$)
+          </div>
+          <details class="sol-box">
+            <summary>Step-by-Step Solution</summary>
+            <div class="sol-body">
+              <ol class="clean-list">
+                <li>Total energy emitted per second: $E_{\text{total}} = 50\text{ W} = 50\text{ J s}^{-1}$.</li>
+                <li>Energy of one photon:
+                  $$E_{\text{photon}} = \frac{hc}{\lambda} = \frac{6.63 \times 10^{-34} \times 3 \times 10^8}{795 \times 10^{-9}}\text{ J}$$
+                </li>
+                <li>Number of photons emitted per second:
+                  $$N = \frac{E_{\text{total}}}{E_{\text{photon}}} = \frac{50 \times 795 \times 10^{-9}}{6.63 \times 10^{-34} \times 3 \times 10^8} = \frac{39750 \times 10^{-9}}{19.89 \times 10^{-26}} \approx 2.0 \times 10^{20}\text{ s}^{-1}$$
+                </li>
+              </ol>
+              <div class="final-ans">Final Answer: $2.0 \times 10^{20}\text{ photons s}^{-1}$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q5 -->
+        <div class="q-card searchable" data-tags="core jee pyq">
+          <div class="q-header">
+            <div class="q-tags">
+              <span class="q-num">Q5.</span>
+              <span class="badge badge-pyq">JEE Main PYQ</span>
+              <span class="badge badge-core">CBSE + JEE Core</span>
+              <span class="badge badge-concept">Formula: $E_{\text{mole}} = N_A \frac{hc}{\lambda}$</span>
+            </div>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=4424s" target="_blank">[01:13:44]</a>
+          </div>
+          <div class="q-statement">
+            Calculate the energy of $1\text{ mole}$ of photons of radiation whose wavelength is $300\text{ nm}$.
+          </div>
+          <details class="sol-box">
+            <summary>Step-by-Step Solution</summary>
+            <div class="sol-body">
+              <ol class="clean-list">
+                <li>Energy of $1$ photon:
+                  $$E_1 = \frac{hc}{\lambda} = \frac{6.626 \times 10^{-34} \times 3 \times 10^8}{300 \times 10^{-9}} = 6.626 \times 10^{-19}\text{ J}$$
+                </li>
+                <li>Multiply by Avogadro's number ($N_A = 6.022 \times 10^{23}\text{ mol}^{-1}$):
+                  $$E_{\text{mole}} = 6.626 \times 10^{-19} \times 6.022 \times 10^{23} \approx 3.99 \times 10^5\text{ J mol}^{-1} \approx 399\text{ kJ mol}^{-1}$$
+                </li>
+              </ol>
+              <div class="final-ans">Final Answer: $399\text{ kJ mol}^{-1}$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q6 -->
+        <div class="q-card searchable" data-tags="core jee pyq">
+          <div class="q-header">
+            <div class="q-tags">
+              <span class="q-num">Q6.</span>
+              <span class="badge badge-pyq">JEE Main 2025</span>
+              <span class="badge badge-core">CBSE + JEE Core</span>
+              <span class="badge badge-concept">Concept: Threshold Frequency &amp; Visible Colors</span>
+            </div>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=5482s" target="_blank">[01:31:22]</a>
+          </div>
+          <div class="q-statement">
+            The threshold frequency ($\nu_0$) of Caesium ($\text{Cs}$) is $5.16 \times 10^{14}\text{ Hz}$. Evaluate which of the following statements are correct:<br/>
+            (A) Focusing yellow light on $\text{Cs}$ produces a current in the ammeter.<br/>
+            (B) Dimming the brightness of yellow light reduces the current in the ammeter.<br/>
+            (C) Using red light instead of yellow light produces a higher current.<br/>
+            (D) Using blue light produces photoelectric current.<br/>
+            (E) Using white light produces photoelectric current.
+          </div>
+          <details class="sol-box">
+            <summary>Step-by-Step Solution</summary>
+            <div class="sol-body">
+              <ol class="clean-list">
+                <li>Convert threshold frequency to threshold wavelength:
+                  $$\lambda_0 = \frac{c}{\nu_0} = \frac{3 \times 10^8}{5.16 \times 10^{14}} \approx 5.81 \times 10^{-7}\text{ m} = 581\text{ nm}$$
+                </li>
+                <li><strong>(A) Correct:</strong> Yellow light has $\lambda_{\text{yellow}} \approx 570\text{–}580\text{ nm} &lt; \lambda_0$, so $\nu_{\text{yellow}} &gt; \nu_0$. Photoelectric emission occurs.</li>
+                <li><strong>(B) Correct:</strong> Dimming brightness decreases photon intensity, reducing the number of emitted photoelectrons and hence reducing current.</li>
+                <li><strong>(C) Incorrect:</strong> Red light has $\lambda_{\text{red}} \approx 650\text{–}700\text{ nm} &gt; \lambda_0$ ($\nu_{\text{red}} &lt; \nu_0$), so <strong>zero</strong> photocurrent is produced.</li>
+                <li><strong>(D) &amp; (E) Correct:</strong> Blue light ($\lambda \approx 450\text{ nm} &lt; \lambda_0$) and white light (contains blue/violet components with $\nu &gt; \nu_0$) both eject photoelectrons.</li>
+              </ol>
+              <div class="final-ans">Final Answer: Statements (A), (B), (D), and (E) are correct; (C) is incorrect.</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q7 -->
+        <div class="q-card searchable" data-tags="core jee pyq">
+          <div class="q-header">
+            <div class="q-tags">
+              <span class="q-num">Q7.</span>
+              <span class="badge badge-pyq">JEE Main PYQ</span>
+              <span class="badge badge-core">CBSE + JEE Core</span>
+              <span class="badge badge-concept">Formula: Ionization Energy in $\text{kJ mol}^{-1}$</span>
+            </div>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=6106s" target="_blank">[01:41:46]</a>
+          </div>
+          <div class="q-statement">
+            Calculate the ionization energy of sodium in $\text{kJ mol}^{-1}$ if electromagnetic radiation of wavelength $242\text{ nm}$ is just sufficient to ionize a sodium atom.
+          </div>
+          <details class="sol-box">
+            <summary>Step-by-Step Solution</summary>
+            <div class="sol-body">
+              <ol class="clean-list">
+                <li>Energy required to ionize $1$ atom of $\text{Na}$:
+                  $$E_1 = \frac{hc}{\lambda} = \frac{6.63 \times 10^{-34} \times 3 \times 10^8}{242 \times 10^{-9}} = 8.219 \times 10^{-19}\text{ J atom}^{-1}$$
+                </li>
+                <li>For $1\text{ mole}$ of $\text{Na}$ atoms:
+                  $$IE = 8.219 \times 10^{-19} \times 6.022 \times 10^{23} \approx 4.949 \times 10^5\text{ J mol}^{-1} \approx 494\text{–}495\text{ kJ mol}^{-1}$$
+                </li>
+              </ol>
+              <div class="final-ans">Final Answer: $494\text{ kJ mol}^{-1}$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q8 -->
+        <div class="q-card searchable" data-tags="core jee pyq">
+          <div class="q-header">
+            <div class="q-tags">
+              <span class="q-num">Q8.</span>
+              <span class="badge badge-pyq">JEE Main 2023</span>
+              <span class="badge badge-core">CBSE + JEE Core</span>
+              <span class="badge badge-concept">Concept: Photoelectric Threshold &amp; Time Lag</span>
+            </div>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=6276s" target="_blank">[01:44:36]</a>
+          </div>
+          <div class="q-statement">
+            <strong>Assertion (A):</strong> In photoelectric effect, electrons are ejected from the metal surface as soon as the beam of light of frequency greater than threshold frequency strikes the surface.<br/>
+            <strong>Reason (R):</strong> When a photon of any energy strikes an electron, transfer of energy from photon to the electron takes place (causing ejection).
+          </div>
+          <details class="sol-box">
+            <summary>Step-by-Step Solution</summary>
+            <div class="sol-body">
+              <ol class="clean-list">
+                <li><strong>Assertion (A) is True:</strong> Photoelectric emission is instantaneous (no time lag) provided $\nu &gt; \nu_0$.</li>
+                <li><strong>Reason (R) is False:</strong> A photon of <em>any</em> energy cannot eject an electron; its energy must be at least equal to the work function ($h\nu \ge h\nu_0$).</li>
+              </ol>
+              <div class="final-ans">Final Answer: (A) is correct, but (R) is incorrect.</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q9 -->
+        <div class="q-card searchable" data-tags="core jee pyq">
+          <div class="q-header">
+            <div class="q-tags">
+              <span class="q-num">Q9.</span>
+              <span class="badge badge-pyq">JEE Main PYQ</span>
+              <span class="badge badge-core">CBSE + JEE Core</span>
+              <span class="badge badge-concept">Shortcut: $E(\text{eV}) = 1240/\lambda(\text{nm})$</span>
+            </div>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=6350s" target="_blank">[01:45:50]</a>
+          </div>
+          <div class="q-statement">
+            Work functions ($W_0$ in $\text{eV}$) of six metals are given: $\text{Li } (2.4)$, $\text{Na } (2.3)$, $\text{K } (2.2)$, $\text{Mg } (3.7)$, $\text{Cu } (4.8)$, $\text{Ag } (4.3)$. Find the number of metals that will show photoelectric effect when light of wavelength $400\text{ nm}$ falls on them.
+          </div>
+          <details class="sol-box">
+            <summary>Step-by-Step Solution</summary>
+            <div class="sol-body">
+              <ol class="clean-list">
+                <li>Compute incident photon energy using the $\text{eV}-\text{nm}$ shortcut:
+                  $$E_{\text{incident}} \approx \frac{1240}{400\text{ nm}} = 3.1\text{ eV}$$
+                </li>
+                <li>Photoelectric emission requires $E_{\text{incident}} &gt; W_0$, i.e., $W_0 &lt; 3.1\text{ eV}$.</li>
+                <li>Metals satisfying $W_0 &lt; 3.1\text{ eV}$: $\text{Li } (2.4)$, $\text{Na } (2.3)$, and $\text{K } (2.2)$ — total $3$ metals. ($\text{Mg, Cu, Ag}$ have $W_0 &gt; 3.1\text{ eV}$).</li>
+              </ol>
+              <div class="final-ans">Final Answer: $3$ metals ($\text{Li, Na, K}$)</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q10 -->
+        <div class="q-card searchable" data-tags="core jee pyq">
+          <div class="q-header">
+            <div class="q-tags">
+              <span class="q-num">Q10.</span>
+              <span class="badge badge-pyq">JEE Main 2022</span>
+              <span class="badge badge-core">CBSE + JEE Core</span>
+              <span class="badge badge-concept">Formula: $\lambda_{\max} = hc / W_0$</span>
+            </div>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=6649s" target="_blank">[01:50:49]</a>
+          </div>
+          <div class="q-statement">
+            If the work function of a metal is $6.63 \times 10^{-19}\text{ J}$, find the maximum wavelength (in $\text{nm}$) of a photon required to remove a photoelectron from its surface.
+          </div>
+          <details class="sol-box">
+            <summary>Step-by-Step Solution</summary>
+            <div class="sol-body">
+              <ol class="clean-list">
+                <li>At threshold, $W_0 = \dfrac{hc}{\lambda_{\max}}$:
+                  $$\lambda_{\max} = \frac{6.63 \times 10^{-34}\text{ J s} \times 3 \times 10^8\text{ m s}^{-1}}{6.63 \times 10^{-19}\text{ J}} = 3 \times 10^{-7}\text{ m} = 300\text{ nm}$$
+                </li>
+              </ol>
+              <div class="final-ans">Final Answer: $300\text{ nm}$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q11 -->
+        <div class="q-card searchable" data-tags="jee pyq">
+          <div class="q-header">
+            <div class="q-tags">
+              <span class="q-num">Q11.</span>
+              <span class="badge badge-pyq">JEE Main 2019</span>
+              <span class="badge badge-jee">JEE Main &amp; Adv</span>
+              <span class="badge badge-concept">Formula: $\frac{hc}{\lambda} = W_0 + \frac{p^2}{2m}$</span>
+            </div>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=6792s" target="_blank">[01:53:12]</a>
+          </div>
+          <div class="q-statement">
+            $p$ is the momentum of the fastest photoelectron ejected from a metal surface when light of wavelength $\lambda$ is incident on it. Assuming $KE \gg W_0$, what wavelength $\lambda'$ of incident light is needed to change the momentum of the fastest photoelectron to $1.5p$?
+          </div>
+          <details class="sol-box">
+            <summary>Step-by-Step Solution</summary>
+            <div class="sol-body">
+              <ol class="clean-list">
+                <li>Since $KE \gg W_0$, neglect $W_0$: $\dfrac{hc}{\lambda} \approx \dfrac{p^2}{2m}$ (Eq. 1).</li>
+                <li>For new momentum $p' = 1.5p$:
+                  $$\frac{hc}{\lambda'} \approx \frac{(1.5p)^2}{2m} = \frac{2.25\,p^2}{2m} \quad \text{(Eq. 2)}$$
+                </li>
+                <li>Divide Eq. 1 by Eq. 2:
+                  $$\frac{\lambda'}{\lambda} = \frac{1}{2.25} = \frac{100}{225} = \frac{4}{9} \implies \lambda' = \frac{4}{9}\lambda$$
+                </li>
+              </ol>
+              <div class="final-ans">Final Answer: $\lambda' = \dfrac{4}{9}\lambda$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q12 -->
+        <div class="q-card searchable" data-tags="core jee pyq">
+          <div class="q-header">
+            <div class="q-tags">
+              <span class="q-num">Q12.</span>
+              <span class="badge badge-pyq">JEE Main PYQ</span>
+              <span class="badge badge-core">CBSE + JEE Core</span>
+              <span class="badge badge-concept">Formula: $E_{\text{total}} = P \cdot t = N \frac{hc}{\lambda}$</span>
+            </div>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=7115s" target="_blank">[01:58:35]</a>
+          </div>
+          <div class="q-statement">
+            Find the number of photons emitted in $0.1\text{ seconds}$ by a monochromatic infrared source of power $1\text{ mW}$ emitting radiation of wavelength $\lambda$.
+          </div>
+          <details class="sol-box">
+            <summary>Step-by-Step Solution</summary>
+            <div class="sol-body">
+              <ol class="clean-list">
+                <li>Power $P = 1\text{ mW} = 10^{-3}\text{ J s}^{-1}$.</li>
+                <li>Total energy emitted in $t = 0.1\text{ s}$:
+                  $$E_{\text{total}} = P \times t = 10^{-3} \times 0.1 = 10^{-4}\text{ J}$$
+                </li>
+                <li>Equate to $N \cdot \dfrac{hc}{\lambda}$:
+                  $$N = \frac{10^{-4} \cdot \lambda}{hc}$$
+                </li>
+              </ol>
+              <div class="final-ans">Final Answer: $N = \dfrac{10^{-4}\lambda}{hc}$ (substitute given $\lambda$ to get numerical count)</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q13 -->
+        <div class="q-card searchable" data-tags="jee pyq">
+          <div class="q-header">
+            <div class="q-tags">
+              <span class="q-num">Q13.</span>
+              <span class="badge badge-pyq">JEE Main 2025</span>
+              <span class="badge badge-jee">JEE Main &amp; Adv</span>
+              <span class="badge badge-concept">Graph: $E_n = -\frac{13.6}{n^2}Z^2$ vs. $Z$</span>
+            </div>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=9141s" target="_blank">[02:32:21]</a>
+          </div>
+          <div class="q-statement">
+            Identify the correct graphical plot representing the variation of total energy $E_n$ of an electron in a given orbit ($n = \text{constant}$) against atomic number $Z$ for single-electron species.
+          </div>
+          <details class="sol-box">
+            <summary>Step-by-Step Solution</summary>
+            <div class="sol-body">
+              <ol class="clean-list">
+                <li>For a fixed shell $n$, Bohr's total energy is $E_n = -\left(\dfrac{13.6}{n^2}\right) Z^2$.</li>
+                <li>Taking $y = E_n$ and $x = Z$, the relation has the form $y = -k x^2$ ($k &gt; 0$), which is a <strong>downward-opening (inverted) parabola</strong> starting from $(0,0)$ in the fourth quadrant ($E_n &lt; 0$).</li>
+              </ol>
+              <div class="final-ans">Final Answer: Inverted (downward-opening) parabola in the $E_n &lt; 0$ quadrant.</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q14 -->
+        <div class="q-card searchable" data-tags="core jee pyq">
+          <div class="q-header">
+            <div class="q-tags">
+              <span class="q-num">Q14.</span>
+              <span class="badge badge-pyq">JEE Main 2025, 2023, 2020</span>
+              <span class="badge badge-core">CBSE + JEE Core</span>
+              <span class="badge badge-concept">Formula: $r_n = a_0 \frac{n^2}{Z}$</span>
+            </div>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=9138s" target="_blank">[02:32:18]</a>
+          </div>
+          <div class="q-statement">
+            <strong>Consolidated Bohr Radius Drill (4 PYQs):</strong><br/>
+            (a) <em>[JEE Main 2025]</em> Express the radius of the first excited state of $\text{He}^+$ ion in terms of Bohr radius $a_0$.<br/>
+            (b) <em>[JEE Main 2023]</em> If radius of 3rd Bohr orbit of $\text{H}$ is $r_3$, express $r_4$ in terms of $r_3$.<br/>
+            (c) <em>[JEE Main 2023]</em> If radius of 2nd orbit of $\text{Li}^{2+}$ is $x$, find radius of 3rd orbit of $\text{Be}^{3+}$ in terms of $x$.<br/>
+            (d) <em>[JEE Main 2020]</em> Express radius of 2nd Bohr orbit of $\text{Li}^{2+}$ in terms of $a_0$.
+          </div>
+          <details class="sol-box">
+            <summary>Step-by-Step Solution</summary>
+            <div class="sol-body">
+              <ol class="clean-list">
+                <li><strong>(a) $\text{He}^+$ 1st excited state ($n=2, Z=2$):</strong> $r = a_0 \dfrac{2^2}{2} = 2a_0$.</li>
+                <li><strong>(b) $\text{H}$ ($Z=1$):</strong> $\dfrac{r_4}{r_3} = \dfrac{4^2}{3^2} = \dfrac{16}{9} \implies r_4 = \dfrac{16}{9}r_3$.</li>
+                <li><strong>(c) $\text{Li}^{2+}$ ($n=2, Z=3$) vs. $\text{Be}^{3+}$ ($n=3, Z=4$):</strong>
+                  $$x = a_0 \frac{2^2}{3} = \frac{4}{3}a_0 \implies a_0 = \frac{3}{4}x$$
+                  $$r(\text{Be}^{3+}, n=3) = a_0 \frac{3^2}{4} = \left(\frac{3}{4}x\right) \cdot \frac{9}{4} = \frac{27}{16}x$$
+                </li>
+                <li><strong>(d) $\text{Li}^{2+}$ 2nd orbit ($n=2, Z=3$):</strong> $r_2 = a_0 \dfrac{2^2}{3} = \dfrac{4}{3}a_0$.</li>
+              </ol>
+              <div class="final-ans">Final Answers: (a) $2a_0$ &nbsp;|&nbsp; (b) $\frac{16}{9}r_3$ &nbsp;|&nbsp; (c) $\frac{27}{16}x$ &nbsp;|&nbsp; (d) $\frac{4}{3}a_0$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q15 -->
+        <div class="q-card searchable" data-tags="jee pyq">
+          <div class="q-header">
+            <div class="q-tags">
+              <span class="q-num">Q15.</span>
+              <span class="badge badge-pyq">JEE Main 2021</span>
+              <span class="badge badge-jee">JEE Main &amp; Adv</span>
+              <span class="badge badge-concept">Concept: Bohr Scaling Proportionalities</span>
+            </div>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=9782s" target="_blank">[02:43:02]</a>
+          </div>
+          <div class="q-statement">
+            Identify the correct statements for an electron in a Bohr orbit:<br/>
+            (A) Kinetic energy of electron is directly proportional to $Z^2/n^2$.<br/>
+            (B) Product of velocity of electron and principal quantum number ($v_n \cdot n$) is proportional to $Z^2$.<br/>
+            (C) Frequency of revolution of electron is directly proportional to $Z^2/n$.<br/>
+            (D) Coulombic force of attraction on the electron is directly proportional to $Z^3/n^4$.
+          </div>
+          <details class="sol-box">
+            <summary>Step-by-Step Solution</summary>
+            <div class="sol-body">
+              <ol class="clean-list">
+                <li><strong>(A) True:</strong> $KE_n = +13.6\,\dfrac{Z^2}{n^2}\text{ eV} \propto \dfrac{Z^2}{n^2}$.</li>
+                <li><strong>(B) False:</strong> $v_n \propto \dfrac{Z}{n} \implies v_n \cdot n \propto Z$ (not $Z^2$).</li>
+                <li><strong>(C) False:</strong> $f_n = \dfrac{v_n}{2\pi r_n} \propto \dfrac{Z/n}{n^2/Z} = \dfrac{Z^2}{n^3}$ (not $Z^2/n$).</li>
+                <li><strong>(D) True:</strong> $F = \dfrac{kZe^2}{r_n^2} \propto \dfrac{Z}{(n^2/Z)^2} = \dfrac{Z^3}{n^4}$.</li>
+              </ol>
+              <div class="final-ans">Final Answer: Only (A) and (D) are correct.</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q16 -->
+        <div class="q-card searchable" data-tags="jee pyq">
+          <div class="q-header">
+            <div class="q-tags">
+              <span class="q-num">Q16.</span>
+              <span class="badge badge-pyq">JEE Main 2021</span>
+              <span class="badge badge-jee">JEE Main &amp; Adv</span>
+              <span class="badge badge-concept">Formula: $KE = \frac{n^2 h^2}{8\pi^2 m r_n^2}$</span>
+            </div>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=10025s" target="_blank">[02:47:05]</a>
+          </div>
+          <div class="q-statement">
+            The kinetic energy of an electron in the second Bohr orbit of a hydrogen atom is equal to $\dfrac{h^2}{x m a_0^2}$. Find the value of $10x$. (Use $\pi = 3.14$)
+          </div>
+          <details class="sol-box">
+            <summary>Step-by-Step Solution</summary>
+            <div class="sol-body">
+              <ol class="clean-list">
+                <li>From $mvr_n = \dfrac{nh}{2\pi} \implies v = \dfrac{nh}{2\pi m r_n}$, substitute into $KE = \dfrac{1}{2}mv^2$:
+                  $$KE = \frac{1}{2}m \left(\frac{n^2 h^2}{4\pi^2 m^2 r_n^2}\right) = \frac{n^2 h^2}{8\pi^2 m r_n^2}$$
+                </li>
+                <li>For 2nd Bohr orbit of $\text{H}$ ($n = 2, Z = 1$): $r_2 = 2^2 a_0 = 4a_0$.</li>
+                <li>Substitute $n=2$ and $r_2 = 4a_0$:
+                  $$KE = \frac{4 h^2}{8\pi^2 m (4a_0)^2} = \frac{4 h^2}{8\pi^2 m (16a_0^2)} = \frac{h^2}{32\pi^2 m a_0^2}$$
+                </li>
+                <li>Comparing with $\dfrac{h^2}{x m a_0^2}$, we get $x = 32\pi^2 \approx 32 \times (3.14)^2 \approx 315.5$.</li>
+                <li>Therefore, $10x = 3155$.</li>
+              </ol>
+              <div class="final-ans">Final Answer: $10x = 3155$ (nearest integer)</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q17 -->
+        <div class="q-card searchable" data-tags="core jee pyq">
+          <div class="q-header">
+            <div class="q-tags">
+              <span class="q-num">Q17.</span>
+              <span class="badge badge-pyq">JEE Main 2024, 2021, 2015</span>
+              <span class="badge badge-core">CBSE + JEE Core</span>
+              <span class="badge badge-concept">Concept: Energy Ladder &amp; Spectral Series</span>
+            </div>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=10611s" target="_blank">[02:56:51]</a>
+          </div>
+          <div class="q-statement">
+            <strong>Consolidated Energy &amp; Spectrum Drill (4 PYQs):</strong><br/>
+            (a) Find the magnitude of total energy of an electron in the first excited state of $\text{Be}^{3+}$.<br/>
+            (b) <em>[JEE Main 2015]</em> Which of the following is a possible excited state energy for an electron in a hydrogen atom: $+6.8\text{ eV}, +3.4\text{ eV}, -6.8\text{ eV}, -3.4\text{ eV}$?<br/>
+            (c) <em>[JEE Main 2024]</em> Match the spectral series with EM region: Lyman, Balmer, Paschen, Brackett.<br/>
+            (d) <em>[JEE Main 2021]</em> If shortest wavelength of $\text{H}$-atom in Lyman series is $\lambda$, find the longest wavelength in Balmer series of $\text{He}^+$.
+          </div>
+          <details class="sol-box">
+            <summary>Step-by-Step Solution</summary>
+            <div class="sol-body">
+              <ol class="clean-list">
+                <li><strong>(a) $\text{Be}^{3+}$ ($Z=4$), 1st excited state ($n=2$):</strong>
+                  $$|E_2| = 3.4 \times Z^2 = 3.4 \times 16 = 54.4\text{ eV}$$
+                </li>
+                <li><strong>(b) $\text{H}$-atom ($Z=1$):</strong> Bound electron energies are negative ($E_n = -13.6/n^2$). For $n=2$, $E_2 = -3.4\text{ eV}$ ($-6.8\text{ eV}$ does not correspond to any integer $n$).</li>
+                <li><strong>(c) Regions:</strong> Lyman $\to$ UV; Balmer $\to$ Visible; Paschen &amp; Brackett $\to$ Infrared.</li>
+                <li><strong>(d) Wavelength Ratio:</strong>
+                  $$\text{Lyman shortest } (\infty \to 1, \text{H}): \frac{1}{\lambda} = R_H (1)^2 \left(1 - 0\right) = R_H$$
+                  $$\text{Balmer longest } (3 \to 2, \text{He}^+, Z=2): \frac{1}{\lambda'} = R_H (2)^2 \left(\frac{1}{2^2} - \frac{1}{3^2}\right) = 4R_H \left(\frac{5}{36}\right) = \frac{5R_H}{9} = \frac{5}{9\lambda}$$
+                  $$\implies \lambda' = \frac{9\lambda}{5}$$
+                </li>
+              </ol>
+              <div class="final-ans">Final Answers: (a) $54.4\text{ eV}$ &nbsp;|&nbsp; (b) $-3.4\text{ eV}$ &nbsp;|&nbsp; (c) UV, Visible, IR, IR &nbsp;|&nbsp; (d) $\frac{9}{5}\lambda$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q18 -->
+        <div class="q-card searchable" data-tags="core jee pyq">
+          <div class="q-header">
+            <div class="q-tags">
+              <span class="q-num">Q18.</span>
+              <span class="badge badge-pyq">JEE Main 2024 &amp; PYQs</span>
+              <span class="badge badge-core">CBSE + JEE Core</span>
+              <span class="badge badge-concept">Formula: Paschen Lines &amp; Spectral Line Count</span>
+            </div>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=12530s" target="_blank">[03:28:50]</a>
+          </div>
+          <div class="q-statement">
+            <strong>(a)</strong> If the wavelength of the first line of the Paschen series of hydrogen atom is $720\text{ nm}$, calculate the wavelength of the second line of this series.<br/>
+            <strong>(b)</strong> <em>[JEE Main 2024]</em> Calculate total spectral lines emitted when an electron in $\text{He}^+$ de-excites from the 5th excited state to the 1st excited state.<br/>
+            <strong>(c)</strong> Find maximum emission lines when an electron in $\text{H}$-atom jumps from $n = 5$ to ground state ($n=1$).
+          </div>
+          <details class="sol-box">
+            <summary>Step-by-Step Solution</summary>
+            <div class="sol-body">
+              <ol class="clean-list">
+                <li><strong>(a) Paschen series ($n_1 = 3$):</strong>
+                  $$\text{First line } (4 \to 3): \frac{1}{720} = R_H \left(\frac{1}{9} - \frac{1}{16}\right) = \frac{7 R_H}{144}$$
+                  $$\text{Second line } (5 \to 3): \frac{1}{\lambda_2} = R_H \left(\frac{1}{9} - \frac{1}{25}\right) = \frac{16 R_H}{225}$$
+                  $$\frac{\lambda_2}{720} = \frac{7/144}{16/225} = \frac{7 \times 225}{144 \times 16} \implies \lambda_2 = \frac{720 \times 7 \times 225}{144 \times 16} = \frac{35 \times 225}{16} = 492.2\text{ nm}$$
+                </li>
+                <li><strong>(b) 5th excited state ($n_2 = 6$) to 1st excited state ($n_1 = 2$):</strong>
+                  $$\Delta n = 6 - 2 = 4 \implies N_{\text{lines}} = \frac{\Delta n(\Delta n + 1)}{2} = \frac{4 \times 5}{2} = 10$$
+                </li>
+                <li><strong>(c) From $n = 5 \to 1$:</strong> $N_{\text{lines}} = \dfrac{5(5-1)}{2} = 10$.</li>
+              </ol>
+              <div class="final-ans">Final Answers: (a) $492.2\text{ nm}$ &nbsp;|&nbsp; (b) $10$ lines &nbsp;|&nbsp; (c) $10$ lines</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q19 -->
+        <div class="q-card searchable" data-tags="jee pyq">
+          <div class="q-header">
+            <div class="q-tags">
+              <span class="q-num">Q19.</span>
+              <span class="badge badge-pyq">JEE Main PYQ</span>
+              <span class="badge badge-jee">JEE Main &amp; Adv</span>
+              <span class="badge badge-concept">Graph: $\bar{\nu} = R_H\left(\frac{1}{8^2} - \frac{1}{n^2}\right)$</span>
+            </div>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=13317s" target="_blank">[03:41:57]</a>
+          </div>
+          <div class="q-statement">
+            For emission lines of atomic hydrogen from initial states $n$ to final state $n_1 = 8$, a plot of wave number ($\bar{\nu}$) against $\dfrac{1}{n^2}$ is constructed. Describe the nature and slope of this plot.
+          </div>
+          <details class="sol-box">
+            <summary>Step-by-Step Solution</summary>
+            <div class="sol-body">
+              <ol class="clean-list">
+                <li>Write Rydberg's equation for $n_1 = 8$ and $Z = 1$:
+                  $$\bar{\nu} = R_H \left(\frac{1}{8^2} - \frac{1}{n^2}\right) = -R_H \left(\frac{1}{n^2}\right) + \frac{R_H}{64}$$
+                </li>
+                <li>Comparing with $y = mx + c$ where $y = \bar{\nu}$ and $x = \dfrac{1}{n^2}$: the plot is <strong>linear</strong> with slope $m = -R_H$.</li>
+              </ol>
+              <div class="final-ans">Final Answer: Linear graph with slope $= -R_H$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q20 -->
+        <div class="q-card searchable" data-tags="core jee pyq">
+          <div class="q-header">
+            <div class="q-tags">
+              <span class="q-num">Q20.</span>
+              <span class="badge badge-pyq">JEE Main 2025, 2023, 2020, 2019</span>
+              <span class="badge badge-core">CBSE + JEE Core</span>
+              <span class="badge badge-concept">Formula: $\lambda = \frac{2\pi r_n}{n}$</span>
+            </div>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=14118s" target="_blank">[03:55:18]</a>
+          </div>
+          <div class="q-statement">
+            <strong>Consolidated de Broglie Orbit Drill (4 PYQs):</strong><br/>
+            (a) <em>[JEE Main 2025]</em> Express de Broglie wavelength of an electron in the 2nd orbit of $\text{H}$ in terms of $a_0$.<br/>
+            (b) <em>[JEE Main 2023]</em> Express de Broglie wavelength of an electron in the 3rd orbit of $\text{H}$ in terms of $a_0$.<br/>
+            (c) <em>[JEE Main 2020]</em> Express de Broglie wavelength of an electron in the 4th Bohr orbit of $\text{H}$ in terms of $a_0$.<br/>
+            (d) <em>[JEE Main 2019]</em> If the de Broglie wavelength of an electron in the $n^{\text{th}}$ Bohr orbit of a hydrogenic species is $1.5\pi a_0$, find the value of $\dfrac{n}{Z}$.
+          </div>
+          <details class="sol-box">
+            <summary>Step-by-Step Solution</summary>
+            <div class="sol-body">
+              <ol class="clean-list">
+                <li>Use $n\lambda = 2\pi r_n = 2\pi \left(a_0 \dfrac{n^2}{Z}\right) \implies \lambda = \dfrac{2\pi a_0 n}{Z}$.</li>
+                <li><strong>(a) $\text{H}, n=2$:</strong> $\lambda = 2\pi a_0 (2) = 4\pi a_0$.</li>
+                <li><strong>(b) $\text{H}, n=3$:</strong> $\lambda = 2\pi a_0 (3) = 6\pi a_0$.</li>
+                <li><strong>(c) $\text{H}, n=4$:</strong> $\lambda = 2\pi a_0 (4) = 8\pi a_0$.</li>
+                <li><strong>(d) General $n, Z$:</strong>
+                  $$2\pi a_0 \left(\frac{n}{Z}\right) = 1.5\pi a_0 \implies \frac{n}{Z} = \frac{1.5}{2} = 0.75$$
+                </li>
+              </ol>
+              <div class="final-ans">Final Answers: (a) $4\pi a_0$ &nbsp;|&nbsp; (b) $6\pi a_0$ &nbsp;|&nbsp; (c) $8\pi a_0$ &nbsp;|&nbsp; (d) $0.75$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q21 -->
+        <div class="q-card searchable" data-tags="core jee pyq">
+          <div class="q-header">
+            <div class="q-tags">
+              <span class="q-num">Q21.</span>
+              <span class="badge badge-pyq">JEE Main 2022 &amp; 2021</span>
+              <span class="badge badge-core">CBSE + JEE Core</span>
+              <span class="badge badge-concept">Formula: $\Delta x \cdot \Delta v \ge \frac{h}{4\pi m}$</span>
+            </div>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=14753s" target="_blank">[04:05:53]</a>
+          </div>
+          <div class="q-statement">
+            <strong>(a)</strong> <em>[JEE Main 2021]</em> An accelerated electron has a speed of $5 \times 10^6\text{ m s}^{-1}$ with an uncertainty of $0.02\%$. Find the minimum uncertainty in locating its position. ($m_e = 9.1 \times 10^{-31}\text{ kg}$, $h = 6.63 \times 10^{-34}\text{ J s}$)<br/>
+            <strong>(b)</strong> <em>[JEE Main 2022]</em> If uncertainties in velocity and position of a minute particle in space are $\Delta v$ and $\Delta x$ respectively, write the expression for the mass $m$ of the particle.
+          </div>
+          <details class="sol-box">
+            <summary>Step-by-Step Solution</summary>
+            <div class="sol-body">
+              <ol class="clean-list">
+                <li><strong>(a) Velocity uncertainty:</strong>
+                  $$\Delta v = \frac{0.02}{100} \times 5 \times 10^6 = 10^3\text{ m s}^{-1}$$
+                  $$\Delta x = \frac{h}{4\pi m_e \Delta v} = \frac{6.63 \times 10^{-34}}{4 \times 3.14 \times 9.1 \times 10^{-31} \times 10^3} \approx 5.8 \times 10^{-8}\text{ m}$$
+                </li>
+                <li><strong>(b) Mass from Heisenberg relation:</strong>
+                  $$\Delta x \cdot (m \Delta v) = \frac{h}{4\pi} \implies m = \frac{h}{4\pi \,\Delta x \,\Delta v}$$
+                </li>
+              </ol>
+              <div class="final-ans">Final Answers: (a) $5.8 \times 10^{-8}\text{ m}$ &nbsp;|&nbsp; (b) $m = \dfrac{h}{4\pi \,\Delta x \,\Delta v}$</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q22 -->
+        <div class="q-card searchable" data-tags="core jee pyq">
+          <div class="q-header">
+            <div class="q-tags">
+              <span class="q-num">Q22.</span>
+              <span class="badge badge-pyq">JEE Main 2023 &amp; JEE Adv PYQs</span>
+              <span class="badge badge-jee">Quantum Numbers &amp; Wave Curves</span>
+            </div>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=7OkNy8vhDaw&t=17138s" target="_blank">[04:45:38]</a>
+          </div>
+          <div class="q-statement">
+            <strong>Consolidated Quantum &amp; Wave Mechanics Drill (5 PYQs):</strong><br/>
+            (a) <em>[JEE Main 2023]</em> Count how many of the following orbitals have electron density along the axes: $p_x, p_y, p_z, d_{xy}, d_{yz}, d_{xz}, d_{z^2}, d_{x^2-y^2}$.<br/>
+            (b) How many orbitals are associated with $n = 5$ and $m_s = +1/2$?<br/>
+            (c) How many subshells are associated with $n = 4$ and $m_l = -2$?<br/>
+            (d) Identify the orbital for $\psi(r) = C \cdot (27 - 18\sigma + 2\sigma^2)\,e^{-\sigma/3}$ where $\sigma = \dfrac{2Zr}{na_0}$.<br/>
+            (e) For $2s$ orbital, $\psi_{2s} \propto \left(2 - \dfrac{r}{a_0}\right) e^{-r/2a_0}$. Find the radius $r$ at which the radial node occurs.
+          </div>
+          <details class="sol-box">
+            <summary>Step-by-Step Solution</summary>
+            <div class="sol-body">
+              <ol class="clean-list">
+                <li><strong>(a) Axial orbitals:</strong> $p_x, p_y, p_z, d_{z^2}, d_{x^2-y^2}$ have density along axes ($5$ orbitals). $d_{xy}, d_{yz}, d_{xz}$ have zero density on axes.</li>
+                <li><strong>(b) $n = 5, m_s = +1/2$:</strong> Total orbitals in $n=5$ is $n^2 = 25$. Each orbital can hold one electron with $m_s = +1/2$, so $25$ orbitals.</li>
+                <li><strong>(c) $n = 4, m_l = -2$:</strong> Possible $l$ values for $n=4$ are $0 (4s), 1 (4p), 2 (4d), 3 (4f)$. Since $-l \le m_l \le +l$, $m_l = -2$ requires $l \ge 2$, which holds only for $4d$ ($l=2$) and $4f$ ($l=3$) $\implies 2$ subshells.</li>
+                <li><strong>(d) Wave function identification:</strong> Outside the polynomial bracket, power of $\sigma$ (or $r$) is $0 \implies l = 0$ ($s$-orbital). Degree of polynomial in $\sigma$ is $2 \implies n - l - 1 = 2 \implies n - 0 - 1 = 2 \implies n = 3$. Orbital is $3s$.</li>
+                <li><strong>(e) Node position of $2s$:</strong> At a node, $\psi^2 = 0 \implies \psi_{2s} = 0 \implies 2 - \dfrac{r}{a_0} = 0 \implies r = 2a_0$.</li>
+              </ol>
+              <div class="final-ans">Final Answers: (a) $5$ &nbsp;|&nbsp; (b) $25$ &nbsp;|&nbsp; (c) $2$ ($4d, 4f$) &nbsp;|&nbsp; (d) $3s$ &nbsp;|&nbsp; (e) $r = 2a_0$</div>
+            </div>
+          </details>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'atomic_structure_mastery_v1';
+      const checkboxes = document.querySelectorAll('.mastery-check input[type="checkbox"]');
+      const progressText = document.getElementById('progressText');
+      const progressFill = document.getElementById('progressFill');
+      const resetBtn = document.getElementById('resetProgressBtn');
+      const searchInput = document.getElementById('searchInput');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const searchableItems = document.querySelectorAll('.searchable');
+      const toggleSidebarBtn = document.getElementById('toggleSidebarBtn');
+      const mainLayout = document.getElementById('mainLayout');
+
+      let activeFilter = 'all';
+
+      // Sidebar toggle
+      toggleSidebarBtn.addEventListener('click', () => {
+        mainLayout.classList.toggle('sidebar-collapsed');
+      });
+
+      // LocalStorage Mastery Persistence
+      function loadProgress() {
+        let saved = {};
+        try {
+          saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+        } catch (e) {
+          saved = {};
+        }
+        checkboxes.forEach(cb => {
+          const id = cb.dataset.id;
+          cb.checked = Boolean(saved[id]);
+          cb.closest('.mastery-check').classList.toggle('checked', cb.checked);
+        });
+        updateProgressBar();
+      }
+
+      function saveProgress() {
+        const state = {};
+        checkboxes.forEach(cb => {
+          state[cb.dataset.id] = cb.checked;
+          cb.closest('.mastery-check').classList.toggle('checked', cb.checked);
+        });
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        updateProgressBar();
+      }
+
+      function updateProgressBar() {
+        const total = checkboxes.length;
+        let done = 0;
+        checkboxes.forEach(cb => { if (cb.checked) done++; });
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        progressText.textContent = `Revision Mastery: ${done} / ${total} Completed (${pct}%)`;
+        progressFill.style.width = pct + '%';
+      }
+
+      checkboxes.forEach(cb => cb.addEventListener('change', saveProgress));
+
+      resetBtn.addEventListener('click', () => {
+        checkboxes.forEach(cb => { cb.checked = false; });
+        saveProgress();
+      });
+
+      // Live Search + Syllabus Filter
+      function applyFilters() {
+        const query = searchInput.value.trim().toLowerCase();
+        searchableItems.forEach(item => {
+          const tags = (item.dataset.tags || '').split(/\s+/);
+          const text = item.textContent.toLowerCase();
+
+          let matchesFilter = true;
+          if (activeFilter === 'core') {
+            matchesFilter = tags.includes('core');
+          } else if (activeFilter === 'jee') {
+            matchesFilter = tags.includes('jee');
+          } else if (activeFilter === 'pyq') {
+            matchesFilter = tags.includes('pyq');
+          }
+
+          const matchesSearch = !query || text.includes(query);
+
+          if (matchesFilter && matchesSearch) {
+            item.classList.remove('hidden-by-filter');
+          } else {
+            item.classList.add('hidden-by-filter');
+          }
+        });
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.dataset.filter;
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+
+      loadProgress();
+    })();
+  </script>
+</body>
+</html>
